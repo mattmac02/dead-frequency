@@ -121,3 +121,9 @@ Mobile building UX: big tap targets, ghost preview, confirm/cancel, auto-snap.
 2. Campaign length: 7 days.
 3. Tone: gritty horror, readable arcade combat.
 4. Controls: desktop and mobile both supported.
+
+## 19. V2 direction from Matt (Dec 23, 2026)
+Make it feel like an actual full video game, not a surface-layer shooter: story campaign with chapters, quest journal, named NPC dialogue and choices, trader, radio missions, lore notes, rescue/fetch/clear/defend quests, consequences and endings. True open-world looter by day with districts, enterable POIs, doors, searchable containers, locked areas, loot rarity, inventory/weight, equipment, mods/repair, survival needs and status effects, XP/skills, crafting/workstations, cooking/medical, sleep. Base builder at night with free placement, upgrade tiers, storage/beds/workstations/farm/water/power, traps/turrets, scaling horde nights and a major Blood Moon-style assault every 7 nights, days continuing beyond week one. Reference point: 7 Days to Die in the browser, Style A gritty painterly, fully mobile optimized.
+
+## 20. Ambition directive
+Matt: do not limit yourself, sky is the limit, push browser-game limits, borrow proven mechanics/story structures from other games with original names, writing and assets. Inspiration mix: 7 Days to Die POI/trader/Blood Moon, Project Zomboid needs/inventory/noise, State of Decay community/outposts, RimWorld traits/events, Fallout dialogue/factions/perks/lore, The Last of Us stealth/crafting/story pressure, Hades/Vampire Survivors combat/build feedback, They Are Billions horde chokepoints. Every system must be reachable, explained, balanced, mobile-verified, or cut cleanly.

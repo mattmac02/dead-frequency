@@ -1,0 +1,17 @@
+# Dead Frequency Devlog
+
+## 2026-12-23
+- Proposed Dead Frequency: top-down twin-stick zombie survival, loot by day, build at dusk, defend at night, survive 7 days.
+- Matt approved base building with turrets and nighttime base attacks.
+- Created super detailed design plan.
+- Generated four art direction proposals: A gritty painterly, B clean low-poly, C graphic novel, D detailed pixel art.
+- Matt chose Style A gritty painterly.
+- Created private GitHub repo mattmac02/dead-frequency after connector repo creation was blocked and Matt signed in with two-factor authentication.
+- Pushed README, .gitignore, and docs/PLAN.md to main.
+- Built and verified V1 playable game as a Muse static web Space.
+- Exported V1 as index.html and pushed source to GitHub main.
+- Matt playtested on iPhone and found mobile HUD overlaps. Started mobile portrait HUD redesign.
+- Matt expanded direction: actual full game with story, interactions, meat and bones, true open-world looter by day, base builder at night, 7 Days to Die in the browser.
+- Matt directive: do not limit yourself, sky is the limit, push browser-game limits, borrow proven mechanics and story structures with original content.
+- Matt asked for manual verification by spinning the game up, milestone updates, and all planning/development saved for continuous reference.
+- Created project documentation structure in docs/.

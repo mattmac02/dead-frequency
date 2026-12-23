@@ -20,7 +20,13 @@ Style A: gritty painterly. Muted ruined city, warm safehouse lights against cold
 
 ## Design plan
 
-See [docs/PLAN.md](docs/PLAN.md) for the full game design, systems, build phases and technical plan.
+Start with [docs/PROJECT_BIBLE.md](docs/PROJECT_BIBLE.md). Full references:
+- [docs/PLAN.md](docs/PLAN.md): detailed game design plan
+- [docs/ROADMAP.md](docs/ROADMAP.md): milestones and backlog
+- [docs/DEVLOG.md](docs/DEVLOG.md): development history
+- [docs/DECISIONS.md](docs/DECISIONS.md): locked and open decisions
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): stack, deployment, workflow
+- [docs/QA_CHECKLIST.md](docs/QA_CHECKLIST.md): manual verification checklist
 
 ## Status
 
