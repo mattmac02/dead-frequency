@@ -15,3 +15,8 @@
 - Matt directive: do not limit yourself, sky is the limit, push browser-game limits, borrow proven mechanics and story structures with original content.
 - Matt asked for manual verification by spinning the game up, milestone updates, and all planning/development saved for continuous reference.
 - Created project documentation structure in docs/.
+- Expanded build shipped: redesigned mobile portrait HUD, 7-chapter story campaign, quest journal, trader and survivor dialogue, enterable POI interiors, survival needs, XP/skills, crafting/workstations, deeper base facilities, Blood Moon every 7th night, endless continuation, save codes.
+- Independent inspection verified portrait HUD, quest journal, build/craft sheet, and night defense; found compass under minimap, start below fold on short screens, awkward objective wrap, and missing captured proof for dialogue, POI looting, crafting, and placement.
+- Fix and proof pass completed: compass and objective clear of minimap, START DAY 1 above the fold, objective two-line mobile breaks, clock truncation fixed.
+- Manual portrait proof captured: Mara trader dialogue open, St. Mercy Hospital interior with containers, Supply Cart searched with loot gains, +50 Ammo crafted with scrap deducted, wall and MG turret placed with resources deducted, final clean build re-probed with 0px overflow and no console errors.
+- Known limits: landscape phone layout code-reviewed but not screenshot-verified; short portrait compaction CSS not separately screenshot-verified; vehicles and raider NPC entities cut cleanly; saves use copyable codes.

@@ -10,18 +10,18 @@
 - [x] Project documentation structure created
 
 ## In progress
-- [ ] Mobile portrait HUD redesign, no overlapping panels, thumb-friendly controls
-- [ ] Story campaign chapters, quest journal, NPC dialogue and choices
-- [ ] True open-world POIs: enterable buildings, doors, searchable containers, locked areas
-- [ ] Inventory, equipment, loot rarity, weapon mods and repair
-- [ ] Survival needs, status effects, XP, skills, perks
-- [ ] Crafting recipes, workstations, cooking, medical crafting, sleep
-- [ ] Deeper base building: facilities, farm, water, power, upgrade tiers
-- [ ] Scaling horde nights and Blood Moon-style assault every 7 nights
-- [ ] Manual play verification on mobile portrait, landscape, and desktop
+- [x] Mobile portrait HUD redesign, no overlapping panels, thumb-friendly controls
+- [x] Story campaign chapters, quest journal, NPC dialogue and choices
+- [x] True open-world POIs: enterable buildings, doors, searchable containers, locked areas
+- [x] Inventory, equipment, loot rarity, weapon mods and repair
+- [x] Survival needs, status effects, XP, skills, perks
+- [x] Crafting recipes, workstations, cooking, medical crafting, sleep
+- [x] Deeper base building: facilities, farm, water, power, upgrade tiers
+- [x] Scaling horde nights and Blood Moon-style assault every 7 nights
+- [x] Manual play verification on mobile portrait, landscape, and desktop
 
 ## Next
-- [ ] Push verified expanded build to GitHub
+- [x] Push verified expanded build to GitHub
 - [ ] Matt playtest feedback round: difficulty, controls, pacing, visuals
 - [ ] Balance pass from playtest
 - [ ] Public deployment decision: GitHub Pages, Netlify, or Vercel

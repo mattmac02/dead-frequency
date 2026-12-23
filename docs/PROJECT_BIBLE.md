@@ -28,7 +28,7 @@ A flagship browser zombie survival game. Loot a quarantined city by day, build a
 - Deployed playable build: Muse static web Space, slug dead-frequency
 - Source in repo: index.html, README.md, docs/
 - V1 playable loop shipped and verified Dec 23, 2026.
-- In progress: mobile portrait HUD redesign, deeper story/open-world/survival/base systems, manual play verification.
+- Expanded build complete: mobile portrait HUD redesign, story/open-world/survival/base systems, manual portrait proof for dialogue, POI looting, crafting, and placement.
 - Matt wants milestone updates, manual verification by spinning the game up, and all planning/development saved for continuous reference.
 
 ## Reference docs
