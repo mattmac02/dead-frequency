@@ -24,4 +24,4 @@ See [docs/PLAN.md](docs/PLAN.md) for the full game design, systems, build phases
 
 ## Status
 
-Playable build in progress.
+Playable build complete. Open `index.html` in a browser, or serve the repo folder with any static file server.
