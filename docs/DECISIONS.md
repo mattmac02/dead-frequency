@@ -17,3 +17,7 @@
 - Campaign length beyond the first 7 days and Blood Moon cadence balance.
 - Save persistence approach for hosted version.
 - Difficulty and pacing after Matt playtest.
+- After the gate fix and self-playtest, prototype a separate Babylon.js 3D branch with the same design. Migrate only if it feels better and runs well on Matt phone; otherwise keep polishing Canvas 2D.
+- Babylon.js is the primary engine direction for the sophisticated browser game. Canvas 2D is reference and fallback until 3D proves the full loop on phone. See docs/BABYLON_3D_SPEC.md.
+- Autonomous mandate: build, playtest, fix, and improve until excellent, fully fledged, fully playable, beautiful Style A. Custom assets are expected; barriers are to be solved, not used as excuses.
+- No emojis anywhere in the game: HUD, menus, buttons, items, resources, map markers, quest text, alerts, or build cards. Use a consistent clean refined icon system: custom generated assets, procedural SVG icons, or properly licensed clean icons. Icons must match Style A, readable at mobile size, consistent stroke, weight, color, and spacing.

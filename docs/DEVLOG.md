@@ -20,3 +20,11 @@
 - Fix and proof pass completed: compass and objective clear of minimap, START DAY 1 above the fold, objective two-line mobile breaks, clock truncation fixed.
 - Manual portrait proof captured: Mara trader dialogue open, St. Mercy Hospital interior with containers, Supply Cart searched with loot gains, +50 Ammo crafted with scrap deducted, wall and MG turret placed with resources deducted, final clean build re-probed with 0px overflow and no console errors.
 - Known limits: landscape phone layout code-reviewed but not screenshot-verified; short portrait compaction CSS not separately screenshot-verified; vehicles and raider NPC entities cut cleanly; saves use copyable codes.
+- Matt chose a Babylon.js 3D prototype branch after the gate fix, rather than staying only on Canvas 2D.
+- Matt gave a fully autonomous mandate: keep building, constantly test by playing, improve until excellent sophisticated game, build custom assets if needed.
+- Matt added no-emoji rule: emojis feel cheap; use custom generated assets or clean refined icons.
+- 2D gate fix completed: four gates spawn explicitly, legacy sealed save rings repaired on import, zombies attack gates while player passes.
+- Real-input self-playtest on mobile portrait and desktop found and fixed night-interior softlock, crafting charging for no effect, quest counter errors, LOW-quality crash, and save-code HTML injection.
+- Removed every emoji from 2D build: custom amber/bone stroke-icon system, zero emoji in source and live DOM across seven screens.
+- Babylon.js Dead Frequency 3D first build completed: four gates, 10 enterable POIs, Mara/Priya, crafting, 21 buildables, 5 turret types, night defense, Blood Moon, story, survival, map, save codes, zero emojis with 45 custom SVG symbols.
+- Still unverified: landscape phone, real-device frame rate, locked-room paths in natural play, Day 7 win/endless in full run, every recipe/facility/job end to end.

@@ -38,3 +38,4 @@ A flagship browser zombie survival game. Loot a quarantined city by day, build a
 - DECISIONS.md: locked decisions and rationale.
 - ARCHITECTURE.md: stack, deployment, file layout, update workflow.
 - QA_CHECKLIST.md: manual verification checklist.
+- Icon rule: No emojis anywhere in the game: HUD, menus, buttons, items, resources, map markers, quest text, alerts, or build cards. Use a consistent clean refined icon system: custom generated assets, procedural SVG icons, or properly licensed clean icons. Icons must match Style A, readable at mobile size, consistent stroke, weight, color, and spacing.

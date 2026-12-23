@@ -25,7 +25,7 @@ button{font-family:inherit;cursor:pointer}
 #clockBar{height:6px;background:rgba(255,255,255,.14);border-radius:3px;overflow:hidden}
 #clockFill{height:100%;width:100%;background:linear-gradient(90deg,#f3c969,#e07b39);border-radius:3px;transition:width .3s linear}
 #clockText{font-family:"Share Tech Mono",monospace;font-size:11px;color:#cfc7b4;text-align:center;margin-top:2px}
-#objective{position:absolute;top:calc(64px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);font-family:"Share Tech Mono",monospace;font-size:12.5px;letter-spacing:.06em;color:#e8e2d4;background:rgba(10,15,20,.55);padding:5px 14px;border-radius:20px;white-space:nowrap;max-width:94vw;overflow:hidden;text-overflow:ellipsis}
+#objective{position:absolute;top:calc(64px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);font-family:"Share Tech Mono",monospace;font-size:12.5px;letter-spacing:.06em;color:#e8e2d4;background:rgba(10,15,20,.55);padding:5px 14px;border-radius:20px;white-space:nowrap;max-width:94vw;overflow:hidden;text-overflow:ellipsis;pointer-events:auto;cursor:pointer}
 #objective b{color:#f3c969}
 #resources{position:absolute;top:calc(8px + env(safe-area-inset-top,0px));left:10px;padding:8px 11px;display:grid;grid-template-columns:auto auto;gap:2px 12px;font-size:13px;pointer-events:auto}
 #resources .r{display:flex;align-items:center;gap:6px;white-space:nowrap}
@@ -65,6 +65,7 @@ button{font-family:inherit;cursor:pointer}
 .hbtn{min-width:40px;height:40px;padding:0 10px;border-radius:9px;border:1px solid rgba(232,226,212,.22);background:rgba(10,15,20,.82);color:#e8e2d4;font-size:15px;font-weight:600}
 .hbtn:hover{border-color:#f3c969;color:#f3c969}
 #toasts{position:absolute;left:50%;bottom:calc(118px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:5px;width:max-content;max-width:92vw}
+.toast .ic{width:16px;height:16px;color:#f3c969;margin-right:6px}
 .toast{background:rgba(10,15,20,.85);border:1px solid rgba(243,201,105,.35);color:#f0e8d8;padding:6px 16px;border-radius:20px;font-size:13.5px;font-weight:500;animation:tin .25s ease-out;text-align:center}
 .toast.radio{border-color:rgba(159,216,168,.45);color:#cdeccd;font-family:"Share Tech Mono",monospace;font-size:12.5px}
 .toast.bad{border-color:rgba(255,122,107,.6);color:#ffd9d3}
@@ -85,8 +86,9 @@ button{font-family:inherit;cursor:pointer}
 .bitem .bn{font-family:"Barlow Condensed";font-weight:600;font-size:13.5px;letter-spacing:.05em;display:block;line-height:1.1}
 .bitem .bc{font-family:"Share Tech Mono",monospace;font-size:11px;color:#cfc7b4;display:block;margin-top:2px;line-height:1.35}
 .bitem .bp{color:#9fd8a8}
-#buildTools{display:flex;gap:6px;margin-top:7px;flex-wrap:wrap;justify-content:center}
-.tbtn{padding:7px 13px;min-height:36px;border-radius:8px;border:1px solid rgba(232,226,212,.22);background:rgba(255,255,255,.05);color:#e8e2d4;font-weight:600;font-size:13px}
+#buildTools{display:flex;gap:6px;margin-top:7px;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scrollbar-width:none;padding-bottom:2px}
+#buildTools::-webkit-scrollbar{display:none}
+.tbtn{flex:none;padding:7px 13px;min-height:36px;border-radius:8px;border:1px solid rgba(232,226,212,.22);background:rgba(255,255,255,.05);color:#e8e2d4;font-weight:600;font-size:13px;white-space:nowrap}
 .tbtn.sel{border-color:#9fd8a8;color:#9fd8a8;background:rgba(159,216,168,.12)}
 .tbtn.cant{opacity:.42}
 #buildHint{text-align:center;font-size:12px;color:#b8b09c;margin-top:6px;font-family:"Share Tech Mono",monospace}
@@ -198,7 +200,7 @@ h1.title em{font-style:normal;color:#f3c969;white-space:nowrap}
   .nub{width:44px;height:44px}
   #vitals{left:8px;bottom:calc(118px + var(--safeB));width:158px;padding:7px 9px}
   .vrow{margin:2.5px 0;gap:6px}
-  .vrow span{width:46px;font-size:9px}
+  .vrow span{width:54px;font-size:9px}
   .vbar{height:8px}
   #xpRow{margin-top:3px}
   #statusLine{font-size:9.5px;min-height:11px}
@@ -220,6 +222,7 @@ h1.title em{font-style:normal;color:#f3c969;white-space:nowrap}
   #buildClose{display:block;float:right;width:44px;height:44px;border-radius:10px;border:1px solid rgba(232,226,212,.3);background:rgba(255,255,255,.06);color:#e8e2d4;font-size:17px;margin-left:8px}
   .bitem{width:78px;min-height:78px;padding:8px 4px;scroll-snap-align:start}
   #buildItems{scroll-snap-type:x proximity;padding-bottom:6px}
+  #buildTools{flex-wrap:wrap;overflow-x:visible;justify-content:center}
   .tbtn{min-height:46px;padding:10px 14px;font-size:13.5px}
   #buildHint{font-size:11.5px;line-height:1.4}
   body.building #toasts{bottom:calc(50dvh + 8px)}
@@ -313,6 +316,34 @@ h1.title em{font-style:normal;color:#f3c969;white-space:nowrap}
   .menuInner .loopRow{order:6;width:100%}
   .menuInner .controlsGrid{order:7;width:100%}
 }
+
+/* custom icon system (no emoji): one stroke set, amber/bone Style A */
+.ic{width:1.05em;height:1.05em;vertical-align:-.16em;flex:none}
+.ic path{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.ic.fill path{fill:currentColor;stroke:none}
+.hbtn .ic{width:19px;height:19px;vertical-align:-4px}
+#buildBtn .ic{width:17px;height:17px}
+.bitem .bi .ic{width:25px;height:25px;color:#f3c969}
+.tbtn .ic{width:16px;height:16px;color:#f3c969}
+#resources .r .ic{width:15px;height:15px;color:#e8dcc0}
+#powerRow .ic{width:14px;height:14px}
+#weaponName .ic{width:19px;height:19px;color:#f3c969}
+.wslot .ic{width:16px;height:16px}
+.choiceBtn .ic{width:18px;height:18px;color:#f3c969;margin-right:7px}
+.perk .pi .ic{width:30px;height:30px;color:#f3c969}
+.loopCard .when .ic{width:15px;height:15px}
+#objective .ic{width:14px;height:14px;color:#f3c969}
+#compass .ic{width:13px;height:13px}
+.invItem .ic{width:17px;height:17px;color:#f3c969}
+.questCard .ic,.sheetBox h3 .ic{width:16px;height:16px;color:#f3c969}
+.mapLegend .ic{width:15px;height:15px;color:#f3c969}
+.bigBtn .ic{width:20px;height:20px;vertical-align:-3px}
+.vrow .ic{width:12px;height:12px}
+.vrow>span{white-space:nowrap}
+.speakerTag .ic{width:14px;height:14px}
+.pip{display:inline-block;width:8px;height:8px;border-radius:50%;border:1px solid #f3c969;margin-right:3px;vertical-align:middle}
+.pip.on{background:#f3c969}
+.dotGreen{display:inline-block;width:9px;height:9px;border-radius:50%;background:#9fe870;vertical-align:middle}
 </style>
 </head>
 <body>
@@ -323,27 +354,27 @@ h1.title em{font-style:normal;color:#f3c969;white-space:nowrap}
   <div id="topbar" class="panel">
     <div id="dayLabel">DAY 1 / 7</div>
     <div id="clockWrap"><div id="clockBar"><div id="clockFill"></div></div><div id="clockText">07:00</div></div>
-    <div id="phaseLabel">☀ DAY — LOOT</div>
+    <div id="phaseLabel">DAY — LOOT</div>
   </div>
   <div id="objective" title="Tap for quest journal"></div>
   <div id="compass"><div id="compassInner"></div></div>
   <div id="minimapWrap" class="panel" title="Tap for full map"><canvas id="minimap" width="148" height="118"></canvas></div>
   <div id="hudBtns">
-    <button class="hbtn" id="buildBtn" title="Build (B)">🔨 Build</button>
-    <button class="hbtn" id="journalBtn" title="Quest journal (J)">📖</button>
-    <button class="hbtn" id="mapBtn" title="Map (Tab)">🗺️</button>
-    <button class="hbtn" id="invBtn" title="Backpack (I)">🎒</button>
-    <button class="hbtn" id="skipBtn" title="End phase">⏭</button>
-    <button class="hbtn" id="muteBtn" title="Sound (M)">🔊</button>
-    <button class="hbtn" id="pauseBtn" title="Pause (Esc)">⏸</button>
+    <button class="hbtn" id="buildBtn" title="Build (B)"><span data-ic="hammer"></span> Build</button>
+    <button class="hbtn" id="journalBtn" title="Quest journal (J)" aria-label="Quest journal"><span data-ic="book"></span></button>
+    <button class="hbtn" id="mapBtn" title="Map (Tab)" aria-label="City map"><span data-ic="map"></span></button>
+    <button class="hbtn" id="invBtn" title="Backpack (I)" aria-label="Backpack"><span data-ic="backpack"></span></button>
+    <button class="hbtn" id="skipBtn" title="End phase" aria-label="End phase"><span data-ic="skip"></span></button>
+    <button class="hbtn" id="muteBtn" title="Sound (M)" aria-label="Toggle sound"><span data-ic="sound"></span></button>
+    <button class="hbtn" id="pauseBtn" title="Pause (Esc)" aria-label="Pause"><span data-ic="pause"></span></button>
   </div>
   <div id="vitals" class="panel">
     <div class="vrow"><span>HEALTH</span><div class="vbar"><div class="vfill" id="hpFill"></div></div></div>
     <div class="vrow"><span>STAMINA</span><div class="vbar"><div class="vfill" id="stFill"></div></div></div>
     <div class="vrow"><span>INFECT.</span><div class="vbar"><div class="vfill" id="infFill"></div></div></div>
-    <div class="vrow"><span>🍗 FOOD</span><div class="vbar"><div class="vfill" id="hungerFill"></div></div></div>
-    <div class="vrow"><span>💧 WATER</span><div class="vbar"><div class="vfill" id="thirstFill"></div></div></div>
-    <div class="vrow"><span>📻 CORE</span><div class="vbar"><div class="vfill" id="coreFill"></div></div></div>
+    <div class="vrow"><span><span data-ic="can"></span> FOOD</span><div class="vbar"><div class="vfill" id="hungerFill"></div></div></div>
+    <div class="vrow"><span><span data-ic="drop"></span> WATER</span><div class="vbar"><div class="vfill" id="thirstFill"></div></div></div>
+    <div class="vrow"><span><span data-ic="radio"></span> CORE</span><div class="vbar"><div class="vfill" id="coreFill"></div></div></div>
     <div id="xpRow"><span id="lvlLabel">LV 1</span><div id="xpBar"><div id="xpFill"></div></div><span id="skillLabel"></span></div>
     <div id="statusLine"></div>
   </div>
@@ -356,7 +387,7 @@ h1.title em{font-style:normal;color:#f3c969;white-space:nowrap}
   <div id="channelWrap"><div id="channelFill"></div></div>
   <div id="toasts"></div>
   <div id="buildBar" class="panel">
-    <button id="buildClose" title="Close build menu">✕</button>
+    <button id="buildClose" title="Close build menu" aria-label="Close">×</button>
     <div id="buildItems"></div>
     <div id="buildTools"></div>
     <div id="buildHint">Click ground inside the amber ring to build · drag for walls · right-click / B to close</div>
@@ -376,20 +407,20 @@ h1.title em{font-style:normal;color:#f3c969;white-space:nowrap}
 
 <div class="screen" id="menuScreen">
   <div class="menuInner">
-    <div class="radioTag">· · · 87.9 FM · LAST BROADCAST · · ·</div>
+    <div class="radioTag"><span data-ic="radio"></span> 87.9 FM · LAST BROADCAST</div>
     <h1 class="title">DEAD<br><em>FREQUENCY</em></h1>
     <p class="tagline">You are the last radio operator in a quarantined city. Loot a living city by day — enter buildings, trade with Mara, rescue survivors, follow the story. Build your safehouse at dusk, hold the line at night, survive <b>7 days</b> to the Blood Moon, and escape.</p>
     <div class="loopRow">
-      <div class="loopCard panel"><div class="when" style="color:#f3c969">☀ DAY</div><h3>LOOT THE CITY</h3><p>Go inside: search rooms, pick locked doors, read lore. Hospital for medicine, police for guns, hardware for walls. Eat, drink, watch your pack weight.</p></div>
-      <div class="loopCard panel"><div class="when" style="color:#e07b39">◐ DUSK</div><h3>BUILD THE BASE</h3><p>Walls, traps, mines, five turrets, workbench, kitchen, med bay, beds, garden and storage. Craft, cook, assign survivor jobs, fuel the generator.</p></div>
-      <div class="loopCard panel"><div class="when" style="color:#7fc4e8">☾ NIGHT</div><h3>DEFEND OR DIE</h3><p>Runners, screamers, spitters, bloaters, riot armor and stalkers hit your weakest side. Repair mid-wave. Survive to sunrise.</p></div>
+      <div class="loopCard panel"><div class="when" style="color:#f3c969"><span data-ic="sun"></span> DAY</div><h3>LOOT THE CITY</h3><p>Go inside: search rooms, pick locked doors, read lore. Hospital for medicine, police for guns, hardware for walls. Eat, drink, watch your pack weight.</p></div>
+      <div class="loopCard panel"><div class="when" style="color:#e07b39"><span data-ic="half"></span> DUSK</div><h3>BUILD THE BASE</h3><p>Walls, traps, mines, five turrets, workbench, kitchen, med bay, beds, garden and storage. Craft, cook, assign survivor jobs, fuel the generator.</p></div>
+      <div class="loopCard panel"><div class="when" style="color:#7fc4e8"><span data-ic="moon"></span> NIGHT</div><h3>DEFEND OR DIE</h3><p>Runners, screamers, spitters, bloaters, riot armor and stalkers hit your weakest side. Repair mid-wave. Survive to sunrise.</p></div>
     </div>
     <div class="diffRow" id="diffRow">
       <button class="diffBtn" data-diff="story">STORY</button>
       <button class="diffBtn sel" data-diff="normal">NORMAL</button>
       <button class="diffBtn" data-diff="nightmare">NIGHTMARE</button>
     </div>
-    <button class="bigBtn" id="startBtn">▶ &nbsp;START DAY 1</button>
+    <button class="bigBtn" id="startBtn"><span data-ic="play"></span> START DAY 1</button>
     <div id="bestLine"></div>
     <div class="controlsGrid">
       <div><b>WASD</b> move &nbsp;<b>Mouse</b> aim &nbsp;<b>Click</b> fire</div>
@@ -397,14 +428,14 @@ h1.title em{font-style:normal;color:#f3c969;white-space:nowrap}
       <div><b>E</b> loot / rescue &nbsp;<b>R</b> reload &nbsp;<b>1–4</b> guns</div>
       <div><b>B</b> build/craft &nbsp;<b>G</b> grenade &nbsp;<b>H</b> med &nbsp;<b>F</b> eat &nbsp;<b>V</b> drink</div>
       <div><b>J</b> journal &nbsp;<b>I</b> backpack &nbsp;<b>Tab</b> map &nbsp;<b>C</b> crouch</div>
-      <div>📱 Touch: dual sticks, right stick fires · tap objective = journal · tap map = city map · tap vitals = backpack</div>
+      <div><span data-ic="phone"></span> Touch: dual sticks, right stick fires · tap objective = journal · tap map = city map · tap vitals = backpack</div>
     </div>
   </div>
 </div>
 
 <div class="screen dimScreen hidden" id="pauseScreen">
   <div class="cardBox panel">
-    <h2>⏸ PAUSED</h2>
+    <h2><span data-ic="pause"></span> PAUSED</h2>
     <p id="pauseSub">The dead wait for no one. Well — except now.</p>
     <div class="setRow"><span>Sound</span><button id="setSound" class="on">ON</button></div>
     <div class="setRow"><span>Screen shake</span><button id="setShake" class="on">ON</button></div>
@@ -432,9 +463,9 @@ h1.title em{font-style:normal;color:#f3c969;white-space:nowrap}
 <div class="screen dimScreen hidden" id="helpScreen">
   <div class="cardBox panel" style="text-align:left">
     <h2 style="text-align:center">SURVIVAL MANUAL</h2>
-    <p><b style="color:#f3c969">☀ Day:</b> Follow the ⭐ quest marker and compass. Loot glowing crates, then walk to a building's 🚪 door and press <b>E / USE</b> to go inside — search containers room by room, lockpick or breach locked rooms for epic loot. Rescue the green survivor, trade with Mara southeast of base, read 📄 lore notes. Watch hunger, thirst, bleeding, infection and pack weight. Crouch (C, or USE with nothing near) to sneak.</p>
-    <p><b style="color:#e07b39">◐ Dusk:</b> Press <b>B</b> to build inside the amber ring: walls, gates, traps, mines, turrets, plus workbench, kitchen, med bay, beds, storage, garden and rain collector. Craft in the same menu — advanced recipes need their workstation. Turrets burn generator fuel at night; refuel at the generator. Talk to survivors to assign jobs and share meals for morale.</p>
-    <p><b style="color:#7fc4e8">☾ Night:</b> The horde targets your radio core and attacks whatever blocks it. Screamers call reinforcements, spitters melt walls, bloaters explode, riot zombies shrug off frontal fire, stalkers hunt in darkness. Every 7th night is a 🩸 Blood Moon. Level up, spend skill points in the journal (J), and check the map (Tab) and backpack (I).</p>
+    <p><b style="color:#f3c969">Day:</b> Follow the quest marker and compass. Loot glowing crates, then walk to a building's door and press <b>E / USE</b> to go inside — search containers room by room, lockpick or breach locked rooms for epic loot. Rescue the green survivor, trade with Mara southeast of base, read lore notes. Watch hunger, thirst, bleeding, infection and pack weight. Crouch (C, or USE with nothing near) to sneak.</p>
+    <p><b style="color:#e07b39">Dusk:</b> Press <b>B</b> to build inside the amber ring: walls, gates, traps, mines, turrets, plus workbench, kitchen, med bay, beds, storage, garden and rain collector. Craft in the same menu — advanced recipes need their workstation. Turrets burn generator fuel at night; refuel at the generator. Talk to survivors to assign jobs and share meals for morale.</p>
+    <p><b style="color:#7fc4e8">Night:</b> The horde targets your radio core and attacks whatever blocks it. Screamers call reinforcements, spitters melt walls, bloaters explode, riot zombies shrug off frontal fire, stalkers hunt in darkness. Every 7th night is a Blood Moon. Level up, spend skill points in the journal (J), and check the map (Tab) and backpack (I).</p>
     <p><b style="color:#9fe870">Infection:</b> Bites raise it. At 100% you turn. Press <b>H</b> to use medicine, <b>F</b> to eat food and heal. Survive 7 nights — on the last, the Hive Mother comes.</p>
     <div style="text-align:center"><button class="bigBtn" id="helpClose">GOT IT</button></div>
   </div>
@@ -463,7 +494,7 @@ h1.title em{font-style:normal;color:#f3c969;white-space:nowrap}
 
 <div class="screen dimScreen hidden" id="dialogueScreen">
   <div class="sheetBox panel">
-    <button class="sheetClose" aria-label="Close" id="dialogueClose">✕</button>
+    <button class="sheetClose" aria-label="Close" id="dialogueClose" aria-label="Close">×</button>
     <div class="speakerTag" id="dialogueSpeaker">RADIO</div>
     <h2 id="dialogueTitle">Transmission</h2>
     <p id="dialogueText"></p>
@@ -473,7 +504,7 @@ h1.title em{font-style:normal;color:#f3c969;white-space:nowrap}
 
 <div class="screen dimScreen hidden" id="journalScreen">
   <div class="sheetBox panel">
-    <button class="sheetClose" aria-label="Close" id="journalClose">✕</button>
+    <button class="sheetClose" aria-label="Close" id="journalClose" aria-label="Close">×</button>
     <div class="speakerTag">87.9 FM · OPERATOR'S LOG</div>
     <h2>Quest Journal</h2>
     <div id="journalBody"></div>
@@ -482,7 +513,7 @@ h1.title em{font-style:normal;color:#f3c969;white-space:nowrap}
 
 <div class="screen dimScreen hidden" id="invScreen">
   <div class="sheetBox panel">
-    <button class="sheetClose" aria-label="Close" id="invClose">✕</button>
+    <button class="sheetClose" aria-label="Close" id="invClose" aria-label="Close">×</button>
     <div class="speakerTag">CARRY WHAT MATTERS</div>
     <h2>Backpack</h2>
     <div id="invBody"></div>
@@ -491,15 +522,15 @@ h1.title em{font-style:normal;color:#f3c969;white-space:nowrap}
 
 <div class="screen dimScreen hidden" id="mapScreen">
   <div class="sheetBox panel">
-    <button class="sheetClose" aria-label="Close" id="mapClose">✕</button>
+    <button class="sheetClose" aria-label="Close" id="mapClose" aria-label="Close">×</button>
     <div class="speakerTag">QUARANTINE DISTRICT · SECTOR 9</div>
     <h2>City Map</h2>
     <canvas id="mapCanvas" width="780" height="600"></canvas>
     <div class="mapLegend">
-      <span>📻 your base</span><span>🟡 loot crate</span><span>🟢 survivor</span><span>🛒 trader Mara</span>
-      <span>⭐ quest target</span><span>🏥 medicine</span><span>🚔 guns</span><span>🔨 building</span><span>💻 electronics</span><span>⛽ fuel</span>
+      <span><span data-ic="radio"></span> your base</span><span><span data-ic="box"></span> loot crate</span><span><span data-ic="person"></span> survivor</span><span><span data-ic="cart"></span> trader Mara</span>
+      <span><span data-ic="star"></span> quest target</span><span><span data-ic="med"></span> medicine</span><span><span data-ic="shield"></span> guns</span><span><span data-ic="hammer"></span> building</span><span><span data-ic="chip"></span> electronics</span><span><span data-ic="fuel"></span> fuel</span>
     </div>
-    <p style="font-size:13px;color:#b8b09c">Walk to a building's glowing door and press USE / E to go inside. Locked rooms need a lockpick — or breach them loud and slow.</p>
+    <p style="font-size:13px;color:#b8b09c">Walk to a building's glowing door and press USE / E to go inside. Locked rooms need a lockpick, or breach them loud and slow.</p>
   </div>
 </div>
 
@@ -531,6 +562,114 @@ const rand=(a,b)=>a+Math.random()*(b-a), irand=(a,b)=>Math.floor(rand(a,b+1));
 const choice=a=>a[Math.floor(Math.random()*a.length)];
 const TAU=Math.PI*2;
 function angDiff(a,b){let d=(a-b)%TAU;if(d>Math.PI)d-=TAU;if(d<-Math.PI)d+=TAU;return d;}
+
+/* ---------- Custom icon system (procedural SVG, no emoji) ---------- */
+const ICON_PATHS={
+ sun:["M12 8a4 4 0 1 0 0 8a4 4 0 1 0 0-8","M12 2v3M12 19v3M2 12h3M19 12h3M4.5 4.5l2 2M17.5 17.5l2 2M19.5 4.5l-2 2M6.5 17.5l-2 2"],
+ moon:["M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"],
+ half:["M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18","M12 3v18","M12 7a5 5 0 0 1 0 10"],
+ star:["M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6L12 16.7 6.6 19.6l1.1-6L3.2 9.4l6.1-.8z"],
+ hammer:["M14 3l7 7-3 3-7-7z","M11 10L4 17v3h3l7-7"],
+ book:["M5 4a2 2 0 0 1 2-2h12v18H7a2 2 0 0 0-2 2z","M5 20a2 2 0 0 1 2-2h12"],
+ map:["M4 6l5-2 6 2 5-2v14l-5 2-6-2-5 2z","M9 4v14M15 6v14"],
+ backpack:["M7 8a5 5 0 0 1 10 0v11a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2z","M9 8V6a3 3 0 0 1 6 0v2","M9.5 13h5v5h-5z"],
+ sound:["M4 10v4h3l5 4V6l-5 4z","M15.5 9.5a4 4 0 0 1 0 5","M18 7a7.5 7.5 0 0 1 0 10"],
+ mute:["M4 10v4h3l5 4V6l-5 4z","M16 9l6 6M22 9l-6 6"],
+ pause:["M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"],
+ skip:["M5 5l8 7-8 7z","M16 5h3v14h-3z"],
+ play:["M7 4l13 8-13 8z"],
+ box:["M4 8l8-4 8 4v8l-8 4-8-4z","M4 8l8 4 8-4","M12 12v8"],
+ lock:["M7 11h10v9H7z","M9 11V8a3 3 0 0 1 6 0v3","M12 14.5v2"],
+ unlock:["M7 11h10v9H7z","M9 11V8a3 3 0 0 1 5.8-1.2","M12 14.5v2"],
+ radio:["M4 11h16v9H4z","M6 11L18 3","M8 15.5h4","M16.5 13.5a2 2 0 1 0 0 4a2 2 0 1 0 0-4"],
+ cart:["M3 5h3l2.5 11h10L21 8H7","M9 18.4a1.6 1.6 0 1 0 0 3.2a1.6 1.6 0 1 0 0-3.2","M17 18.4a1.6 1.6 0 1 0 0 3.2a1.6 1.6 0 1 0 0-3.2"],
+ bolt:["M13 2L4.5 13.5H11L9.5 22 19 10h-6.5z"],
+ battery:["M3 8h15v8H3z","M21 11v2","M6 11v2M9.5 11v2M13 11v2"],
+ drop:["M12 3c3.2 4.2 6 7.4 6 11a6 6 0 1 1-12 0c0-3.6 2.8-6.8 6-11z"],
+ blood:["M12 3c3.2 4.2 6 7.4 6 11a6 6 0 1 1-12 0c0-3.6 2.8-6.8 6-11z"],
+ med:["M9 4h6v5h5v6h-5v5H9v-5H4V9h5z"],
+ can:["M7 4h10v16H7z","M7 8h10M7 16h10"],
+ ammo:["M5 21V9l1.5-4L8 9v12z","M10.5 21V9L12 5l1.5 4v12z","M16 21V9l1.5-4L19 9v12z"],
+ grenade:["M12 8a6 6 0 1 0 0 12a6 6 0 1 0 0-12","M10 8V5h4v3","M14 5l3-2"],
+ bandage:["M4 9h16v7H4z","M10 10.5h4v4h-4z"],
+ key:["M15 9a5 5 0 1 0-5 5","M11.5 12.5L4 20","M7 17l3 3","M9.5 14.5l2.5 2.5"],
+ person:["M12 5a3.5 3.5 0 1 0 0 7a3.5 3.5 0 1 0 0-7","M5 21a7 7 0 0 1 14 0"],
+ gear:["M10 3h4l.7 3.2 2.9-1.4 2.8 2.8-1.4 2.9L22 12l-2.9 1.5 1.4 2.9-2.8 2.8-2.9-1.4L14 21h-4l-.7-3.2-2.9 1.4-2.8-2.8L5 13.5 2.1 12 5 10.5 3.6 7.6l2.8-2.8 2.9 1.4z","M12 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6"],
+ chip:["M7 7h10v10H7z","M10 10h4v4h-4z","M9 7V4M15 7V4M9 20v-3M15 20v-3M7 9H4M7 15H4M20 9h-3M20 15h-3"],
+ fuel:["M6 21V6a2 2 0 0 1 2-2h5a2 2 0 0 1 2 2v15","M4 21h13","M15 9l3 3v6a2 2 0 0 0 4 0v-7l-3-4","M9 8h3.5v5H9z"],
+ log:["M4 9h13a3.5 3.5 0 0 1 0 7H4z","M4 9a3.5 3.5 0 1 0 0 7a3.5 3.5 0 1 0 0-7","M7 12.5h7"],
+ scrap:["M12 3l7.8 4.5v9L12 21l-7.8-4.5v-9z","M12 8.8a3.2 3.2 0 1 0 0 6.4a3.2 3.2 0 1 0 0-6.4"],
+ shield:["M12 3l7 2.5V12c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V5.5z","M9 12l2 2 4-4"],
+ pistol:["M3 8h14l3 4h-7l-1.2 7H7.5L6.3 12H3z","M6 8V6h4v2"],
+ shotgun:["M2 10h15","M2 13h12","M14 10l4-1 4 4-2 2-4-2","M5 13l-1 5h4l1-5"],
+ smg:["M3 9h15v4H9l-1 7H5l1-7H3z","M18 10h3v3h-3","M10 6h5v3h-5z"],
+ crossbow:["M4 5a10 10 0 0 1 16 0","M12 5v14","M8 19h8","M12 5l-2 4M12 5l2 4"],
+ wall:["M3 6h18v12H3z","M3 10h18M3 14h18","M8 6v4M16 6v4M12 10v4M8 14v4M16 14v4"],
+ gate:["M6 21V4h12v17","M6 4l12 13","M18 4L6 17"],
+ sandbag:["M4 17a4 3 0 0 1 8 0a4 3 0 0 1 8 0","M6 12a4 3 0 0 1 8 0a4 3 0 0 1 4-2.6","M4 20h16"],
+ spikes:["M4 20L7 8l3 12","M10 20l3-14 3 14","M16 20l2.5-10L21 20","M3 20h18"],
+ flood:["M12 21v-8","M7 21h10","M6 5h12l-2 8H8z","M9 9h.01M12 9h.01M15 9h.01"],
+ gen:["M4 8h16v11H4z","M4 12h16","M13 9l-2.5 4H13l-1 4 3.5-5H13z"],
+ turret:["M5 20h14","M8 20v-4h8v4","M12 16V9","M12 9h8","M7 9a5 5 0 0 1 10 0"],
+ flame:["M12 3c1 4-4 6-4 10a4.5 4.5 0 0 0 9 0c0-2-1-3.5-2-5-.3 1.2-1 2-2 2.5C13.5 8 13 5 12 3z"],
+ shock:["M13 3L6 13h5l-1.5 8L18 10h-5z"],
+ scope:["M12 5a7 7 0 1 0 0 14a7 7 0 1 0 0-14","M12 2v5M12 17v5M2 12h5M17 12h5"],
+ wire:["M4 15a4 4 0 1 1 8 0a4 4 0 1 1-8 0","M12 9a4 4 0 1 1 8 0a4 4 0 1 1-8 0","M8 19a3.5 3.5 0 1 1 7 0"],
+ mine:["M4 18a8 6 0 0 1 16 0z","M12 12V8","M8 13l-2-3M16 13l2-3"],
+ wrench:["M15 4a5 5 0 0 0-6.6 6L4 14.4V20h5.6L14 15.6A5 5 0 0 0 20 9l-3.5 3.5L13 9l3-3.5A5 5 0 0 0 15 4z"],
+ pot:["M5 11h14l-1.5 9h-11z","M4 11h16","M9 7c0-1.5 1-1.5 1-3M14 7c0-1.5 1-1.5 1-3"],
+ medbay:["M5 5h14v14H5z","M12 8v8M8 12h8"],
+ bed:["M3 18v-8","M3 14h18v4","M3 16h18","M6 11.5h5V14H6z"],
+ sprout:["M12 21v-8","M12 13c0-4-3-6-7-6 0 4 3 6 7 6z","M12 11c0-4 3-6 7-6 0 4-3 6-7 6z"],
+ collector:["M7 5h10v15H7z","M7 10h10","M12 13c1.2 1.6 2 2.6 2 3.8a2 2 0 1 1-4 0c0-1.2.8-2.2 2-3.8z"],
+ boots:["M8 3h5v9l6 3v5H8z","M8 20h11"],
+ meal:["M4 12h16a8 6 0 0 1-16 0z","M9 8c0-1.5 1-1.5 1-3M14 8c0-1.5 1-1.5 1-3"],
+ check:["M4 12.5l5 5L20 6.5"],
+ warning:["M12 4L22 20H2z","M12 10v5","M12 17.8h.01"],
+ heart:["M12 20s-7-4.6-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.4-9 9-9 9z"],
+ target:["M12 4a8 8 0 1 0 0 16a8 8 0 1 0 0-16","M12 8a4 4 0 1 0 0 8a4 4 0 1 0 0-8"],
+ wind:["M3 8h10a3 3 0 1 0-3-3","M2 12h14a3 3 0 1 1-3 3","M4 16h7"],
+ building:["M6 21V4h12v17","M4 21h16","M9.5 8h2M13.5 8h2M9.5 12h2M13.5 12h2","M11 21v-3h2v3"],
+ trash:["M5 7h14","M9 7V4h6v3","M7 7l1 13h8l1-13","M10 11v6M14 11v6"],
+ arrowUp:["M12 20V5","M6 11l6-6 6 6"],
+ coin:["M12 4a8 8 0 1 0 0 16a8 8 0 1 0 0-16","M12 7v10","M15 9.5c-.7-1-4.8-1.2-4.8.8 0 2.6 5.6 1.4 5.6 3.7 0 2-4.1 1.8-5.3.5"],
+ syringe:["M14 4l6 6","M12 6l6 6-7 7H5v-6z","M5 19l-2 2"],
+ dish:["M5 5a9 9 0 0 0 14 14","M5 5l7 7","M12 12l7-3"],
+ inbox:["M4 13l3-8h10l3 8v7H4z","M4 13h5l1.5 2h3L15 13h5"],
+ thermo:["M10 4a2 2 0 0 1 4 0v9a4.5 4.5 0 1 1-4 0z"],
+ drone:["M7 4.5a2.5 2.5 0 1 0 0 5a2.5 2.5 0 1 0 0-5","M17 4.5a2.5 2.5 0 1 0 0 5a2.5 2.5 0 1 0 0-5","M7 14.5a2.5 2.5 0 1 0 0 5a2.5 2.5 0 1 0 0-5","M17 14.5a2.5 2.5 0 1 0 0 5a2.5 2.5 0 1 0 0-5","M10 10h4v4h-4z"],
+ skull:["M7 18v-6a5 5 0 1 1 10 0v6","M9 21v-3M12 21v-3M15 21v-3","M9.5 13h.01M14.5 13h.01"],
+ home:["M4 11l8-7 8 7","M6 10v10h12V10"],
+ doc:["M7 3h7l4 4v14H7z","M14 3v4h4","M10 12h5M10 16h5"],
+ trophy:["M8 4h8v5a4 4 0 0 1-8 0z","M8 5H5a3 3 0 0 0 3 4M16 5h3a3 3 0 0 1-3 4","M12 13v4M8 21h8"],
+ gauge:["M5 19a9 9 0 1 1 14 0","M12 14l4-5"],
+ ban:["M12 4a8 8 0 1 0 0 16a8 8 0 1 0 0-16","M6 6l12 12"],
+ phone:["M8 2.5h8a1.5 1.5 0 0 1 1.5 1.5v16a1.5 1.5 0 0 1-1.5 1.5H8A1.5 1.5 0 0 1 6.5 20V4A1.5 1.5 0 0 1 8 2.5z","M10.5 5.5h3","M11 18.5h2"],
+ crown:["M4 18l-1-9 5 4 4-7 4 7 5-4-1 9z","M5 21h14"],
+ eye:["M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z","M12 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6"],
+ door:["M6 21V4h12v17","M4 21h16","M15 12h.01"],
+ recycle:["M7 19a7 7 0 0 1-2-5","M17 5a7 7 0 0 1 2 5","M5 10l0 4 4-1","M19 14l0-4-4 1"],
+};
+const ICON_FILLED=new Set(['star','bolt','blood','play','pause','skip','heart']);
+function icon(name,cls){
+ const paths=ICON_PATHS[name]||ICON_PATHS.box;
+ return '<svg class="ic'+(ICON_FILLED.has(name)?' fill':'')+(cls?' '+cls:'')+
+  '" viewBox="0 0 24 24" aria-hidden="true">'+paths.map(d=>'<path d="'+d+'"/>').join('')+'</svg>';
+}
+const _pathCache={};
+function drawGlyph(name,x,y,size,color,c){
+ c=c||ctx;
+ const paths=ICON_PATHS[name]||ICON_PATHS.box;
+ c.save();c.translate(x-size/2,y-size/2);c.scale(size/24,size/24);
+ c.strokeStyle=color;c.fillStyle=color;c.lineWidth=2;c.lineCap='round';c.lineJoin='round';
+ for(const d of paths){
+  if(!_pathCache[d])_pathCache[d]=new Path2D(d);
+  if(ICON_FILLED.has(name))c.fill(_pathCache[d]);else c.stroke(_pathCache[d]);
+ }
+ c.restore();
+}
+document.querySelectorAll('[data-ic]').forEach(el=>{el.innerHTML=icon(el.dataset.ic);});
+
 
 /* ---------- Audio (procedural) ---------- */
 const AudioSys={ctx:null,master:null,muted:false,rainGain:null,
@@ -568,35 +707,35 @@ const AudioSys={ctx:null,master:null,muted:false,rainGain:null,
 const WORLD={w:2600,h:2000};
 const BASE={x:1300,y:1000,r:540};
 const RES_DEF=[
- ['scrap','Scrap','#b8b0a0','🔩'],['wood','Wood','#c98d4e','🪵'],['metal','Metal','#9fb4c4','⚙️'],
- ['elec','Electronics','#7fc4e8','💻'],['fuel','Fuel','#e86a4a','⛽'],['food','Food','#a8c256','🥫'],
- ['water','Water','#6ac2e8','💧'],['meds','Medicine','#e87a8a','💊'],['ammo','Ammo','#f3c969','🧨']];
+ ['scrap','Scrap','#b8b0a0','scrap'],['wood','Wood','#c98d4e','log'],['metal','Metal','#9fb4c4','gear'],
+ ['elec','Electronics','#7fc4e8','chip'],['fuel','Fuel','#e86a4a','fuel'],['food','Food','#a8c256','can'],
+ ['water','Water','#6ac2e8','drop'],['meds','Medicine','#e87a8a','med'],['ammo','Ammo','#f3c969','ammo']];
 const WEAPONS={
- pistol:{name:'PISTOL',icon:'🔫',dmg:20,rate:.24,mag:12,reload:1.0,speed:900,spread:.035,pellets:1,noise:340,auto:false,kick:2},
- shotgun:{name:'SHOTGUN',icon:'💥',dmg:13,rate:.85,mag:6,reload:1.7,speed:820,spread:.13,pellets:7,noise:520,auto:false,kick:7},
- rifle:{name:'SMG',icon:'⚡',dmg:13,rate:.095,mag:32,reload:1.5,speed:980,spread:.07,pellets:1,noise:430,auto:true,kick:1.4},
- crossbow:{name:'CROSSBOW',icon:'🏹',dmg:65,rate:.75,mag:1,reload:.65,speed:760,spread:.004,pellets:1,noise:40,auto:false,kick:1,silent:true}};
+ pistol:{name:'PISTOL',icon:'pistol',dmg:20,rate:.24,mag:12,reload:1.0,speed:900,spread:.035,pellets:1,noise:340,auto:false,kick:2},
+ shotgun:{name:'SHOTGUN',icon:'shotgun',dmg:13,rate:.85,mag:6,reload:1.7,speed:820,spread:.13,pellets:7,noise:520,auto:false,kick:7},
+ rifle:{name:'SMG',icon:'smg',dmg:13,rate:.095,mag:32,reload:1.5,speed:980,spread:.07,pellets:1,noise:430,auto:true,kick:1.4},
+ crossbow:{name:'CROSSBOW',icon:'crossbow',dmg:65,rate:.75,mag:1,reload:.65,speed:760,spread:.004,pellets:1,noise:40,auto:false,kick:1,silent:true}};
 const BUILD={
- wall:{name:'Wall',icon:'🧱',cost:{wood:6},hp:300,power:0,desc:'Blocks the horde'},
- gate:{name:'Gate',icon:'🚪',cost:{wood:8,metal:2},hp:240,power:0,desc:'You pass, they don\'t'},
- sandbag:{name:'Sandbags',icon:'🛡️',cost:{scrap:8},hp:460,power:0,desc:'Tough, low cover'},
- spikes:{name:'Spikes',icon:'⚔️',cost:{wood:5,metal:4},hp:160,power:0,desc:'Shreds feet, walkable'},
- flood:{name:'Floodlight',icon:'💡',cost:{scrap:8,elec:3},hp:130,power:5,desc:'Exposes stalkers'},
- gen:{name:'Generator',icon:'🔋',cost:{scrap:25,metal:12,elec:8},hp:340,power:-34,desc:'+34 power'},
- mg:{name:'MG Turret',icon:'🎯',cost:{scrap:20,metal:10,elec:6},hp:230,power:9,turret:true,desc:'Fast, reliable'},
- sgt:{name:'Shotgun T.',icon:'💥',cost:{scrap:24,metal:12,elec:6},hp:250,power:9,turret:true,desc:'Close-range shredder'},
- flame:{name:'Flame T.',icon:'🔥',cost:{scrap:22,metal:8,fuel:8,elec:5},hp:220,power:8,turret:true,desc:'Burns clusters'},
- shock:{name:'Shock T.',icon:'⚡',cost:{scrap:18,elec:14,metal:6},hp:210,power:12,turret:true,desc:'Chains + stuns'},
- sniper:{name:'Sniper T.',icon:'🔭',cost:{scrap:26,metal:14,elec:10},hp:210,power:11,turret:true,desc:'Huge range & damage'},
- wire:{name:'Razor Wire',icon:'🪢',cost:{metal:6,scrap:4},hp:120,power:0,desc:'Slows + shreds, walkable'},
- mine:{name:'Land Mine',icon:'💣',cost:{scrap:10,fuel:4,elec:2},hp:40,power:0,desc:'One big boom'},
- bench:{name:'Workbench',icon:'🛠️',cost:{wood:16,scrap:14,metal:6},hp:260,power:2,facility:true,desc:'Advanced crafting'},
- kitchen:{name:'Kitchen',icon:'🍳',cost:{wood:12,scrap:12,fuel:4},hp:240,power:2,facility:true,desc:'Cook meals, purify water'},
- medbay:{name:'Med Bay',icon:'🩺',cost:{scrap:16,elec:6,meds:2},hp:240,power:4,facility:true,desc:'Heal + treat infection'},
- bed:{name:'Bunk Beds',icon:'🛏️',cost:{wood:18,scrap:6},hp:200,power:0,facility:true,desc:'Sleep to dusk, morale up'},
- storage:{name:'Storage',icon:'📦',cost:{wood:14,scrap:8},hp:300,power:0,facility:true,desc:'Stash weight off your back'},
- farm:{name:'Garden',icon:'🌱',cost:{wood:12,water:4},hp:160,power:0,facility:true,desc:'+food every dawn'},
- collector:{name:'Rain Collector',icon:'🛢️',cost:{scrap:12,metal:6},hp:180,power:0,facility:true,desc:'+water every dawn'}};
+ wall:{name:'Wall',icon:'wall',cost:{wood:6},hp:300,power:0,desc:'Blocks the horde'},
+ gate:{name:'Gate',icon:'gate',cost:{wood:8,metal:2},hp:240,power:0,desc:'You pass, they don\'t'},
+ sandbag:{name:'Sandbags',icon:'sandbag',cost:{scrap:8},hp:460,power:0,desc:'Tough, low cover'},
+ spikes:{name:'Spikes',icon:'spikes',cost:{wood:5,metal:4},hp:160,power:0,desc:'Shreds feet, walkable'},
+ flood:{name:'Floodlight',icon:'flood',cost:{scrap:8,elec:3},hp:130,power:5,desc:'Exposes stalkers'},
+ gen:{name:'Generator',icon:'gen',cost:{scrap:25,metal:12,elec:8},hp:340,power:-34,desc:'+34 power'},
+ mg:{name:'MG Turret',icon:'turret',cost:{scrap:20,metal:10,elec:6},hp:230,power:9,turret:true,desc:'Fast, reliable'},
+ sgt:{name:'Shotgun T.',icon:'turret',cost:{scrap:24,metal:12,elec:6},hp:250,power:9,turret:true,desc:'Close-range shredder'},
+ flame:{name:'Flame T.',icon:'flame',cost:{scrap:22,metal:8,fuel:8,elec:5},hp:220,power:8,turret:true,desc:'Burns clusters'},
+ shock:{name:'Shock T.',icon:'shock',cost:{scrap:18,elec:14,metal:6},hp:210,power:12,turret:true,desc:'Chains + stuns'},
+ sniper:{name:'Sniper T.',icon:'scope',cost:{scrap:26,metal:14,elec:10},hp:210,power:11,turret:true,desc:'Huge range & damage'},
+ wire:{name:'Razor Wire',icon:'wire',cost:{metal:6,scrap:4},hp:120,power:0,desc:'Slows + shreds, walkable'},
+ mine:{name:'Land Mine',icon:'mine',cost:{scrap:10,fuel:4,elec:2},hp:40,power:0,desc:'One big boom'},
+ bench:{name:'Workbench',icon:'wrench',cost:{wood:16,scrap:14,metal:6},hp:260,power:2,facility:true,desc:'Advanced crafting'},
+ kitchen:{name:'Kitchen',icon:'pot',cost:{wood:12,scrap:12,fuel:4},hp:240,power:2,facility:true,desc:'Cook meals, purify water'},
+ medbay:{name:'Med Bay',icon:'medbay',cost:{scrap:16,elec:6,meds:2},hp:240,power:4,facility:true,desc:'Heal + treat infection'},
+ bed:{name:'Bunk Beds',icon:'bed',cost:{wood:18,scrap:6},hp:200,power:0,facility:true,desc:'Sleep to dusk, morale up'},
+ storage:{name:'Storage',icon:'box',cost:{wood:14,scrap:8},hp:300,power:0,facility:true,desc:'Stash weight off your back'},
+ farm:{name:'Garden',icon:'sprout',cost:{wood:12,water:4},hp:160,power:0,facility:true,desc:'+food every dawn'},
+ collector:{name:'Rain Collector',icon:'collector',cost:{scrap:12,metal:6},hp:180,power:0,facility:true,desc:'+water every dawn'}};
 const TURRET={
  mg:{range:300,rate:.16,dmg:11,speed:900,spread:.05},
  sgt:{range:190,rate:.95,dmg:9,pellets:6,spread:.16,speed:780},
@@ -634,18 +773,18 @@ const touch={active:false,moveX:0,moveY:0,aimX:0,aimY:0,firing:false};
 
 function newGame(){
  const buildings=[
-  {x:240,y:180,w:360,h:240,type:'hospital',name:'ST. MERCY HOSPITAL',icon:'🏥',color:'#5a626c',accent:'#c73e2e'},
-  {x:1080,y:120,w:440,h:210,type:'apartments',name:'HARROW APARTMENTS',icon:'🏢',color:'#5c5348',accent:'#c9a227'},
-  {x:1980,y:180,w:380,h:240,type:'police',name:'PRECINCT 9',icon:'🚔',color:'#46505e',accent:'#3e7ea6'},
-  {x:200,y:820,w:330,h:300,type:'grocery',name:'FRESHMART',icon:'🛒',color:'#54604e',accent:'#a8c256'},
-  {x:2070,y:820,w:330,h:300,type:'hardware',name:'IRONWORKS HARDWARE',icon:'🔨',color:'#60544a',accent:'#e07b39'},
-  {x:260,y:1560,w:380,h:260,type:'tech',name:'VOLT ELECTRONICS',icon:'💻',color:'#48525e',accent:'#7fc4e8'},
-  {x:1080,y:1660,w:440,h:220,type:'apartments',name:'THE WEXLEY',icon:'🏢',color:'#5a4e52',accent:'#c98db0'},
-  {x:1960,y:1560,w:380,h:260,type:'gas',name:'GAS & GO',icon:'⛽',color:'#5e584a',accent:'#e86a4a'},
-  {x:640,y:520,w:230,h:180,type:'apartments',name:'RUINED FLATS',icon:'🏚️',color:'#4e4a44',accent:'#9a927e'},
-  {x:1730,y:520,w:230,h:180,type:'tech',name:'RADIO SHACK RUIN',icon:'📻',color:'#4a5058',accent:'#7fc4e8'},
-  {x:640,y:1300,w:230,h:180,type:'grocery',name:'CORNER DELI',icon:'🥪',color:'#54584a',accent:'#a8c256'},
-  {x:1730,y:1300,w:230,h:180,type:'hardware',name:'SCRAPYARD',icon:'♻️',color:'#585048',accent:'#e07b39'}];
+  {x:240,y:180,w:360,h:240,type:'hospital',name:'ST. MERCY HOSPITAL',icon:'med',color:'#5a626c',accent:'#c73e2e'},
+  {x:1080,y:120,w:440,h:210,type:'apartments',name:'HARROW APARTMENTS',icon:'building',color:'#5c5348',accent:'#c9a227'},
+  {x:1980,y:180,w:380,h:240,type:'police',name:'PRECINCT 9',icon:'shield',color:'#46505e',accent:'#3e7ea6'},
+  {x:200,y:820,w:330,h:300,type:'grocery',name:'FRESHMART',icon:'cart',color:'#54604e',accent:'#a8c256'},
+  {x:2070,y:820,w:330,h:300,type:'hardware',name:'IRONWORKS HARDWARE',icon:'hammer',color:'#60544a',accent:'#e07b39'},
+  {x:260,y:1560,w:380,h:260,type:'tech',name:'VOLT ELECTRONICS',icon:'chip',color:'#48525e',accent:'#7fc4e8'},
+  {x:1080,y:1660,w:440,h:220,type:'apartments',name:'THE WEXLEY',icon:'building',color:'#5a4e52',accent:'#c98db0'},
+  {x:1960,y:1560,w:380,h:260,type:'gas',name:'GAS & GO',icon:'fuel',color:'#5e584a',accent:'#e86a4a'},
+  {x:640,y:520,w:230,h:180,type:'apartments',name:'RUINED FLATS',icon:'building',color:'#4e4a44',accent:'#9a927e'},
+  {x:1730,y:520,w:230,h:180,type:'tech',name:'RADIO SHACK RUIN',icon:'chip',color:'#4a5058',accent:'#7fc4e8'},
+  {x:640,y:1300,w:230,h:180,type:'grocery',name:'CORNER DELI',icon:'cart',color:'#54584a',accent:'#a8c256'},
+  {x:1730,y:1300,w:230,h:180,type:'hardware',name:'SCRAPYARD',icon:'hammer',color:'#585048',accent:'#e07b39'}];
  G={mode:'play',paused:false,day:1,phase:'day',phaseT:150,phaseLen:150,time:0,shake:0,flash:0,
   cam:{x:BASE.x,y:BASE.y},buildings,
   player:{x:BASE.x,y:BASE.y+90,r:15,hp:100,maxhp:100,st:100,inf:0,hunger:88,thirst:82,bleed:0,angle:-Math.PI/2,speed:225,walk:0,dashT:0,dashCd:0,hurtT:0,meleeCd:0,regen:0},
@@ -657,7 +796,7 @@ function newGame(){
   quests:{main:null,side:null,completed:[]},lore:[],loreNotes:[],interior:null,uiOpen:false,
   trader:{x:BASE.x+392,y:BASE.y+330,name:'Mara',angle:-2.2,discount:0,haggledDay:0,recruited:false},
   tutorial:{loot:false,build:false,talk:false,inside:false,night:false},
-  stats:{crafted:0,searched:0,talked:0,traded:0,choices:0},
+  stats:{crafted:0,searched:0,talked:0,traded:0,choices:0,lootedByType:{}},
   seed:Math.floor(Math.random()*99999),bloodMoon:false,eventDay:0,
   curWeapon:'pistol',fireCd:0,reloadT:0,
   core:{x:BASE.x,y:BASE.y-40,r:34,hp:700,maxhp:700,angle:0},
@@ -666,11 +805,17 @@ function newGame(){
   buildMode:false,buildSel:'wall',tool:'build',dmgMul:1,turretMul:1,speedMul:1,channel:null,near:null,
   noise:{x:0,y:0,r:0,t:0},groanT:3,attackDir:'',perkPending:false,nightTotal:0,nightKilled:0,bossSpawned:false};
  // starting base: ring of walls with gates N/S/E/W, generator, MG turret, floodlights
- const R=300,step=40;
- for(let x=BASE.x-R;x<=BASE.x+R;x+=step){addStruct('wall',x,BASE.y-R,true);addStruct('wall',x,BASE.y+R,true);}
- for(let y=BASE.y-R+step;y<=BASE.y+R-step;y+=step){addStruct('wall',BASE.x-R,y,true);addStruct('wall',BASE.x+R,y,true);}
- [[BASE.x,BASE.y-R],[BASE.x,BASE.y+R],[BASE.x-R,BASE.y],[BASE.x+R,BASE.y]].forEach(([x,y])=>{
-   const s=G.structures.find(s=>Math.abs(s.x-x)<2&&Math.abs(s.y-y)<2);if(s){s.type='gate';s.hp=s.maxhp=BUILD.gate.hp;}});
+ // R=300 with step=40 never lands a wall on a cardinal midpoint (1300/1000),
+ // so skip the two walls straddling each midpoint and place gates explicitly.
+ const R=300,step=40,gatePts=[[BASE.x,BASE.y-R],[BASE.x,BASE.y+R],[BASE.x-R,BASE.y],[BASE.x+R,BASE.y]];
+ const nearGate=(x,y)=>gatePts.some(([gx,gy])=>Math.abs(x-gx)<34&&Math.abs(y-gy)<34);
+ for(let x=BASE.x-R;x<=BASE.x+R;x+=step){
+  if(!nearGate(x,BASE.y-R))addStruct('wall',x,BASE.y-R,true);
+  if(!nearGate(x,BASE.y+R))addStruct('wall',x,BASE.y+R,true);}
+ for(let y=BASE.y-R+step;y<=BASE.y+R-step;y+=step){
+  if(!nearGate(BASE.x-R,y))addStruct('wall',BASE.x-R,y,true);
+  if(!nearGate(BASE.x+R,y))addStruct('wall',BASE.x+R,y,true);}
+ ensureBaseGates();
  addStruct('gen',BASE.x+110,BASE.y-30,true);
  addStruct('mg',BASE.x+220,BASE.y-220,true);
  addStruct('mg',BASE.x-220,BASE.y+220,true);
@@ -678,7 +823,7 @@ function newGame(){
  addStruct('flood',BASE.x+220,BASE.y+220,true);
  addStruct('spikes',BASE.x,BASE.y+R+40,true);addStruct('spikes',BASE.x,BASE.y-R-40,true);
  addStruct('bench',BASE.x-110,BASE.y+70,true);
- addStruct('storage',BASE.x+40,BASE.y+130,true);
+ addStruct('storage',BASE.x+40,BASE.y+160,true);
  addStruct('bed',BASE.x-150,BASE.y-60,true);
  makeCrates();makeGround();makeLoreNotes();initQuests();
  startDay(1,true);
@@ -686,6 +831,51 @@ function newGame(){
 function addStruct(type,x,y,free){
  const d=BUILD[type];const s={type,x,y,hp:d.hp,maxhp:d.hp,lvl:1,angle:rand(0,TAU),cd:0,flash:0,turret:!!d.turret,dead:false};
  G.structures.push(s);return s;
+}
+/* Gates let the player pass (not in structBlocksPlayer) but block and are
+   attacked by zombies (updateZombies collides with every non-trap structure).
+   Fresh rings are generated with a gap at each cardinal midpoint; legacy
+   save codes have two walls straddling each midpoint and no gates at all.
+   Repair only that ring pattern: player-built structures elsewhere, and any
+   gate the player already placed near a midpoint, are left untouched. */
+function ensureBaseGates(){
+ const R=300;
+ const pts=[[BASE.x,BASE.y-R],[BASE.x,BASE.y+R],[BASE.x-R,BASE.y],[BASE.x+R,BASE.y]];
+ for(const [gx,gy] of pts){
+  if(G.structures.some(s=>s.type==='gate'&&!s.dead&&dist(s.x,s.y,gx,gy)<48))continue;
+  // legacy ring: walls exactly 20px either side of the midpoint along the edge
+  const horiz=gy!==BASE.y;
+  const straddle=G.structures.filter(s=>s.type==='wall'&&!s.dead&&
+   Math.abs((horiz?s.y:s.x)-(horiz?gy:gx))<2&&
+   Math.abs(Math.abs((horiz?s.x:s.y)-(horiz?gx:gy))-20)<2);
+  if(straddle.length){
+   const lvl=Math.max(...straddle.map(s=>s.lvl||1));
+   const ratio=straddle.reduce((a,s)=>a+s.hp/s.maxhp,0)/straddle.length;
+   G.structures=G.structures.filter(s=>!straddle.includes(s));
+   const gate=addStruct('gate',gx,gy,true);
+   gate.lvl=lvl;gate.maxhp=Math.round(BUILD.gate.hp*Math.pow(1.45,lvl-1));
+   gate.hp=Math.max(1,Math.round(gate.maxhp*ratio));
+   continue;
+  }
+  // a single wall sealing the midpoint: convert it in place
+  const sealing=G.structures.filter(s=>s.type==='wall'&&!s.dead&&dist(s.x,s.y,gx,gy)<30)
+   .sort((a,b)=>dist(a.x,a.y,gx,gy)-dist(b.x,b.y,gx,gy))[0];
+  if(sealing){
+   const ratio=sealing.hp/sealing.maxhp;
+   sealing.type='gate';
+   sealing.maxhp=Math.round(BUILD.gate.hp*Math.pow(1.45,(sealing.lvl||1)-1));
+   sealing.hp=Math.max(1,Math.round(sealing.maxhp*ratio));
+   continue;
+  }
+  // open gap with nothing blocking it: drop a gate in, unless the player
+  // already built something solid on that exact spot
+  const blocked=G.structures.some(s=>!s.dead&&
+   !['spikes','wire','mine'].includes(s.type)&&Math.abs(s.x-gx)<36&&Math.abs(s.y-gy)<36);
+  if(!blocked)addStruct('gate',gx,gy,true);
+ }
+ const gates=pts.filter(([gx,gy])=>G.structures.some(s=>s.type==='gate'&&!s.dead&&dist(s.x,s.y,gx,gy)<48)).length;
+ if(gates<4)console.warn('Dead Frequency: only '+gates+'/4 base gates present');
+ return gates;
 }
 const LOOT={
  hospital:{meds:[2,4],food:[0,1],water:[1,3],scrap:[4,10]},police:{ammo:[40,80],scrap:[4,10],metal:[2,6]},
@@ -744,9 +934,10 @@ function chapterFor(day){
 }
 const SIDE_DEFS=[
  {kind:'fetch',make:()=>{const t=choice(['hospital','police','grocery','hardware','tech','gas']);
-   return{title:'Trader run: '+t+' supplies',desc:'Loot 2 crates at a '+t+' location for Mara.',need:2,base:G.looted,
+   const count=()=>((G.stats.lootedByType||{})[t]||0);
+   return{title:'Trader run: '+t+' supplies',desc:'Loot 2 crates at a '+t+' location for Mara.',need:2,base:count(),
     target:()=>{const b=G.buildings.find(b=>b.type===t);return b?{x:b.x+b.w/2,y:b.y+b.h+40}:null;},
-    prog:q=>Math.min(G.looted-q.base,q.need)+'/'+q.need+' crates',done:q=>G.looted-q.base>=q.need};}},
+    prog:q=>Math.min(count()-q.base,q.need)+'/'+q.need+' crates',done:q=>count()-q.base>=q.need};}},
  {kind:'clear',make:()=>({title:'Clear the streets',desc:'Kill 18 zombies before dawn.',need:18,base:G.kills,target:()=>null,
     prog:q=>Math.min(G.kills-q.base,q.need)+'/'+q.need+' kills',done:q=>G.kills-q.base>=q.need})},
  {kind:'build',make:()=>({title:'Fortify',desc:'Build or upgrade 4 structures.',need:4,base:G.built,target:()=>({x:BASE.x,y:BASE.y}),
@@ -754,9 +945,10 @@ const SIDE_DEFS=[
  {kind:'gather',make:()=>{const r=choice(['wood','scrap','metal','elec','fuel']);
    return{title:'Stockpile: '+r,desc:'Hold 60 '+r+' in your pack and storage combined.',need:60,base:0,
     target:()=>null,prog:q=>Math.min(totalRes(r),q.need)+'/'+q.need+' '+r,done:q=>totalRes(r)>=q.need};}},
- {kind:'inside',make:()=>({title:'Room by room',desc:'Enter a building and search 3 containers inside.',need:3,base:G.stats.searched,
-    target:()=>{const b=choice(G.buildings);return{x:b.x+b.w/2,y:b.y+b.h+30};},
-    prog:q=>Math.min(G.stats.searched-q.base,q.need)+'/'+q.need+' searched',done:q=>G.stats.searched-q.base>=q.need})}];
+ {kind:'inside',make:()=>{const b=choice(G.buildings);
+   return{title:'Room by room',desc:'Enter '+b.name+' and search 3 containers inside.',need:3,base:G.stats.searched,
+    target:()=>({x:b.x+b.w/2,y:b.y+b.h+30}),
+    prog:q=>Math.min(G.stats.searched-q.base,q.need)+'/'+q.need+' searched',done:q=>G.stats.searched-q.base>=q.need};}}];
 function totalRes(k){return Math.floor((G.res[k]||0)+(G.storage[k]||0));}
 function initQuests(){
  G.quests.main={day:G.day,done:false};G.quests.mainBase=0;
@@ -765,7 +957,7 @@ function initQuests(){
 function newSideQuest(){
  const q=choice(SIDE_DEFS).make();q.doneFlag=false;
  G.quests.side=q;
- toast('📖 New side quest: <b>'+q.title+'</b> — '+q.desc);
+ toast('New side quest: <b>'+q.title+'</b> — '+q.desc);
 }
 function questTarget(){
  if(!G||G.interior)return null;
@@ -782,7 +974,7 @@ function tickQuests(dt){
  if(G.quests.main&&!G.quests.main.done&&ch.done()){
   G.quests.main.done=true;G.quests.completed.push(ch.title);
   G.res.scrap+=40;G.score+=300;gainXP(70);
-  toast('⭐ <b>'+ch.title+' complete!</b> +40 scrap, +70 XP. The broadcast grows stronger.');
+  toast('<b>'+ch.title+' complete!</b> +40 scrap, +70 XP. The broadcast grows stronger.');
   AudioSys.dawn();updateHUD(true);
  }
  const q=G.quests.side;
@@ -791,7 +983,7 @@ function tickQuests(dt){
   const reward={scrap:irand(25,45),food:2,water:2,ammo:30};
   Object.keys(reward).forEach(k=>G.res[k]+=reward[k]);
   gainXP(45);G.score+=150;
-  toast('📖 Side quest done: <b>'+q.title+'</b> — Mara pays +'+reward.scrap+' scrap, food, water, ammo.');
+  toast('Side quest done: <b>'+q.title+'</b> — Mara pays +'+reward.scrap+' scrap, food, water, ammo.');
   AudioSys.loot();G.quests.side=null;setTimeout(()=>{if(G&&!G.over)newSideQuest();},2500);
   updateHUD(true);
  }
@@ -800,7 +992,7 @@ function gainXP(n){
  if(!G)return;G.xp+=n;
  let need=80+G.level*60;
  while(G.xp>=need){G.xp-=need;G.level++;G.skillPts++;
-  toast('⬆️ <b>Level '+G.level+'!</b> +1 skill point — spend it in the journal (📖).');
+  toast('<b>Level '+G.level+'!</b> +1 skill point — spend it in the journal ().');
   AudioSys.dawn();need=80+G.level*60;}
 }
 const WEIGHTS={scrap:.18,wood:.28,metal:.4,elec:.18,fuel:.3,food:.7,water:.8,meds:.25,ammo:.02,grenades:.6,bandages:.15,lockpicks:.05,parts:.3,meals:.8};
@@ -825,10 +1017,11 @@ function showDialogue(speaker,title,text,choices){
   box.appendChild(b);});
  $('dialogueScreen').classList.remove('hidden');
 }
-function closeDialogue(){$('dialogueScreen').classList.add('hidden');if(G)G.uiOpen=false;}
+function closeDialogue(){$('dialogueScreen').classList.add('hidden');
+ if(G)G.uiOpen=['journalScreen','invScreen','mapScreen'].some(s=>!$(s).classList.contains('hidden'));}
 function price(n){return Math.max(1,Math.round(n*(1-(G.trader.discount||0))));}
-function traderDialogue(){
- G.stats.talked++;G.tutorial.talk=true;
+function traderDialogue(refresh){
+ if(!refresh){G.stats.talked++;G.tutorial.talk=true;}
  const t=G.trader;
  const lines=[
   '“Scrap talks, operator. Everything else is just noise — and noise gets you killed.”',
@@ -836,62 +1029,62 @@ function traderDialogue(){
   '“Blood Moon math is simple: walls, turrets, ammo, friends. In that order.”',
   '“I walked the subway once. Once. Loot the buildings, skip the tunnels.”'];
  const buy=(label,cost,fn,sub)=>({label:label+' — '+price(cost)+' scrap',sub:sub||'',
-  disabled:G.res.scrap<price(cost),keepOpen:true,fn:()=>{G.res.scrap-=price(cost);fn();G.stats.traded++;updateHUD(true);traderDialogue();}});
+  disabled:G.res.scrap<price(cost),keepOpen:true,fn:()=>{G.res.scrap-=price(cost);fn();G.stats.traded++;updateHUD(true);traderDialogue(true);}});
  const choices=[
-  buy('💊 Medicine ×2',34,()=>G.res.meds+=2),
-  buy('🧨 Ammo ×60',26,()=>G.res.ammo+=60),
-  buy('🥫 Food ×3 · 💧 Water ×3',30,()=>{G.res.food+=3;G.res.water+=3;}),
-  buy('🩹 Bandages ×3',20,()=>G.res.bandages+=3),
-  buy('🔓 Lockpicks ×2',26,()=>G.res.lockpicks+=2,'For locked rooms inside buildings'),
-  buy('💣 Grenades ×2',44,()=>G.res.grenades+=2)];
- if(G.equipment.armor<3)choices.push(buy('🛡️ Armor tier '+(G.equipment.armor+1),[90,160,240][G.equipment.armor],
-  ()=>{G.equipment.armor++;toast('🛡️ Armor tier '+G.equipment.armor+' equipped.');},'Permanent damage reduction'));
- if(G.equipment.backpack<2)choices.push(buy('🎒 Bigger backpack',G.equipment.backpack?150:80,
-  ()=>{G.equipment.backpack++;toast('🎒 Carry capacity up.');},'+38 carry weight'));
- if(G.equipment.boots<1)choices.push(buy('🥾 Runner boots',70,
-  ()=>{G.equipment.boots=1;toast('🥾 +8% move speed.');}));
- choices.push({label:'🤝 Haggle',sub:t.haggledDay===G.day?'Already tried today':'Coin flip: 10% off, or prices rise',
+  buy('Medicine ×2',34,()=>G.res.meds+=2),
+  buy('Ammo ×60',26,()=>G.res.ammo+=60),
+  buy('Food ×3 · Water ×3',30,()=>{G.res.food+=3;G.res.water+=3;}),
+  buy('Bandages ×3',20,()=>G.res.bandages+=3),
+  buy('Lockpicks ×2',26,()=>G.res.lockpicks+=2,'For locked rooms inside buildings'),
+  buy('Grenades ×2',44,()=>G.res.grenades+=2)];
+ if(G.equipment.armor<3)choices.push(buy('Armor tier '+(G.equipment.armor+1),[90,160,240][G.equipment.armor],
+  ()=>{G.equipment.armor++;toast('Armor tier '+G.equipment.armor+' equipped.');},'Permanent damage reduction'));
+ if(G.equipment.backpack<2)choices.push(buy('Bigger backpack',G.equipment.backpack?150:80,
+  ()=>{G.equipment.backpack++;toast('Carry capacity up.');},'+38 carry weight'));
+ if(G.equipment.boots<1)choices.push(buy('Runner boots',70,
+  ()=>{G.equipment.boots=1;toast('+8% move speed.');}));
+ choices.push({label:'Haggle',sub:t.haggledDay===G.day?'Already tried today':'Coin flip: 10% off, or prices rise',
   disabled:t.haggledDay===G.day,keepOpen:true,fn:()=>{t.haggledDay=G.day;
-   if(Math.random()<.55){t.discount=.1;toast('🤝 Mara grins. “Fine. Ten percent, operator.”');}
-   else{t.discount=-.1;toast('🤝 Mara shakes her head. Prices just went up.','bad');}
-   traderDialogue();}});
- choices.push({label:'💰 Sell food, water & medicine',sub:'Half price, paid in scrap',keepOpen:true,fn:()=>{
+   if(Math.random()<.55){t.discount=.1;toast('Mara grins. “Fine. Ten percent, operator.”');}
+   else{t.discount=-.1;toast('Mara shakes her head. Prices just went up.','bad');}
+   traderDialogue(true);}});
+ choices.push({label:'Sell food, water & medicine',sub:'Half price, paid in scrap',keepOpen:true,fn:()=>{
    const sold=G.res.food+G.res.water+G.res.meds;
    if(sold<=0){toast('Nothing to sell.');return;}
    const pay=G.res.food*5+G.res.water*4+G.res.meds*9;
    G.res.food=0;G.res.water=0;G.res.meds=0;G.res.scrap+=pay;G.stats.traded++;
-   toast('💰 Sold supplies for '+pay+' scrap.');updateHUD(true);traderDialogue();}});
- if(!t.recruited&&G.day>=4)choices.push({label:'🏠 Join my base, Mara',sub:'Costs 6 food + 4 water · she guards as a veteran',
+   toast('Sold supplies for '+pay+' scrap.');updateHUD(true);traderDialogue(true);}});
+ if(!t.recruited&&G.day>=4)choices.push({label:'Join my base, Mara',sub:'Costs 6 food + 4 water · she guards as a veteran',
   disabled:G.res.food<6||G.res.water<4,fn:()=>{G.res.food-=6;G.res.water-=4;t.recruited=true;
    G.survivors.push({x:t.x,y:t.y,r:14,hp:110,maxhp:110,name:'Mara',trait:['Guard','+damage'],state:'guard',
     homeA:rand(0,TAU),angle:0,cd:0,walk:0,morale:80,coat:'#8a5a2a'});
-   toast('🛡️ <b>Mara</b> moved into your base. The caravan is yours now.');gainXP(60);updateHUD(true);}});
+   toast('<b>Mara</b> moved into your base. The caravan is yours now.');gainXP(60);updateHUD(true);}});
  choices.push({label:'Leave'});
- showDialogue('🛒 TRADER · SOUTHEAST CARAVAN','Mara the Trader',
+ showDialogue('TRADER · SOUTHEAST CARAVAN','Mara the Trader',
   choice(lines)+'<br><br>You carry <b>'+Math.floor(G.res.scrap)+' scrap</b>. '+(t.discount>0?'Haggled prices: 10% off.':t.discount<0?'Prices are up after that haggle.':''),
   choices);
 }
-function survivorDialogue(s){
- G.stats.talked++;G.tutorial.talk=true;
+function survivorDialogue(s,refresh){
+ if(!refresh){G.stats.talked++;G.tutorial.talk=true;}
  if(s.morale===undefined)s.morale=60;
  const stories={
   Guard:'“I held a stairwell for two nights with a fire axe. Your walls are better company.”',
   Medic:'“I was a nurse at St. Mercy. The hospital still has supplies — and my old coworkers.”',
   Engineer:'“Generators talk if you listen. Yours is humming in B-flat. That is good.”',
   Scavenger:'“I know which apartments the dead already emptied. Follow the quiet doors.”'};
- const jobBtn=(job,sub)=>({label:(s.trait[0]===job?'● ':'')+'Assign: '+job,sub:sub,keepOpen:true,
-  fn:()=>{s.trait=[job,TRAITS.find(t=>t[0]===job)[1]];toast('🧑 '+s.name+' is now your '+job+'.');survivorDialogue(s);}});
- showDialogue('🧑 SURVIVOR · MORALE '+Math.round(s.morale),'Talk to '+s.name,
+ const jobBtn=(job,sub)=>({label:(s.trait[0]===job?'':'')+'Assign: '+job,sub:sub,keepOpen:true,
+  fn:()=>{s.trait=[job,TRAITS.find(t=>t[0]===job)[1]];toast(escHtml(s.name)+' is now your '+job+'.');survivorDialogue(s,true);}});
+ showDialogue('SURVIVOR · MORALE '+Math.round(s.morale),'Talk to '+s.name,
   (stories[s.trait[0]]||'“Thanks for not leaving me out there.”')+
-  '<br><br>Job: <b>'+s.trait[0]+'</b> ('+s.trait[1]+') · Health '+Math.ceil(s.hp)+'/'+s.maxhp,
+  '<br><br>Job: <b>'+escHtml(s.trait[0])+'</b> ('+escHtml(s.trait[1])+') · Health '+Math.ceil(s.hp)+'/'+s.maxhp,
   [jobBtn('Guard','Shoots harder on defense'),jobBtn('Medic','Heals you over time'),
    jobBtn('Engineer','Repairs damaged structures'),jobBtn('Scavenger','Finds scrap by day'),
-   {label:s.state==='guard'?'🚶 Follow me':'🏠 Guard the base',keepOpen:true,fn:()=>{
+   {label:s.state==='guard'?'Follow me':'Guard the base',keepOpen:true,fn:()=>{
      s.state=s.state==='guard'?'follow':'guard';if(s.state==='guard')s.homeA=rand(0,TAU);
-     toast('🧑 '+s.name+(s.state==='follow'?' will follow you.':' is guarding the base.'));survivorDialogue(s);}},
-   {label:'🍲 Share a meal',sub:'1 food + 1 water · +25 morale, heals them',disabled:G.res.food<1||G.res.water<1,keepOpen:true,
+     toast(escHtml(s.name)+(s.state==='follow'?' will follow you.':' is guarding the base.'));survivorDialogue(s,true);}},
+   {label:'Share a meal',sub:'1 food + 1 water · +25 morale, heals them',disabled:G.res.food<1||G.res.water<1,keepOpen:true,
     fn:()=>{G.res.food--;G.res.water--;s.morale=Math.min(100,s.morale+25);s.hp=Math.min(s.maxhp,s.hp+30);
-     toast('🍲 '+s.name+' eats properly for once. Morale up.');updateHUD(true);survivorDialogue(s);}},
+     toast(escHtml(s.name)+' eats properly for once. Morale up.');updateHUD(true);survivorDialogue(s,true);}},
    {label:'Leave'}]);
 }
 const LORE=[
@@ -910,65 +1103,69 @@ function makeLoreNotes(){
 }
 function radioEvent(day){
  if(G.eventDay===day)return;G.eventDay=day;
- if(day===2)showDialogue('📻 87.9 FM · INCOMING','Strangers at the Gate',
+ if(day===2)showDialogue('87.9 FM · INCOMING','Strangers at the Gate',
   'A family of four found your broadcast and followed the signal to your walls. They are hungry, unarmed, and being followed by something slow. Your stores are not endless.',
-  [{label:'🍲 Feed them and send them to Mara',sub:'-3 food, -2 water · +morale, +XP, Mara sends supplies back',
+  [{label:'Feed them and send them to Mara',sub:'-3 food, -2 water · +morale, +XP, Mara sends supplies back',
     disabled:G.res.food<3||G.res.water<2,fn:()=>{G.res.food-=3;G.res.water-=2;G.res.scrap+=35;G.res.meds+=1;
      G.survivors.forEach(s=>s.morale=Math.min(100,(s.morale||60)+12));gainXP(50);
-     toast('📻 They made it to Mara. She sends 35 scrap and medicine in thanks.');updateHUD(true);}},
-   {label:'🔒 Keep the gate shut',sub:'Keep your supplies · survivor morale falls',fn:()=>{
+     toast('They made it to Mara. She sends 35 scrap and medicine in thanks.');updateHUD(true);}},
+   {label:'Keep the gate shut',sub:'Keep your supplies · survivor morale falls',fn:()=>{
      G.survivors.forEach(s=>s.morale=Math.max(0,(s.morale||60)-18));
-     toast('📻 The knocking stops before dusk. Nobody at base says anything.','bad');}}]);
- else if(day===4)showDialogue('📻 87.9 FM · INCOMING','The Cure Sample',
+     toast('The knocking stops before dusk. Nobody at base says anything.','bad');}}]);
+ else if(day===4)showDialogue('87.9 FM · INCOMING','The Cure Sample',
   'A dying courier reaches your gate with one sealed cure vial from the lost convoy. Your infection, your survivors, and Mara\'s buyers all want it. There is only one.',
-  [{label:'💉 Use it on yourself',sub:'Infection cleared, +40 HP',fn:()=>{G.player.inf=0;
-     G.player.hp=Math.min(G.player.maxhp,G.player.hp+40);toast('💉 The fever breaks. You feel human again.');updateHUD(true);}},
-   {label:'🧪 Give it to your medic / survivors',sub:'Survivor morale +30, they heal fully',fn:()=>{
+  [{label:'Use it on yourself',sub:'Infection cleared, +40 HP',fn:()=>{G.player.inf=0;
+     G.player.hp=Math.min(G.player.maxhp,G.player.hp+40);toast('The fever breaks. You feel human again.');updateHUD(true);}},
+   {label:'Give it to your medic / survivors',sub:'Survivor morale +30, they heal fully',fn:()=>{
      G.survivors.forEach(s=>{s.morale=Math.min(100,(s.morale||60)+30);s.hp=s.maxhp;});
-     gainXP(60);toast('🧪 Your people stand taller tonight.');}},
-   {label:'💰 Sell it to Mara',sub:'+180 scrap · morale falls',fn:()=>{G.res.scrap+=180;
+     gainXP(60);toast('Your people stand taller tonight.');}},
+   {label:'Sell it to Mara',sub:'+180 scrap · morale falls',fn:()=>{G.res.scrap+=180;
      G.survivors.forEach(s=>s.morale=Math.max(0,(s.morale||60)-15));
-     toast('💰 Mara pays without blinking. Some prices stay with you.');updateHUD(true);}}]);
- else if(day===6)showDialogue('📻 87.9 FM · FINAL WARNING','Tomorrow She Comes',
+     toast('Mara pays without blinking. Some prices stay with you.');updateHUD(true);}}]);
+ else if(day===6)showDialogue('87.9 FM · FINAL WARNING','Tomorrow She Comes',
   'Every receiver in the district picks up the same wet breathing under the static. The Hive Mother is gathering the horde for tomorrow\'s Blood Moon. How do you spend your last calm hours?',
-  [{label:'🛠️ Drill the defenses',sub:'All structures repaired, turrets +10% damage',fn:()=>{
-     G.structures.forEach(s=>s.hp=s.maxhp);G.turretMul*=1.1;toast('🛠️ Crews work until their hands shake. The base is ready.');}},
-   {label:'📡 Boost the transmitter',sub:'+120 score, +2 medicine from a listener drop',fn:()=>{
-     G.score+=120;G.res.meds+=2;toast('📡 A drone drops medicine on your roof. Someone is still out there.');updateHUD(true);}},
-   {label:'🍲 One good meal, together',sub:'-2 food · everyone heals, morale +25',disabled:G.res.food<2,fn:()=>{
+  [{label:'Drill the defenses',sub:'All structures repaired, turrets +10% damage',fn:()=>{
+     G.structures.forEach(s=>s.hp=s.maxhp);G.turretMul*=1.1;toast('Crews work until their hands shake. The base is ready.');}},
+   {label:'Boost the transmitter',sub:'+120 score, +2 medicine from a listener drop',fn:()=>{
+     G.score+=120;G.res.meds+=2;toast('A drone drops medicine on your roof. Someone is still out there.');updateHUD(true);}},
+   {label:'One good meal, together',sub:'-2 food · everyone heals, morale +25',disabled:G.res.food<2,fn:()=>{
      G.res.food-=2;G.player.hp=G.player.maxhp;
      G.survivors.forEach(s=>{s.hp=s.maxhp;s.morale=Math.min(100,(s.morale||60)+25);});
-     toast('🍲 Laughter, once, in the safehouse. Then the watch resumes.');updateHUD(true);}}]);
+     toast('Laughter, once, in the safehouse. Then the watch resumes.');updateHUD(true);}}]);
  else if(day>2&&Math.random()<.45){
   const ev=choice(['drop','fog','illness','sale']);
-  if(ev==='drop'){G.res.ammo+=50;G.res.food+=2;toast('📦 A supply drone drops ammo and food inside your walls.');}
-  if(ev==='fog')toast('🌫️ Thick fog today. Stalkers love this. Floodlights up.');
-  if(ev==='sale'){G.trader.discount=.15;toast('🛒 Mara is running a sale today: 15% off.');}
+  if(ev==='drop'){G.res.ammo+=50;G.res.food+=2;toast('A supply drone drops ammo and food inside your walls.');}
+  if(ev==='fog')toast('Thick fog today. Stalkers love this. Floodlights up.');
+  if(ev==='sale'){G.trader.discount=.15;toast('Mara is running a sale today: 15% off.');}
   if(ev==='illness'&&G.survivors.length){const s=choice(G.survivors);s.hp=Math.max(15,s.hp-25);
-   toast('🤒 '+s.name+' is feverish. A med bay or medicine would help.','bad');}
+   toast(escHtml(s.name)+' is feverish. A med bay or medicine would help.','bad');}
   updateHUD(true);
  }
 }
 /* ----- crafting ----- */
 const RECIPES=[
- {label:'🧨 +50 Ammo',cost:{scrap:8},fn:()=>G.res.ammo+=50,desc:'Workbench not required'},
- {label:'💣 +2 Grenades',cost:{scrap:6,fuel:3},fn:()=>G.res.grenades+=2},
- {label:'🩹 +3 Bandages',cost:{meds:1},fn:()=>G.res.bandages+=3,desc:'Stops bleeding'},
- {label:'🔓 +2 Lockpicks',cost:{metal:4},fn:()=>G.res.lockpicks+=2,desc:'Open locked rooms quietly',need:'bench'},
- {label:'💊 +2 Medicine',cost:{scrap:10,parts:1},fn:()=>G.res.meds+=2,need:'medbay'},
- {label:'🍲 Cooked Meal ×2',cost:{food:1,water:1,fuel:1},fn:()=>G.res.meals=(G.res.meals||0)+2,desc:'Big hunger + HP restore',need:'kitchen'},
- {label:'💧 Purify Water ×3',cost:{fuel:2},fn:()=>G.res.water+=3,need:'kitchen'},
- {label:'🔧 Weapon Repair Kit',cost:{scrap:12,parts:1},fn:()=>{Object.values(G.weapons).forEach(w=>w.cond=100);toast('🔧 All weapons restored to full condition.');},need:'bench'},
- {label:'🛡️ Armor Padding',cost:{scrap:30,wood:16},fn:()=>{if(G.equipment.armor<3){G.equipment.armor++;toast('🛡️ Armor tier '+G.equipment.armor+'.');}else toast('Armor already max tier.');},need:'bench'},
- {label:'🎒 Reinforced Pack',cost:{wood:20,scrap:14},fn:()=>{if(G.equipment.backpack<2){G.equipment.backpack++;toast('🎒 Carry capacity up.');}else toast('Pack already max size.');},need:'bench'},
- {label:'⚙️ Random Weapon Mod',cost:{elec:10,parts:2},fn:()=>grantRandomMod(),desc:'Suppressor / ext mag / damage / scope',need:'bench'},
- {label:'🛠️ Repair All Structures',cost:{scrap:20},fn:()=>{G.structures.forEach(s=>s.hp=s.maxhp);toast('🛠️ All structures repaired.');}}];
+ {icon:'ammo',label:'+50 Ammo',cost:{scrap:8},fn:()=>G.res.ammo+=50,desc:'Workbench not required'},
+ {icon:'grenade',label:'+2 Grenades',cost:{scrap:6,fuel:3},fn:()=>G.res.grenades+=2},
+ {icon:'bandage',label:'+3 Bandages',cost:{meds:1},fn:()=>G.res.bandages+=3,desc:'Stops bleeding'},
+ {icon:'key',label:'+2 Lockpicks',cost:{metal:4},fn:()=>G.res.lockpicks+=2,desc:'Open locked rooms quietly',need:'bench'},
+ {icon:'med',label:'+2 Medicine',cost:{scrap:10,parts:1},fn:()=>G.res.meds+=2,need:'medbay'},
+ {icon:'meal',label:'Cooked Meal ×2',cost:{food:1,water:1,fuel:1},fn:()=>G.res.meals=(G.res.meals||0)+2,desc:'Big hunger + HP restore',need:'kitchen'},
+ {icon:'drop',label:'Purify Water ×3',cost:{fuel:2},fn:()=>G.res.water+=3,need:'kitchen'},
+ {icon:'wrench',label:'Weapon Repair Kit',cost:{scrap:12,parts:1},fn:()=>{Object.values(G.weapons).forEach(w=>w.cond=100);toast('All weapons restored to full condition.');},need:'bench',
+  when:()=>Object.values(G.weapons).some(w=>w.owned&&w.cond<100),blockedMsg:'All owned weapons are already at full condition.'},
+ {icon:'shield',label:'Armor Padding',cost:{scrap:30,wood:16},fn:()=>{G.equipment.armor++;toast('Armor tier '+G.equipment.armor+'.');},need:'bench',
+  when:()=>G.equipment.armor<3,blockedMsg:'Armor already max tier.'},
+ {icon:'backpack',label:'Reinforced Pack',cost:{wood:20,scrap:14},fn:()=>{G.equipment.backpack++;toast('Carry capacity up.');},need:'bench',
+  when:()=>G.equipment.backpack<2,blockedMsg:'Pack already max size.'},
+ {icon:'gear',label:'Random Weapon Mod',cost:{elec:10,parts:2},fn:()=>grantRandomMod(),desc:'Suppressor / ext mag / damage / scope',need:'bench'},
+ {icon:'hammer',label:'Repair All Structures',cost:{scrap:20},fn:()=>{G.structures.forEach(s=>s.hp=s.maxhp);toast('All structures repaired.');},
+  when:()=>G.structures.some(s=>s.hp<s.maxhp),blockedMsg:'Every structure is already at full health.'}];
 function grantRandomMod(){
- const all={suppressor:'🔇 Suppressor',extmag:'🧲 Extended Mag',damage:'💥 Damage Mod',scope:'🔭 Scope'};
+ const all={suppressor:'Suppressor',extmag:'Extended Mag',damage:'Damage Mod',scope:'Scope'};
  const missing=Object.keys(all).filter(k=>!G.mods[k]);
  if(!missing.length){G.res.scrap+=40;toast('All mods owned — salvaged for 40 scrap.');return;}
  const m=choice(missing);G.mods[m]=true;G.modOn[m]=true;
- toast('⚙️ Mod fitted: <b>'+all[m]+'</b> (toggle in backpack).');AudioSys.loot();
+ toast('Mod fitted: <b>'+all[m]+'</b> (toggle in backpack).');AudioSys.loot();
 }
 function recipeCost(r){
  const scale=1-G.skills.craft*.08,cost={};
@@ -976,6 +1173,7 @@ function recipeCost(r){
  return cost;
 }
 function craftRecipe(r){
+ if(r.when&&!r.when()){toast(r.blockedMsg||'Nothing to craft right now.','bad');AudioSys.error();return;}
  if(r.need&&!hasFacility(r.need)){toast('Needs a '+BUILD[r.need].name+' at your base.','bad');AudioSys.error();return;}
  const cost=recipeCost(r);
  if(!canAfford(cost)){toast('Need '+costText(cost),'bad');AudioSys.error();return;}
@@ -989,6 +1187,7 @@ const CONTAINER_NAMES={hospital:['Medicine Cabinet','Supply Cart','Locked Pharma
  apartments:['Wardrobe','Kitchen Cupboard','Locked Bedroom']};
 function enterBuilding(b){
  if(G.interior)return;
+ if(G.phase==='night'){toast('Too dangerous to clear rooms at night — hold the core until dawn.','bad');AudioSys.error();return;}
  const p=G.player;
  G.interior={b,returnX:b.x+b.w/2,returnY:b.y+b.h+52,stashZombies:G.zombies,stashE:G.ebullets,
   w:920,h:640,walls:[],containers:[],searched:0,cleared:false};
@@ -1004,7 +1203,9 @@ function enterBuilding(b){
  const spots=[[120,110],[450,110],[790,110],[150,520],[460,520],[780,520],[450,320]];
  spots.forEach(([x,y],i)=>{
   const lockedRoom=(flip?x<210:x>710)&&y<166;
-  I.containers.push({x:x+rand(-24,24),y:y+rand(-16,16),name:lockedRoom?names[2]:names[i%2],
+  let cx=x+rand(-24,24),cy=y+rand(-16,16);
+  if(lockedRoom){cx=clamp(cx,I.lockedDoor.x-40,I.lockedDoor.x+70);cy=clamp(cy,58,128);}
+  I.containers.push({x:cx,y:cy,name:lockedRoom?names[2]:names[i%2],
    searched:false,locked:lockedRoom,rarity:lockedRoom?'epic':(Math.random()<.22?'rare':'common')});});
  G.zombies=[];G.ebullets=[];G.bullets=[];
  p.x=460;p.y=575;p.angle=-Math.PI/2;
@@ -1014,7 +1215,7 @@ function enterBuilding(b){
   const z=spawnZombie(weightedDayType(),rand(90,830),rand(70,430),false);
   z.aggro=Math.random()<.5;z.targetCore=false;}
  G.tutorial.inside=true;
- toast('🚪 Inside <b>'+b.name+'</b> — search containers, watch the corners. Exit is south.');
+ toast('Inside <b>'+b.name+'</b> — search containers, watch the corners. Exit is south.');
  AudioSys.build();updateHUD(true);
 }
 function exitInterior(){
@@ -1025,8 +1226,8 @@ function exitInterior(){
  G.cam.x=G.player.x;G.cam.y=G.player.y;
  G.interior=null;
  if(wasCleared&&I.searched>=2){G.score+=120;gainXP(30);
-  toast('⭐ POI cleared: <b>'+I.b.name+'</b> (+120 score).');}
- else toast('🚪 Back outside '+I.b.name+'.');
+  toast('POI cleared: <b>'+I.b.name+'</b> (+120 score).');}
+ else toast('Back outside '+I.b.name+'.');
  updateHUD(true);
 }
 function searchContainer(c,breach){
@@ -1041,16 +1242,16 @@ function searchContainer(c,breach){
   if(Math.random()<.5){G.res.parts+=irand(1,3);gains.push('+parts');}
   if(Math.random()<.35){G.res.lockpicks++;gains.push('+lockpick');}
   if(Math.random()<.3)grantRandomMod();
-  if(Math.random()<.3&&G.equipment.armor<3){G.equipment.armor++;gains.push('🛡️ ARMOR TIER '+G.equipment.armor);}
+  if(Math.random()<.3&&G.equipment.armor<3){G.equipment.armor++;gains.push('ARMOR TIER '+G.equipment.armor);}
  }
- if(type==='police'&&!G.weapons.shotgun.owned){G.weapons.shotgun.owned=true;G.weapons.shotgun.mag=6;gains.push('💥 SHOTGUN');}
- else if(type==='police'&&!G.weapons.rifle.owned){G.weapons.rifle.owned=true;G.weapons.rifle.mag=32;gains.push('⚡ SMG');}
- else if(type==='tech'&&!G.weapons.crossbow.owned){G.weapons.crossbow.owned=true;G.weapons.crossbow.mag=1;gains.push('🏹 CROSSBOW');}
- floater(c.x,c.y-28,(c.rarity==='epic'?'💜 ':c.rarity==='rare'?'💙 ':'')+(gains.join('  ')||'Empty…'),
+ if(type==='police'&&!G.weapons.shotgun.owned){G.weapons.shotgun.owned=true;G.weapons.shotgun.mag=6;gains.push('SHOTGUN');}
+ else if(type==='police'&&!G.weapons.rifle.owned){G.weapons.rifle.owned=true;G.weapons.rifle.mag=32;gains.push('SMG');}
+ else if(type==='tech'&&!G.weapons.crossbow.owned){G.weapons.crossbow.owned=true;G.weapons.crossbow.mag=1;gains.push('CROSSBOW');}
+ floater(c.x,c.y-28,(c.rarity==='epic'?'':c.rarity==='rare'?'':'')+(gains.join(' ')||'Empty…'),
   c.rarity==='epic'?'#e86ac7':c.rarity==='rare'?'#7fc4e8':'#f3c969');
  burst(c.x,c.y,16,'#f3c969',150,.6,3.4);AudioSys.loot();gainXP(12);G.score+=30;
  if(breach){makeNoise(c.x,c.y,520);G.shake=Math.max(G.shake,6);
-  toast('💥 Breached loud — everything inside heard that.','bad');
+  toast('Breached loud — everything inside heard that.','bad');
   if(Math.random()<.7){const z=spawnZombie('runner',c.x+rand(-160,160),c.y+rand(-160,160),false);z.aggro=true;}}
  if(G.interior&&G.zombies.length===0)G.interior.cleared=true;
  updateHUD(true);
@@ -1072,9 +1273,11 @@ function drawInterior(vx,vy,vw,vh){
  ctx.fillStyle='#171c21';roundRect(ctx,416,I.h-14,88,20,4);ctx.fill();
  ctx.strokeStyle='#9fe870';ctx.lineWidth=2.4;roundRect(ctx,416,I.h-14,88,20,4);ctx.stroke();
  ctx.font='700 15px Barlow,sans-serif';ctx.textAlign='center';ctx.fillStyle='#9fe870';
- ctx.fillText('▼ EXIT',460,I.h-24);
+ ctx.beginPath();ctx.moveTo(432,I.h-32);ctx.lineTo(440,I.h-32);ctx.lineTo(436,I.h-24);ctx.closePath();ctx.fill();
+ ctx.fillText('EXIT',466,I.h-24);
  ctx.font='600 19px "Barlow Condensed",sans-serif';ctx.fillStyle='rgba(240,232,216,.75)';
- ctx.fillText(b.icon+'  '+b.name+' — INTERIOR',460,34);
+ drawGlyph(b.icon,460-ctx.measureText(b.name+' — INTERIOR').width/2-16,26,20,'#f3c969');
+ ctx.fillText(b.name+' — INTERIOR',460,34);
  // containers
  for(const c of I.containers){
   ctx.globalAlpha=c.searched?.4:1;
@@ -1083,7 +1286,7 @@ function drawInterior(vx,vy,vw,vh){
   roundRect(ctx,c.x-22,c.y-16,44,32,5);ctx.fill();
   ctx.strokeStyle=c.rarity==='epic'?'#e86ac7':c.rarity==='rare'?'#7fc4e8':'#8a7a5c';ctx.lineWidth=2;
   roundRect(ctx,c.x-22,c.y-16,44,32,5);ctx.stroke();
-  ctx.font='17px sans-serif';ctx.fillText(c.locked?'🔒':'📦',c.x,c.y+6);
+  drawGlyph(c.locked?'lock':'box',c.x,c.y,20,c.locked?'#f3c969':'#e8dcc0');
   if(!c.searched){ctx.font='600 11.5px Barlow,sans-serif';ctx.fillStyle='#e8e2d4';
    ctx.fillText(c.name,c.x,c.y-24);}
   ctx.globalAlpha=1;
@@ -1093,7 +1296,7 @@ function drawInterior(vx,vy,vw,vh){
   ctx.fillStyle=w.locked?'#5a3a34':'#4c463e';ctx.fillRect(w.x,w.y,w.w,w.h);
   ctx.fillStyle=w.locked?'#7a4a3a':'#655c4e';
   if(w.w>w.h)ctx.fillRect(w.x,w.y,w.w,5);else ctx.fillRect(w.x,w.y,5,w.h);
-  if(w.locked){ctx.font='16px sans-serif';ctx.fillText('🔒',w.x+w.w/2,w.y-6);}
+  if(w.locked)drawGlyph('lock',w.x+w.w/2,w.y-10,17,'#f3c969');
  }
  ctx.strokeStyle='#655c4e';ctx.lineWidth=10;ctx.strokeRect(0,0,I.w,I.h);
 }
@@ -1109,32 +1312,32 @@ function closeSheets(){
  ['journalScreen','invScreen','mapScreen'].forEach(s=>$(s).classList.add('hidden'));
  if(G&&$('dialogueScreen').classList.contains('hidden'))G.uiOpen=false;
 }
-const SKILL_DEFS=[['damage','💥 Damage','+8% weapon damage'],['speed','👟 Speed','+5% move speed'],
- ['vitality','❤️ Vitality','+15 max HP'],['carry','🎒 Pack Mule','+18 carry weight'],
- ['stealth','🤫 Ghost','-12% noise'],['craft','🛠️ Scavenger','-8% crafting costs']];
+const SKILL_DEFS=[['damage','flame','Damage','+8% weapon damage'],['speed','boots','Speed','+5% move speed'],
+ ['vitality','heart','Vitality','+15 max HP'],['carry','backpack','Pack Mule','+18 carry weight'],
+ ['stealth','eye','Ghost','-12% noise'],['craft','wrench','Scavenger','-8% crafting costs']];
 function renderJournal(){
  const ch=chapterFor(G.day),q=G.quests.side;
- let html='<div class="questCard"><b>⭐ '+ch.title+'</b><p style="margin:4px 0">'+ch.desc+
-  '</p><span class="qprog">'+(G.quests.main.done?'✓ COMPLETE':ch.prog())+'</span></div>';
- html+=q?'<div class="questCard"><b>📖 Side: '+q.title+'</b><p style="margin:4px 0">'+q.desc+
+ let html='<div class="questCard"><b>'+icon('star')+' '+ch.title+'</b><p style="margin:4px 0">'+ch.desc+
+  '</p><span class="qprog">'+(G.quests.main.done?icon('check')+' COMPLETE':ch.prog())+'</span></div>';
+ html+=q?'<div class="questCard"><b>'+icon('book')+' Side: '+q.title+'</b><p style="margin:4px 0">'+q.desc+
   '</p><span class="qprog">'+q.prog(q)+'</span></div>'
-  :'<div class="questCard"><b>📖 Side quest</b><p style="margin:4px 0">Mara will radio another job soon.</p></div>';
+  :'<div class="questCard"><b>'+icon('book')+' Side quest</b><p style="margin:4px 0">Mara will radio another job soon.</p></div>';
  html+='<h3>Skills — Level '+G.level+' · '+G.skillPts+' point'+(G.skillPts===1?'':'s')+' to spend</h3>';
- html+=SKILL_DEFS.map(([id,name,desc])=>'<div class="skillRow"><span>'+name+'<br><small style="color:#b8b09c">'+desc+
-  '</small></span><span class="pips">'+'●'.repeat(G.skills[id])+'○'.repeat(Math.max(0,5-G.skills[id]))+
+ html+=SKILL_DEFS.map(([id,ic,name,desc])=>'<div class="skillRow"><span>'+icon(ic)+' '+name+'<br><small style="color:#b8b09c">'+desc+
+  '</small></span><span class="pips">'+'<span class="pip on"></span>'.repeat(G.skills[id])+'<span class="pip"></span>'.repeat(Math.max(0,5-G.skills[id]))+
   '</span><button class="miniBtn" aria-label="Spend skill point" data-skill="'+id+'" '+(G.skillPts<1||G.skills[id]>=5?'disabled':'')+'>+1</button></div>').join('');
  html+='<h3>Community ('+G.survivors.filter(s=>s.state!=='waiting').length+' at base)</h3>';
- html+=G.survivors.length?G.survivors.map(s=>'<div class="questCard"><b>'+s.name+'</b> · '+s.trait[0]+
+ html+=G.survivors.length?G.survivors.map(s=>'<div class="questCard"><b>'+escHtml(s.name)+'</b> '+escHtml(s.trait[0])+
   ' · '+s.state+' · morale '+Math.round(s.morale||60)+' · HP '+Math.ceil(s.hp)+'/'+s.maxhp+'</div>').join('')
   :'<p>No survivors yet. Follow the green marker by day.</p>';
  html+='<h3>Tutorial</h3>'+[['loot','Loot a crate or container'],['inside','Enter a building interior'],
   ['talk','Talk to Mara or a survivor'],['build','Build a defense'],['night','Survive a night']]
-  .map(([k,label])=>'<div class="questCard '+(G.tutorial[k]?'done':'')+'">'+(G.tutorial[k]?'✓ ':'○ ')+label+'</div>').join('');
+  .map(([k,label])=>'<div class="questCard '+(G.tutorial[k]?'done':'')+'">'+(G.tutorial[k]?icon('check')+' ':'<span class="pip"></span> ')+label+'</div>').join('');
  html+='<h3>Lore found ('+G.lore.length+'/'+LORE.length+')</h3>';
- html+=G.lore.length?G.lore.map(l=>'<div class="questCard"><b>'+l.title+'</b><p style="margin:4px 0">'+l.text+'</p></div>').join('')
+ html+=G.lore.length?G.lore.map(l=>'<div class="questCard"><b>'+escHtml(l.title)+'</b><p style="margin:4px 0">'+escHtml(l.text)+'</p></div>').join('')
   :'<p>Notes glow near buildings. Read them — they explain what happened here.</p>';
  if(G.quests.completed.length)html+='<h3>Completed</h3>'+G.quests.completed.map(t=>
-  '<div class="questCard done">✓ '+t+'</div>').join('');
+  '<div class="questCard done">'+icon('check')+' '+escHtml(t)+'</div>').join('');
  html+='<p style="color:#8a927e;font-size:12.5px">Run seed #'+G.seed+' · Day '+G.day+' · '+G.kills+' kills · score '+G.score+'</p>';
  $('journalBody').innerHTML=html;
  document.querySelectorAll('[data-skill]').forEach(b=>b.onclick=()=>{
@@ -1145,27 +1348,27 @@ function renderJournal(){
 }
 function renderInventory(){
  const w=carryWeight(),cap=carryCap();
- let html='<p>Carrying <b style="color:'+(w>cap?'#ff7a6b':'#9fe870')+'">'+w.toFixed(0)+' / '+cap+
+ let html='<p>'+icon('backpack')+' Carrying <b style="color:'+(w>cap?'#ff7a6b':'#9fe870')+'">'+w.toFixed(0)+' / '+cap+
   ' kg</b>'+(w>cap?' — overloaded, you move slower. Stash goods in Storage.':'')+
   '<br>Armor tier '+G.equipment.armor+' · Backpack '+G.equipment.backpack+' · Boots '+(G.equipment.boots?'yes':'no')+
   ' · Generator fuel '+Math.round(G.genFuel)+'%</p>';
  html+='<h3>Consumables</h3><div class="invGrid">';
- const cons=[['food','🥫 Food','eat'],['water','💧 Water','drink'],['meals','🍲 Cooked meal','meal'],
-  ['meds','💊 Medicine','med'],['bandages','🩹 Bandage','bandage'],['grenades','💣 Grenade (G)','grenade']];
- html+=cons.map(([k,label,act])=>'<div class="invItem">'+label+'<b>×'+Math.floor(G.res[k]||0)+
+ const cons=[['food','can','Food','eat'],['water','drop','Water','drink'],['meals','meal','Cooked meal','meal'],
+  ['meds','med','Medicine','med'],['bandages','bandage','Bandage','bandage'],['grenades','grenade','Grenade (G)','grenade']];
+ html+=cons.map(([k,ic,label,act])=>'<div class="invItem">'+icon(ic)+' '+label+'<b>×'+Math.floor(G.res[k]||0)+
   '</b><button aria-label="Use item" data-use="'+act+'" '+((G.res[k]||0)<1?'disabled':'')+'>USE</button></div>').join('');
  html+='</div><h3>Materials</h3><div class="invGrid">';
- html+=RES_DEF.map(([k,label,color,icon])=>'<div class="invItem">'+icon+' '+label+'<b>'+Math.floor(G.res[k]||0)+
+ html+=RES_DEF.map(([k,label,color,ic])=>'<div class="invItem">'+icon(ic)+' '+label+'<b>'+Math.floor(G.res[k]||0)+
   (G.storage[k]?' <span style="color:#9fd8a8">(+'+Math.floor(G.storage[k])+' stored)</span>':'')+'</b></div>').join('');
- html+='<div class="invItem">⚙️ Parts<b>'+Math.floor(G.res.parts||0)+'</b></div>';
- html+='<div class="invItem">🔓 Lockpicks<b>'+Math.floor(G.res.lockpicks||0)+'</b></div></div>';
+ html+='<div class="invItem">'+icon('gear')+' Parts<b>'+Math.floor(G.res.parts||0)+'</b></div>';
+ html+='<div class="invItem">'+icon('key')+' Lockpicks<b>'+Math.floor(G.res.lockpicks||0)+'</b></div></div>';
  html+='<h3>Weapons &amp; mods</h3>';
  html+=Object.keys(WEAPONS).map(id=>{const st=G.weapons[id];
-  return '<div class="invItem">'+WEAPONS[id].icon+' '+WEAPONS[id].name+'<b>'+
+  return '<div class="invItem">'+icon(WEAPONS[id].icon)+' '+WEAPONS[id].name+'<b>'+
    (st.owned?st.mag+' loaded · condition '+Math.round(st.cond)+'%':'not found')+'</b>'+
-   (st.owned&&st.cond<92?'<button data-repair="'+id+'">REPAIR 6🔩</button>':'')+'</div>';}).join('');
- const modNames={suppressor:'🔇 Suppressor — much quieter',extmag:'🧲 Extended Mag — +50% magazine',
-  damage:'💥 Damage Mod — +15% damage',scope:'🔭 Scope — tighter, longer shots'};
+   (st.owned&&st.cond<92?'<button data-repair="'+id+'">REPAIR 6 '+icon('scrap')+'</button>':'')+'</div>';}).join('');
+ const modNames={suppressor:icon('mute')+' Suppressor — much quieter',extmag:icon('ammo')+' Extended Mag — +50% magazine',
+  damage:icon('flame')+' Damage Mod — +15% damage',scope:icon('scope')+' Scope — tighter, longer shots'};
  html+=Object.keys(modNames).map(m=>'<div class="invItem">'+modNames[m]+'<b>'+(G.mods[m]?(G.modOn[m]?'ON':'OFF'):'not owned')+
   '</b>'+(G.mods[m]?'<button data-mod="'+m+'">TOGGLE</button>':'')+'</div>').join('');
  $('invBody').innerHTML=html;
@@ -1190,16 +1393,16 @@ function renderMap(){
   g.fillStyle='#3c454f';g.fillRect(b.x*sx,b.y*sy,b.w*sx,b.h*sy);
   g.strokeStyle=b.accent;g.lineWidth=1.6;g.strokeRect(b.x*sx,b.y*sy,b.w*sx,b.h*sy);
   g.font='17px sans-serif';g.textAlign='center';
-  g.fillText(b.icon,(b.x+b.w/2)*sx,(b.y+b.h/2)*sy+2);
+  drawGlyph(b.icon,(b.x+b.w/2)*sx,(b.y+b.h/2)*sy,17,'#e8dcc0',g);
   g.font='600 10.5px Barlow,sans-serif';g.fillStyle='#cfc7b4';
   g.fillText(b.name,(b.x+b.w/2)*sx,(b.y+b.h/2)*sy+17);});
  G.crates.forEach(cr=>{if(!cr.looted){g.fillStyle='#f3c969';g.beginPath();g.arc(cr.x*sx,cr.y*sy,3.4,0,TAU);g.fill();}});
  g.strokeStyle='rgba(243,201,105,.8)';g.lineWidth=2;
  g.beginPath();g.arc(BASE.x*sx,BASE.y*sy,BASE.r*sx,0,TAU);g.stroke();
- g.font='19px sans-serif';g.fillText('📻',BASE.x*sx,BASE.y*sy+6);
- if(!G.trader.recruited)g.fillText('🛒',G.trader.x*sx,G.trader.y*sy+6);
+ drawGlyph('radio',BASE.x*sx,BASE.y*sy,22,'#7fc4e8',g);
+ if(!G.trader.recruited)drawGlyph('cart',G.trader.x*sx,G.trader.y*sy,18,'#f3c969',g);
  const qt=questTarget();
- if(qt){g.font='20px sans-serif';g.fillText('⭐',qt.x*sx,qt.y*sy-8);}
+ if(qt)drawGlyph('star',qt.x*sx,qt.y*sy-12,20,'#f3c969',g);
  G.survivors.forEach(s=>{g.fillStyle='#9fe870';g.beginPath();g.arc(s.x*sx,s.y*sy,4.4,0,TAU);g.fill();});
  const p=G.player;
  g.save();g.translate((G.interior?G.interior.b.x+G.interior.b.w/2:p.x)*sx,
@@ -1218,38 +1421,76 @@ function exportSave(){
   lore:G.lore,completed:G.quests.completed,stats:G.stats,tutorial:G.tutorial,seed:G.seed,
   dmgMul:G.dmgMul,turretMul:G.turretMul,speedMul:G.speedMul,traderRecruited:G.trader.recruited};
  $('saveCode').value='DF2.'+btoa(unescape(encodeURIComponent(JSON.stringify(data))));
- toast('💾 Checkpoint code exported — copy it somewhere safe.');
+ toast('Checkpoint code exported — copy it somewhere safe.');
 }
+function escHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function importSave(){
  try{
   const raw=$('saveCode').value.trim();
   if(!raw.startsWith('DF2.'))throw new Error('bad code');
   const d=JSON.parse(decodeURIComponent(escape(atob(raw.slice(4)))));
-  difficulty=d.difficulty||'normal';
+  if(!d||typeof d!=='object'||!d.res||!d.weapons||!d.player||
+     !Array.isArray(d.structures)||!Array.isArray(d.survivors)||!(d.day>=1))
+   throw new Error('incomplete code');
+  difficulty=DIFF[d.difficulty]?d.difficulty:'normal';
+  document.querySelectorAll('.diffBtn').forEach(x=>x.classList.toggle('sel',x.dataset.diff===difficulty));
   $('menuScreen').classList.add('hidden');$('endScreen').classList.add('hidden');
   $('pauseScreen').classList.add('hidden');$('hud').classList.add('on');
   if(IS_MOBILE)$('touchUI').classList.add('on');
   newGame();
-  G.res=Object.assign(G.res,d.res);G.storage=d.storage||{};G.genFuel=d.genFuel??85;
-  Object.assign(G.player,d.player);G.weapons=d.weapons;G.curWeapon=d.curWeapon||'pistol';
-  G.equipment=d.equipment;G.mods=d.mods||{};G.modOn=d.modOn||{};
-  G.xp=d.xp;G.level=d.level;G.skillPts=d.skillPts;G.skills=d.skills;
-  G.kills=d.kills;G.score=d.score;G.looted=d.looted;G.built=d.built;G.rescued=d.rescued;
-  G.lore=d.lore||[];G.stats=Object.assign(G.stats,d.stats);G.tutorial=Object.assign(G.tutorial,d.tutorial);
-  G.seed=d.seed;G.dmgMul=d.dmgMul;G.turretMul=d.turretMul;G.speedMul=d.speedMul;
+  const num=(v,f)=>Number.isFinite(+v)?+v:f;
+  const clean=(v,n)=>String(v==null?'':v).replace(/[<>&"']/g,'').slice(0,n||80);
+  Object.keys(G.res).forEach(k=>{if(d.res[k]!==undefined)G.res[k]=num(d.res[k],G.res[k]);});
+  G.storage={};Object.keys(d.storage||{}).forEach(k=>{G.storage[k]=num(d.storage[k],0);});
+  G.genFuel=clamp(num(d.genFuel,85),0,100);
+  ['hp','maxhp','inf','hunger','thirst'].forEach(k=>{if(d.player[k]!==undefined)G.player[k]=num(d.player[k],G.player[k]);});
+  Object.keys(G.weapons).forEach(k=>{const w=(d.weapons||{})[k];
+   if(w){G.weapons[k].owned=!!w.owned;G.weapons[k].mag=Math.max(0,Math.floor(num(w.mag,0)));
+    G.weapons[k].cond=clamp(num(w.cond,100),0,100);}});
+  G.curWeapon=G.weapons[d.curWeapon]&&G.weapons[d.curWeapon].owned?d.curWeapon:'pistol';
+  if(d.equipment)Object.keys(G.equipment).forEach(k=>G.equipment[k]=Math.max(0,Math.floor(num(d.equipment[k],0))));
+  G.mods={};G.modOn={};
+  ['suppressor','extmag','damage','scope'].forEach(k=>{G.mods[k]=!!(d.mods||{})[k];G.modOn[k]=!!(d.modOn||{})[k];});
+  G.xp=num(d.xp,0);G.level=Math.max(1,Math.floor(num(d.level,1)));
+  G.skillPts=Math.max(0,Math.floor(num(d.skillPts,0)));
+  if(d.skills)Object.keys(G.skills).forEach(k=>G.skills[k]=clamp(Math.floor(num(d.skills[k],0)),0,5));
+  G.kills=Math.floor(num(d.kills,0));G.score=Math.floor(num(d.score,0));
+  G.looted=Math.floor(num(d.looted,0));G.built=Math.floor(num(d.built,0));G.rescued=Math.floor(num(d.rescued,0));
+  G.lore=(Array.isArray(d.lore)?d.lore:[]).filter(l=>l&&l.title)
+   .map(l=>({title:clean(l.title,90),text:clean(l.text,600)}));
+  if(d.stats&&typeof d.stats==='object')Object.keys(G.stats).forEach(k=>{
+   if(k==='lootedByType'){if(d.stats.lootedByType&&typeof d.stats.lootedByType==='object')
+     Object.keys(d.stats.lootedByType).forEach(t=>G.stats.lootedByType[t]=Math.floor(num(d.stats.lootedByType[t],0)));}
+   else if(d.stats[k]!==undefined)G.stats[k]=num(d.stats[k],G.stats[k]);});
+  if(d.tutorial)Object.keys(G.tutorial).forEach(k=>G.tutorial[k]=!!d.tutorial[k]);
+  G.seed=Math.floor(num(d.seed,G.seed));
+  G.dmgMul=clamp(num(d.dmgMul,1),.2,5);G.turretMul=clamp(num(d.turretMul,1),.2,5);
+  G.speedMul=clamp(num(d.speedMul,1),.5,2.5);
   G.trader.recruited=!!d.traderRecruited;
+  G.survivors=G.survivors.filter(s=>s.state!=='waiting');
   startDay(Math.max(1,d.day),true);
-  G.structures=d.structures.map(s=>{const st=addStruct(s.type,s.x,s.y,true);
-   st.lvl=s.lvl;st.maxhp=s.maxhp;st.hp=Math.min(s.hp,s.maxhp);return st;});
+  G.structures=d.structures.filter(s=>s&&BUILD[s.type]&&Number.isFinite(+s.x)&&Number.isFinite(+s.y))
+   .map(s=>{const st=addStruct(s.type,+s.x,+s.y,true);
+   st.lvl=clamp(Math.floor(num(s.lvl,1)),1,3);
+   st.maxhp=Math.max(1,num(s.maxhp,BUILD[s.type].hp));
+   st.hp=clamp(num(s.hp,st.maxhp),1,st.maxhp);return st;});
+  ensureBaseGates();
+  G.loreNotes.forEach(n=>{if(G.lore.some(l=>l.title===n.title))n.found=true;});
   const waiting=G.survivors.filter(s=>s.state==='waiting');
-  G.survivors=d.survivors.map((s,i)=>({x:BASE.x+Math.cos(i*1.7)*150,y:BASE.y+Math.sin(i*1.7)*150,r:14,
-   hp:s.hp,maxhp:s.maxhp,name:s.name,trait:s.trait,state:'guard',homeA:i*1.7,angle:0,cd:0,walk:0,
-   morale:s.morale,coat:s.coat})).concat(waiting);
-  G.core.hp=d.coreHp||G.core.maxhp;
-  G.quests.completed=d.completed||[];
+  G.survivors=d.survivors.filter(s=>s&&typeof s==='object').map((s,i)=>{
+   const trait=TRAITS.find(t=>t[0]===(Array.isArray(s.trait)?s.trait[0]:s.trait))||TRAITS[0];
+   const maxhp=Math.max(1,num(s.maxhp,80));
+   return{x:BASE.x+Math.cos(i*1.7)*150,y:BASE.y+Math.sin(i*1.7)*150,r:14,
+   hp:clamp(num(s.hp,maxhp),1,maxhp),maxhp,name:clean(s.name,24)||'Survivor',trait:trait.slice(),
+   state:'guard',homeA:i*1.7,angle:0,cd:0,walk:0,
+   morale:clamp(num(s.morale,60),0,100),
+   coat:/^#[0-9a-f]{6}$/i.test(s.coat||'')?s.coat:'#7a5a34'};}).concat(waiting);
+  G.core.hp=clamp(num(d.coreHp,G.core.maxhp),1,G.core.maxhp);
+  G.quests.completed=(Array.isArray(d.completed)?d.completed:[]).map(t=>clean(t,120));
   G.player.x=BASE.x;G.player.y=BASE.y+90;G.cam.x=BASE.x;G.cam.y=BASE.y;
-  G.paused=false;G.uiOpen=false;
-  toast('💾 Checkpoint loaded — dawn of day '+G.day+'.');
+  G.paused=false;G.uiOpen=false;G.buildMode=false;
+  $('buildBar').classList.remove('on');document.body.classList.remove('building');
+  toast('Checkpoint loaded — dawn of day '+G.day+'.');
   updateHUD(true);
  }catch(e){toast('That save code did not parse. Check you pasted the whole thing.','bad');AudioSys.error();}
 }
@@ -1327,11 +1568,12 @@ function roundRect(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,
 /* ---------- Phases ---------- */
 function toast(msg,cls){
  const box=document.getElementById('toasts');const el=document.createElement('div');
- el.className='toast '+(cls||'');el.innerHTML=msg;box.appendChild(el);
+ const tic={good:'check',bad:'warning',warn:'warning',radio:'radio'}[cls]||'star';
+ el.className='toast '+(cls||'');el.innerHTML=icon(tic)+' '+msg;box.appendChild(el);
  while(box.children.length>3)box.removeChild(box.firstChild);
  setTimeout(()=>{el.style.transition='opacity .5s';el.style.opacity='0';setTimeout(()=>el.remove(),520);},cls==='radio'?5200:3400);
 }
-function radioToast(day){AudioSys.radio();toast('📻 '+RADIO[Math.min(day-1,RADIO.length-1)],'radio');}
+function radioToast(day){AudioSys.radio();toast(''+RADIO[Math.min(day-1,RADIO.length-1)],'radio');}
 function startDay(day,first){
  G.day=day;G.phase='day';G.phaseLen=G.phaseT=150;G.bossSpawned=false;
  G.bloodMoon=day%7===0;G.trader.discount=0;
@@ -1340,8 +1582,8 @@ function startDay(day,first){
  if(!first){
   const farms=G.structures.filter(s=>s.type==='farm').length;
   const cols=G.structures.filter(s=>s.type==='collector').length;
-  if(farms){G.res.food+=farms*2;toast('🌱 Garden harvest: +'+(farms*2)+' food.');}
-  if(cols){G.res.water+=cols*3;toast('🛢️ Rain collectors: +'+(cols*3)+' water.');}
+  if(farms){G.res.food+=farms*2;toast('Garden harvest: +'+(farms*2)+' food.');}
+  if(cols){G.res.water+=cols*3;toast('Rain collectors: +'+(cols*3)+' water.');}
  }
  G.zombies=G.zombies.filter(z=>false);G.ebullets=[];
  G.crates.forEach(c=>{if(Math.random()<.85)c.looted=false;});
@@ -1357,8 +1599,8 @@ function startDay(day,first){
   trait:choice(TRAITS),state:'waiting',angle:0,cd:0,walk:0,morale:60,coat:choice(['#7a5a34','#3e6a72','#8a4a3a','#4a6a4a','#6a5a8a'])};
  G.survivors.push(sv);
  if(!first){G.player.hp=Math.min(G.player.maxhp,G.player.hp+25);G.player.inf=Math.max(0,G.player.inf-10);}
- toast('☀ <b>Day '+day+'</b> — '+chapterFor(day).title+'. Rescue '+sv.name+' ('+sv.trait[0]+'), be home by dark.');
- if(first)setTimeout(()=>{if(G)toast('📱 Tap the objective for your journal · tap the minimap for the city map · 🎒 backpack is in pause.');},4200);
+ toast('<b>Day '+day+'</b> — '+chapterFor(day).title+'. Rescue '+escHtml(sv.name)+' ('+escHtml(sv.trait[0])+'), be home by dark.');
+ if(first)setTimeout(()=>{if(G)toast('Tap the objective for your journal · tap the minimap for the city map · backpack is in pause.');},4200);
  setTimeout(()=>{if(G&&G.day===day&&!G.over){radioToast(day);if(!G.quests.side)newSideQuest();}},1400);
  if(!first&&[2,4,6].includes(day))setTimeout(()=>{if(G&&G.day===day&&!G.over&&!G.interior)radioEvent(day);},5200);
  else if(!first&&day>2)setTimeout(()=>{if(G&&G.day===day&&!G.over&&!G.interior)radioEvent(day);},6500);
@@ -1377,7 +1619,7 @@ function toDusk(){
  // distant daytime dead shamble off; only those near base join the night assault
  G.zombies=G.zombies.filter(z=>dist(z.x,z.y,BASE.x,BASE.y)<720);
  G.zombies.forEach(z=>{z.aggro=true;z.targetCore=true;});
- toast('◐ <b>DUSK</b> — build &amp; repair (B). Scouts report the horde massing to the <b>'+G.attackDir+'</b>.');
+ toast('<b>DUSK</b> — build &amp; repair (B). Scouts report the horde massing to the <b>'+G.attackDir+'</b>.');
  AudioSys.alarm();openBuild(true);updateHUD(true);
 }
 function toNight(){
@@ -1395,41 +1637,41 @@ function toNight(){
  if(G.bloodMoon&&G.endless)G.spawnQueue.push('hive','brute');
  if(d>=5&&d!==7)G.spawnQueue.push('brute');
  G.nightTotal=G.spawnQueue.length;G.nightKilled=0;G.spawnT=1.2;
- toast(G.bloodMoon?'🩸 <b>BLOOD MOON — NIGHT '+d+'</b> — '+G.nightTotal+' dead incoming from the '+G.attackDir+'. Hold the core!'
-  :'☾ <b>NIGHT '+d+'</b> — '+G.nightTotal+' dead incoming from the '+G.attackDir+'. Hold the core!','bad');
+ toast(G.bloodMoon?'<b>BLOOD MOON — NIGHT '+d+'</b> — '+G.nightTotal+' dead incoming from the '+G.attackDir+'. Hold the core!'
+  :'<b>NIGHT '+d+'</b> — '+G.nightTotal+' dead incoming from the '+G.attackDir+'. Hold the core!','bad');
  AudioSys.alarm();setTimeout(()=>AudioSys.scream(),700);
  updateHUD(true);
 }
 function dawn(){
- AudioSys.dawn();G.tutorial.night=true;gainXP(40);
+ AudioSys.dawn();G.tutorial.night=true;gainXP(40);openBuild(false);
  const foodNeed=1+G.survivors.filter(s=>s.state==='guard').length;
  let msg='';
- if(G.res.food>=foodNeed){G.res.food-=foodNeed;msg='🍲 Ate '+foodNeed+' food. ';}
- else{G.player.hp=Math.max(10,G.player.hp-15);msg='🍲 No food — everyone is weak (-15 HP). ';}
+ if(G.res.food>=foodNeed){G.res.food-=foodNeed;msg='Ate '+foodNeed+' food. ';}
+ else{G.player.hp=Math.max(10,G.player.hp-15);msg='No food — everyone is weak (-15 HP). ';}
  const bonus={scrap:irand(15,30),ammo:irand(30,60),wood:irand(10,22)};
  Object.keys(bonus).forEach(k=>G.res[k]+=bonus[k]);
  G.score+=250*G.day;
- toast('🌅 <b>Dawn of day '+(G.day+1)+'</b> — salvage +'+bonus.scrap+' scrap, +'+bonus.ammo+' ammo. '+msg);
+ toast('<b>Dawn of day '+(G.day+1)+'</b> — salvage +'+bonus.scrap+' scrap, +'+bonus.ammo+' ammo. '+msg);
  if(G.day>=7&&!G.endless){winGame();return;}
  G.perkPending=true;showPerks();
 }
 function showPerks(){
  const pool=[
-  {icon:'🎯',name:'Deadeye',desc:'+18% weapon damage, permanently.',fn:()=>G.dmgMul*=1.18},
-  {icon:'🗼',name:'Overclocked Turrets',desc:'+20% turret damage, permanently.',fn:()=>G.turretMul*=1.2},
-  {icon:'❤️',name:'Hardened',desc:'+25 max health and heal fully.',fn:()=>{G.player.maxhp+=25;G.player.hp=G.player.maxhp;}},
-  {icon:'👟',name:'Street Runner',desc:'+12% move speed, dash recharges faster.',fn:()=>G.speedMul*=1.12},
-  {icon:'🧰',name:'Salvage Crew',desc:'+60 scrap, +40 wood, +20 metal right now.',fn:()=>{G.res.scrap+=60;G.res.wood+=40;G.res.metal+=20;}},
-  {icon:'💊',name:'Field Medic',desc:'+4 medicine, infection cleared, heal 50.',fn:()=>{G.res.meds+=4;G.player.inf=0;G.player.hp=Math.min(G.player.maxhp,G.player.hp+50);}},
-  {icon:'🧨',name:'Ammo Cache',desc:'+180 ammo and +3 grenades.',fn:()=>{G.res.ammo+=180;G.res.grenades+=3;}},
-  {icon:'🔋',name:'Efficient Grid',desc:'A free generator appears by your core.',fn:()=>{addStruct('gen',BASE.x-120,BASE.y+40,true);}}];
+  {icon:'target',name:'Deadeye',desc:'+18% weapon damage, permanently.',fn:()=>G.dmgMul*=1.18},
+  {icon:'turret',name:'Overclocked Turrets',desc:'+20% turret damage, permanently.',fn:()=>G.turretMul*=1.2},
+  {icon:'heart',name:'Hardened',desc:'+25 max health and heal fully.',fn:()=>{G.player.maxhp+=25;G.player.hp=G.player.maxhp;}},
+  {icon:'boots',name:'Street Runner',desc:'+12% move speed, dash recharges faster.',fn:()=>G.speedMul*=1.12},
+  {icon:'box',name:'Salvage Crew',desc:'+60 scrap, +40 wood, +20 metal right now.',fn:()=>{G.res.scrap+=60;G.res.wood+=40;G.res.metal+=20;}},
+  {icon:'med',name:'Field Medic',desc:'+4 medicine, infection cleared, heal 50.',fn:()=>{G.res.meds+=4;G.player.inf=0;G.player.hp=Math.min(G.player.maxhp,G.player.hp+50);}},
+  {icon:'ammo',name:'Ammo Cache',desc:'+180 ammo and +3 grenades.',fn:()=>{G.res.ammo+=180;G.res.grenades+=3;}},
+  {icon:'gen',name:'Efficient Grid',desc:'A free generator appears by your core.',fn:()=>{addStruct('gen',BASE.x-120,BASE.y+40,true);}}];
  const picks=[];const copy=pool.slice();
  while(picks.length<3)picks.push(copy.splice(Math.floor(Math.random()*copy.length),1)[0]);
  document.getElementById('perkTitle').textContent='Night '+G.day+' survived';
  document.getElementById('perkTag').textContent='DAWN BROADCAST · DAY '+(G.day+1)+' APPROACHES';
  const row=document.getElementById('perkRow');row.innerHTML='';
  picks.forEach(p=>{const b=document.createElement('button');b.className='perk';
-  b.innerHTML='<span class="pi">'+p.icon+'</span><h3>'+p.name+'</h3><p>'+p.desc+'</p>';
+  b.innerHTML='<span class="pi">'+icon(p.icon)+'</span><h3>'+p.name+'</h3><p>'+p.desc+'</p>';
   b.onclick=()=>{p.fn();document.getElementById('perkScreen').classList.add('hidden');G.perkPending=false;startDay(G.day+1);};
   row.appendChild(b);});
  document.getElementById('perkScreen').classList.remove('hidden');
@@ -1443,7 +1685,7 @@ function saveBest(){best.days=Math.max(best.days,G.day);best.kills=Math.max(best
 function winGame(){
  G.over=true;G.score+=3000;saveBest();AudioSys.dawn();
  document.getElementById('endTag').textContent='87.9 FM · SIGNAL RESTORED';
- document.getElementById('endTitle').innerHTML='🌅 YOU ESCAPED';
+ document.getElementById('endTitle').innerHTML='YOU ESCAPED';
  document.getElementById('endText').textContent='The transmitter hums, the chopper banks over the ruined skyline, and your survivors climb aboard as the sun burns the fog off the streets. Seven nights. One frequency. You kept it alive.';
  document.getElementById('endStats').innerHTML=endStatsHTML();
  document.getElementById('endPrimary').textContent='PLAY AGAIN';
@@ -1453,7 +1695,7 @@ function winGame(){
 function loseGame(reason){
  if(G.over)return;G.over=true;saveBest();AudioSys.boom();
  document.getElementById('endTag').textContent='SIGNAL LOST · DAY '+G.day;
- document.getElementById('endTitle').innerHTML='☠️ '+reason;
+ document.getElementById('endTitle').innerHTML=''+reason;
  document.getElementById('endText').textContent=reason==='THE CORE FELL'
   ?'The radio tower crashes into the yard and 87.9 FM goes silent forever. The city keeps its dead.'
   :reason==='YOU TURNED'
@@ -1482,8 +1724,8 @@ function spawnNightZombie(type){
  const a=useMain?Math.atan2(main[1],main[0])+rand(-.55,.55):rand(0,TAU);
  const d=rand(760,900);
  spawnZombie(type,clamp(BASE.x+Math.cos(a)*d,30,WORLD.w-30),clamp(BASE.y+Math.sin(a)*d,30,WORLD.h-30),false);
- if(type==='hive')toast('👑 <b>THE HIVE MOTHER</b> has arrived. Kill her!','bad');
- if(type==='brute')toast('🦍 A <b>BRUTE</b> is charging your walls!','bad');
+ if(type==='hive')toast('<b>THE HIVE MOTHER</b> has arrived. Kill her!','bad');
+ if(type==='brute')toast('A <b>BRUTE</b> is charging your walls!','bad');
 }
 function burst(x,y,n,color,speed,life,size,grav){
  for(let i=0;i<n;i++){const a=rand(0,TAU),s=rand(speed*.25,speed);
@@ -1511,8 +1753,8 @@ function killZombie(z){
  burst(z.x,z.y,10,'#3e4a34',140,.7,4);
  AudioSys.zombieDie();
  if(z.type==='bloater')explode(z.x,z.y,95,42,'#a8c256');
- if(z.type==='hive'){G.shake=Math.max(G.shake,16);toast('👑 <b>HIVE MOTHER DOWN!</b> The horde is breaking!');G.score+=1500;}
- if(z.type==='brute')toast('🦍 Brute killed! +'+ZTYPES.brute.score+' score');
+ if(z.type==='hive'){G.shake=Math.max(G.shake,16);toast('<b>HIVE MOTHER DOWN!</b> The horde is breaking!');G.score+=1500;}
+ if(z.type==='brute')toast('Brute killed! +'+ZTYPES.brute.score+' score');
  const roll=Math.random();
  if(roll<.14)G.pickups.push({x:z.x,y:z.y,kind:'scrap',amt:irand(3,8),t:0});
  else if(roll<.22)G.pickups.push({x:z.x,y:z.y,kind:'ammo',amt:irand(8,20),t:0});
@@ -1536,7 +1778,7 @@ function hurtPlayer(dmg,angle,infect){
  const p=G.player;if(G.over||p.dashT>0)return;
  dmg*=1-G.equipment.armor*.13;
  p.hp-=dmg;p.hurtT=.35;G.shake=Math.max(G.shake,5);AudioSys.hurt();
- if(dmg>=7&&Math.random()<.2&&p.bleed<=0){p.bleed=16;toast('🩸 You are <b>bleeding</b> — use a bandage (MED button).','bad');}
+ if(dmg>=7&&Math.random()<.2&&p.bleed<=0){p.bleed=16;toast('You are <b>bleeding</b> — use a bandage (MED button).','bad');}
  burst(p.x,p.y,8,'#a3261e',160,.55,3.6);
  if(infect)p.inf=Math.min(100,p.inf+rand(2.5,5));
  if(p.hp<=0){p.hp=0;loseGame('YOU DIED');}
@@ -1546,7 +1788,7 @@ function damageStruct(s,dmg){
  if(s.dead)return;s.hp-=dmg;s.flash=.1;
  burst(s.x,s.y,3,'#c9a86a',110,.45,3);
  if(s.hp<=0){s.dead=true;burst(s.x,s.y,30,'#8a7a5c',240,.8,5);
-  toast('💥 Your <b>'+BUILD[s.type].name+'</b> was destroyed!','bad');AudioSys.boom();}
+  toast('Your <b>'+BUILD[s.type].name+'</b> was destroyed!','bad');AudioSys.boom();}
 }
 function damageCore(dmg){
  G.core.hp-=dmg;burst(G.core.x,G.core.y,5,'#7fc4e8',170,.5,3.6);
@@ -1592,7 +1834,7 @@ function bulletBlocked(x,y){
 /* ---------- Player actions ---------- */
 function curWeaponDef(){return WEAPONS[G.curWeapon];}
 function switchWeapon(id){
- if(!G.weapons[id].owned){toast('🔒 Find the '+WEAPONS[id].name+' at the police station / tech store.');AudioSys.error();return;}
+ if(!G.weapons[id].owned){toast('Find the '+WEAPONS[id].name+' at the police station / tech store.');AudioSys.error();return;}
  if(G.curWeapon===id)return;G.curWeapon=id;G.reloadT=0;AudioSys.loot();updateHUD(true);
 }
 function startReload(){
@@ -1603,8 +1845,8 @@ function startReload(){
 function fireWeapon(){
  const w=curWeaponDef(),st=G.weapons[G.curWeapon],p=G.player;
  if(G.fireCd>0||G.reloadT>0)return;
- if(st.mag<=0){startReload();if(G.res.ammo<=0){toast('🧨 No ammo! Craft some in the build menu (B).','bad');AudioSys.error();G.fireCd=.4;}return;}
- if(st.cond<16&&Math.random()<.09){G.fireCd=.65;toast('🔧 '+w.name+' jammed — condition '+Math.round(st.cond)+'%. Repair it.','bad');AudioSys.error();return;}
+ if(st.mag<=0){startReload();if(G.res.ammo<=0){toast('No ammo! Craft some in the build menu (B).','bad');AudioSys.error();G.fireCd=.4;}return;}
+ if(st.cond<16&&Math.random()<.09){G.fireCd=.65;toast(''+w.name+' jammed — condition '+Math.round(st.cond)+'%. Repair it.','bad');AudioSys.error();return;}
  st.mag--;G.fireCd=w.rate;st.cond=Math.max(0,st.cond-(G.curWeapon==='shotgun'?.3:.13));
  const condMul=.62+.38*(st.cond/100);
  const spreadMul=(G.mods.scope&&G.modOn.scope)?.55:1;
@@ -1628,60 +1870,64 @@ function melee(){
  if(hit)AudioSys.hit();
 }
 function throwGrenade(){
- if(G.res.grenades<=0){toast('💣 No grenades — craft them in the build menu (B).');AudioSys.error();return;}
+ if(G.res.grenades<=0){toast('No grenades — craft them in the build menu (B).');AudioSys.error();return;}
  G.res.grenades--;const p=G.player;
  G.ebullets.push({x:p.x,y:p.y,vx:Math.cos(p.angle)*520,vy:Math.sin(p.angle)*520,kind:'grenade',life:.75,dmg:95});
  makeNoise(p.x,p.y,200);updateHUD(true);
 }
 function useBandage(){
  const p=G.player;
- if(G.res.bandages<=0){toast('🩹 No bandages — craft them from medicine.','bad');AudioSys.error();return;}
+ if(G.res.bandages<=0){toast('No bandages — craft them from medicine.','bad');AudioSys.error();return;}
  G.res.bandages--;p.bleed=0;p.hp=Math.min(p.maxhp,p.hp+12);AudioSys.loot();
- toast('🩹 Bleeding stopped.');updateHUD(true);
+ toast('Bleeding stopped.');updateHUD(true);
 }
 function useMed(force){
  const p=G.player;
  if(!force&&p.bleed>0&&G.res.bandages>0){useBandage();return;}
- if(!force&&p.thirst<32&&G.res.water>0){drinkWater();return;}
- if(!force&&p.hunger<32&&G.res.food>0){eatFood();return;}
- if(G.res.meds<=0){toast('💊 No medicine — loot the hospital 🏥.','bad');AudioSys.error();return;}
+ // high infection outranks hunger/thirst: it is the one that kills on a timer
+ if(!force&&p.inf>40&&G.res.meds>0){/* fall through to medicine below */}
+ else if(!force&&p.thirst<32&&G.res.water>0){drinkWater();return;}
+ else if(!force&&p.hunger<32&&G.res.food>0){eatFood();return;}
+ if(G.res.meds<=0){toast('No medicine — loot the hospital.','bad');AudioSys.error();return;}
  if(p.hp>=p.maxhp&&p.inf<=0&&p.bleed<=0){toast('Already healthy.');return;}
  G.res.meds--;p.hp=Math.min(p.maxhp,p.hp+45);p.inf=Math.max(0,p.inf-30);p.bleed=0;
  burst(p.x,p.y,14,'#9fe870',110,.7,3.4);AudioSys.loot();
- toast('💊 Patched up. Infection receding.');updateHUD(true);
+ toast('Patched up. Infection receding.');updateHUD(true);
 }
 function eatFood(){
  const p=G.player;
- if(G.res.food<=0){toast('🥫 No food — loot the grocery store 🛒.','bad');AudioSys.error();return;}
+ if(G.res.food<=0){toast('No food — loot the grocery store.','bad');AudioSys.error();return;}
  if(p.hunger>92&&p.hp>=p.maxhp){toast('Already full.');return;}
  G.res.food--;p.hunger=Math.min(100,p.hunger+38);p.hp=Math.min(p.maxhp,p.hp+18);p.st=100;AudioSys.loot();
- toast('🥫 Ate. Hunger restored.');updateHUD(true);
+ toast('Ate. Hunger restored.');updateHUD(true);
 }
 function eatMeal(){
  const p=G.player;
- if((G.res.meals||0)<=0){toast('🍲 No cooked meals — use a kitchen.','bad');AudioSys.error();return;}
+ if((G.res.meals||0)<=0){toast('No cooked meals — use a kitchen.','bad');AudioSys.error();return;}
  G.res.meals--;p.hunger=100;p.thirst=Math.min(100,p.thirst+25);
  p.hp=Math.min(p.maxhp,p.hp+45);p.st=100;AudioSys.loot();
- toast('🍲 A real meal. You feel like yourself again.');updateHUD(true);
+ toast('A real meal. You feel like yourself again.');updateHUD(true);
 }
 function drinkWater(){
  const p=G.player;
- if(G.res.water<=0){toast('💧 No water — loot groceries, build a rain collector.','bad');AudioSys.error();return;}
+ if(G.res.water<=0){toast('No water — loot groceries, build a rain collector.','bad');AudioSys.error();return;}
  if(p.thirst>94){toast('Not thirsty.');return;}
  G.res.water--;p.thirst=Math.min(100,p.thirst+45);p.st=Math.min(100,p.st+30);AudioSys.loot();
- toast('💧 Drank clean water.');updateHUD(true);
+ toast('Drank clean water.');updateHUD(true);
 }
 function lootCrate(c){
  c.looted=true;G.looted++;G.tutorial.loot=true;AudioSys.loot();gainXP(12);
+ if(!G.stats.lootedByType)G.stats.lootedByType={};
+ G.stats.lootedByType[c.type]=(G.stats.lootedByType[c.type]||0)+1;
  const table=LOOT[c.type],gains=[];
  Object.keys(table).forEach(k=>{const[lo,hi]=table[k];const amt=irand(lo,hi);
   if(amt>0){G.res[k]+=amt;gains.push('+'+amt+' '+k);}});
  // weapon unlocks
- if(c.type==='police'&&!G.weapons.shotgun.owned){G.weapons.shotgun.owned=true;G.weapons.shotgun.mag=6;gains.push('💥 SHOTGUN [2]');}
- else if(c.type==='police'&&!G.weapons.rifle.owned){G.weapons.rifle.owned=true;G.weapons.rifle.mag=32;gains.push('⚡ SMG [3]');}
- else if(c.type==='tech'&&!G.weapons.crossbow.owned){G.weapons.crossbow.owned=true;G.weapons.crossbow.mag=1;gains.push('🏹 CROSSBOW [4] silent!');}
+ if(c.type==='police'&&!G.weapons.shotgun.owned){G.weapons.shotgun.owned=true;G.weapons.shotgun.mag=6;gains.push('SHOTGUN [2]');}
+ else if(c.type==='police'&&!G.weapons.rifle.owned){G.weapons.rifle.owned=true;G.weapons.rifle.mag=32;gains.push('SMG [3]');}
+ else if(c.type==='tech'&&!G.weapons.crossbow.owned){G.weapons.crossbow.owned=true;G.weapons.crossbow.mag=1;gains.push('CROSSBOW [4] silent!');}
  if(Math.random()<.3){G.res.grenades++;gains.push('+1 grenade');}
- floater(c.x,c.y-26,gains.join('  ')||'Empty…','#f3c969');
+ floater(c.x,c.y-26,gains.join(' ')||'Empty…','#f3c969');
  burst(c.x,c.y,16,'#f3c969',150,.6,3.4);
  G.score+=25;updateHUD(true);
 }
@@ -1696,7 +1942,7 @@ function update(dt){
  p.hunger=Math.max(0,p.hunger-dt*.052);
  p.thirst=Math.max(0,p.thirst-dt*.078);
  if(p.hunger<=0||p.thirst<=0){p.hp-=dt*1.1;
-  if(Math.random()<dt*.25)toast(p.thirst<=0?'💧 You are dehydrating — drink water.':'🍗 You are starving — eat food.','bad');
+  if(Math.random()<dt*.25)toast(p.thirst<=0?'You are dehydrating — drink water.':'You are starving — eat food.','bad');
   if(p.hp<=0){p.hp=0;loseGame('YOU DIED');return;}}
  if(p.bleed>0){p.bleed-=dt;p.hp-=dt*.85;
   if(Math.random()<dt*3)burst(p.x,p.y+8,2,'#a3261e',60,.5,3);
@@ -1709,7 +1955,7 @@ function update(dt){
  if(G.phase==='day'||G.phase==='dusk'){
   G.phaseT-=dt;
   if(G.phaseT<=0){
-   if(G.interior){toast('🌇 Dark is coming — you slip back outside.');exitInterior();}
+   if(G.interior){toast('Dark is coming — you slip back outside.');exitInterior();}
    if(G.phase==='day')toDusk();else toNight();}
  }
  if(G.phase==='night'){
@@ -1751,7 +1997,7 @@ function update(dt){
   if(G.reloadT<=0){const st=G.weapons[G.curWeapon];
    const need=magCap(G.curWeapon)-st.mag,take=Math.min(need,G.res.ammo);st.mag+=take;G.res.ammo-=take;updateHUD(true);}}
  const wantFire=G.buildMode?false:(touch.active?touch.firing:mouse.down);
- if(wantFire&&(curWeaponDef().auto||!G.mouseWasDown))fireWeapon();
+ if(wantFire&&(curWeaponDef().auto||touch.firing||!G.mouseWasDown))fireWeapon();
  G.mouseWasDown=mouse.down||touch.firing;
  // interact / channel
  updateInteract(dt);
@@ -1774,7 +2020,7 @@ function update(dt){
  // ambient groans
  G.groanT-=dt;
  if(G.groanT<=0){G.groanT=rand(2.5,6);if(G.zombies.length)AudioSys.groan();}
- if(AudioSys.rainGain)AudioSys.rainGain.gain.value=settings.rain?(G.phase==='night'?.075:.045):0;
+ if(AudioSys.rainGain)AudioSys.rainGain.gain.value=(settings.rain&&!AudioSys.muted)?(G.phase==='night'?.075:.045):0;
  // camera
  const look=54;
  const tx=p.x+Math.cos(p.angle)*look,ty=p.y+Math.sin(p.angle)*look;
@@ -1785,15 +2031,15 @@ function update(dt){
 function facilityDialogue(s){
  const d=BUILD[s.type];
  if(s.type==='bed'){
-  showDialogue('🛏️ BUNK BEDS','Rest',
+  showDialogue('BUNK BEDS','Rest',
    G.phase==='night'?'No sleeping through a horde night. The watch needs you awake.'
     :'Sleep until dusk? You heal and recover, but hunger and thirst grow, and the day ends.',
    G.phase==='night'?[{label:'Stay awake'}]:[
-    {label:'😴 Sleep to dusk',sub:'Heal 40 · -18 hunger · -22 thirst',fn:()=>{
+    {label:'Sleep to dusk',sub:'Heal 40 · -18 hunger · -22 thirst',fn:()=>{
       const pl=G.player;pl.hp=Math.min(pl.maxhp,pl.hp+40);pl.st=100;
       pl.hunger=Math.max(0,pl.hunger-18);pl.thirst=Math.max(0,pl.thirst-22);
       G.survivors.forEach(sv=>sv.morale=Math.min(100,(sv.morale||60)+8));
-      toast('😴 You wake at dusk, rested. Time to build.');
+      toast('You wake at dusk, rested. Time to build.');
       if(G.phase==='day')toDusk();updateHUD(true);}},
     {label:'Not yet'}]);
   return;
@@ -1801,35 +2047,35 @@ function facilityDialogue(s){
  if(s.type==='storage'){
   const stored=Object.keys(G.storage).filter(k=>G.storage[k]>0)
    .map(k=>Math.floor(G.storage[k])+' '+k).join(', ')||'nothing';
-  showDialogue('📦 STORAGE','Base Storage',
+  showDialogue('STORAGE','Base Storage',
    'Stored: <b>'+stored+'</b>.<br>Building and crafting can use stored goods. Carrying less keeps you fast.',
-   [{label:'📥 Deposit heavy materials',sub:'Half your wood, scrap, metal, fuel, electronics',fn:()=>{
+   [{label:'Deposit heavy materials',sub:'Half your wood, scrap, metal, fuel, electronics',fn:()=>{
       ['wood','scrap','metal','fuel','elec'].forEach(k=>{
        const amt=Math.floor((G.res[k]||0)/2);G.res[k]-=amt;G.storage[k]=(G.storage[k]||0)+amt;});
-      toast('📦 Deposited. Your back thanks you.');updateHUD(true);}},
-    {label:'📤 Withdraw everything',fn:()=>{
+      toast('Deposited. Your back thanks you.');updateHUD(true);}},
+    {label:'Withdraw everything',fn:()=>{
       Object.keys(G.storage).forEach(k=>{G.res[k]=(G.res[k]||0)+G.storage[k];G.storage[k]=0;});
-      toast('📦 Withdrawn into your pack.');updateHUD(true);}},
+      toast('Withdrawn into your pack.');updateHUD(true);}},
     {label:'Close'}]);
   return;
  }
  if(s.type==='medbay'){
-  showDialogue('🩺 MED BAY','Field Medicine',
+  showDialogue('MED BAY','Field Medicine',
    'Standing near a powered med bay slowly heals you and slows infection. Full treatment costs 1 medicine.',
-   [{label:'💊 Full treatment',sub:'Heal fully, infection -45, stop bleeding',disabled:G.res.meds<1,fn:()=>{
+   [{label:'Full treatment',sub:'Heal fully, infection -45, stop bleeding',disabled:G.res.meds<1,fn:()=>{
       G.res.meds--;const pl=G.player;pl.hp=pl.maxhp;pl.inf=Math.max(0,pl.inf-45);pl.bleed=0;
-      toast('🩺 Treated. Back in the fight.');updateHUD(true);}},
-    {label:'🧪 Craft medicine & bandages',fn:()=>openBuild(true)},
+      toast('Treated. Back in the fight.');updateHUD(true);}},
+    {label:'Craft medicine & bandages',fn:()=>openBuild(true)},
     {label:'Close'}]);
   return;
  }
  if(s.type==='farm'||s.type==='collector'){
-  toast(d.icon+' <b>'+d.name+'</b> — '+(s.type==='farm'?'harvests +2 food each dawn per garden.':'collects +3 water each dawn per collector.'));
+  toast(icon(d.icon)+' <b>'+d.name+'</b> — '+(s.type==='farm'?'harvests +2 food each dawn per garden.':'collects +3 water each dawn per collector.'));
   return;
  }
- showDialogue(d.icon+' '+d.name.toUpperCase(),d.name,
+ showDialogue(d.name.toUpperCase(),d.name,
   d.desc+'. Crafting recipes that need this station are in the build menu craft row.',
-  [{label:'🛠️ Open crafting',fn:()=>openBuild(true)},{label:'Close'}]);
+  [{label:'Open crafting',fn:()=>openBuild(true)},{label:'Close'}]);
 }
 function interactCandidates(){
  const p=G.player,list=[];
@@ -1840,27 +2086,27 @@ function interactCandidates(){
   add(460,G.interior.h-26,72,'Exit building','instant',0,()=>exitInterior(),'exit');
   for(const c of G.interior.containers){
    if(c.searched)continue;
-   if(c.locked)add(c.x,c.y,62,'🔒 '+c.name,'instant',0,()=>{
-     showDialogue('🔒 LOCKED','Locked: '+c.name,
+   if(c.locked)add(c.x,c.y,62,''+c.name,'instant',0,()=>{
+     showDialogue('LOCKED','Locked: '+c.name,
       'Epic loot, probably. Pick it quiet with a lockpick ('+G.res.lockpicks+' carried), or breach it loud and slow.',
-      [{label:'🔓 Pick the lock',sub:'Uses 1 lockpick, silent',disabled:G.res.lockpicks<1,
+      [{label:'Pick the lock',sub:'Uses 1 lockpick, silent',disabled:G.res.lockpicks<1,
         fn:()=>{G.res.lockpicks--;searchContainer(c,false);}},
-       {label:'💥 Breach it',sub:'Loud — draws the dead inside',fn:()=>searchContainer(c,true)},
+       {label:'Breach it',sub:'Loud — draws the dead inside',fn:()=>searchContainer(c,true)},
        {label:'Leave it'}]);},c);
    else add(c.x,c.y,62,'Search '+c.name,'channel',1.15,()=>searchContainer(c,false),c);
   }
   const ld=G.interior.lockedDoor;
-  if(ld&&ld.locked)add(ld.x+ld.w/2,ld.y+10,66,'🔒 Locked room door','instant',0,()=>{
-    showDialogue('🔒 LOCKED ROOM','Locked Door',
+  if(ld&&ld.locked)add(ld.x+ld.w/2,ld.y+10,66,'Locked room door','instant',0,()=>{
+    showDialogue('LOCKED ROOM','Locked Door',
      'A locked room with the good stuff inside. Lockpick it quiet, or breach loud.',
-     [{label:'🔓 Pick the lock',sub:'Uses 1 lockpick',disabled:G.res.lockpicks<1,fn:()=>{
+     [{label:'Pick the lock',sub:'Uses 1 lockpick',disabled:G.res.lockpicks<1,fn:()=>{
         G.res.lockpicks--;ld.locked=false;
         G.interior.walls=G.interior.walls.filter(w=>w!==ld);
-        toast('🔓 Lock clicks open.');AudioSys.loot();}},
-      {label:'💥 Breach the door',sub:'Loud — draws the dead',fn:()=>{
+        toast('Lock clicks open.');AudioSys.loot();}},
+      {label:'Breach the door',sub:'Loud — draws the dead',fn:()=>{
         ld.locked=false;G.interior.walls=G.interior.walls.filter(w=>w!==ld);
         makeNoise(p.x,p.y,520);G.shake=Math.max(G.shake,7);AudioSys.boom();
-        toast('💥 Door splinters. Everything inside heard that.','bad');}},
+        toast('Door splinters. Everything inside heard that.','bad');}},
       {label:'Leave it'}]);},ld);
   return list.sort((a,b)=>a.d-b.d);
  }
@@ -1868,33 +2114,33 @@ function interactCandidates(){
  for(const s of G.survivors){
   if(s.state==='waiting')add(s.x,s.y,58,'Rescue '+s.name+' ('+s.trait[0]+')','channel',1.1,()=>{
     s.state='follow';G.rescued++;G.score+=200;gainXP(50);
-    toast('🟢 <b>'+s.name+'</b> rescued! Escort them back to base — they will guard it as a '+s.trait[0]+'.');
+    toast('<b>'+escHtml(s.name)+'</b> rescued! Escort them back to base — they will guard it as a '+escHtml(s.trait[0])+'.');
     AudioSys.loot();updateHUD(true);},s);
   else add(s.x,s.y,54,'Talk to '+s.name,'instant',0,()=>survivorDialogue(s),s);
  }
  if(!G.trader.recruited)add(G.trader.x,G.trader.y,66,'Trade with Mara','instant',0,()=>traderDialogue(),'trader');
  for(const n of G.loreNotes)if(!n.found)add(n.x,n.y,52,'Read note','instant',0,()=>{
    n.found=true;G.lore.push({title:n.title,text:n.text});gainXP(20);
-   showDialogue('📄 LORE NOTE',n.title,n.text,[{label:'Keep it in the journal'}]);},n);
+   showDialogue('LORE NOTE',n.title,n.text,[{label:'Keep it in the journal'}]);},n);
  for(const b of G.buildings)add(b.x+b.w/2,b.y+b.h+30,64,'Enter '+b.name,'instant',0,()=>enterBuilding(b),b);
  for(const s of G.structures){
-  if(BUILD[s.type].facility)add(s.x,s.y,62,BUILD[s.type].icon+' '+BUILD[s.type].name,'instant',0,()=>facilityDialogue(s),s);
-  if(s.type==='gen')add(s.x,s.y,62,'🔋 Generator ('+Math.round(G.genFuel)+'% fuel)','instant',0,()=>{
-    showDialogue('🔋 GENERATOR','Generator',
+  if(BUILD[s.type].facility)add(s.x,s.y,62,BUILD[s.type].name,'instant',0,()=>facilityDialogue(s),s);
+  if(s.type==='gen')add(s.x,s.y,62,'Generator ('+Math.round(G.genFuel)+'% fuel)','instant',0,()=>{
+    showDialogue('GENERATOR','Generator',
      'Tank: <b>'+Math.round(G.genFuel)+'%</b>. Turrets and floodlights burn fuel at night. Refuel from your carried fuel ('+Math.floor(G.res.fuel)+').',
-     [{label:'⛽ Refuel +40%',sub:'Costs 4 fuel',disabled:G.res.fuel<4||G.genFuel>92,fn:()=>{
+     [{label:'Refuel +40%',sub:'Costs 4 fuel',disabled:G.res.fuel<4||G.genFuel>92,fn:()=>{
         G.res.fuel-=4;G.genFuel=Math.min(100,G.genFuel+40);
-        toast('⛽ Generator refueled to '+Math.round(G.genFuel)+'%.');updateHUD(true);}},
+        toast('Generator refueled to '+Math.round(G.genFuel)+'%.');updateHUD(true);}},
       {label:'Close'}]);},s);
  }
- add(G.core.x,G.core.y+52,76,'📻 Radio core','instant',0,()=>{
+ add(G.core.x,G.core.y+52,76,'Radio core','instant',0,()=>{
   const missing=G.core.maxhp-G.core.hp,cost=Math.max(2,Math.round(missing/22));
-  showDialogue('📻 RADIO CORE · 87.9 FM','The Transmitter',
+  showDialogue('RADIO CORE · 87.9 FM','The Transmitter',
    'Core integrity <b>'+Math.ceil(G.core.hp)+' / '+G.core.maxhp+'</b>. If it falls, the broadcast dies with it.'+
    (G.day<7?'<br>Survive to day 7, kill the Hive Mother, and the chopper comes.':'<br>Tonight is the night. Hold.'),
-   [{label:'🔧 Repair core',sub:'Costs '+cost+' scrap',disabled:missing<4||totalRes('scrap')<cost,fn:()=>{
+   [{label:'Repair core',sub:'Costs '+cost+' scrap',disabled:missing<4||totalRes('scrap')<cost,fn:()=>{
       payCost({scrap:cost});G.core.hp=G.core.maxhp;
-      toast('📻 Core repaired. 87.9 FM sings again.');AudioSys.build();updateHUD(true);}},
+      toast('Core repaired. 87.9 FM sings again.');AudioSys.build();updateHUD(true);}},
     {label:'Close'}]);},'core');
  return list.sort((a,b)=>a.d-b.d);
 }
@@ -1902,8 +2148,15 @@ function doInteract(){
  if(!G||G.buildMode||G.uiOpen||G.paused)return;
  const near=G.near;
  if(near&&near.mode==='instant'){near.action();return;}
- if(!near){G.player.crouch=!G.player.crouch;
-  toast(G.player.crouch?'🤫 Crouching — slower, quieter, harder to spot.':'Standing tall.');}
+ if(!near){
+  // no interactable in reach: USE/C swings at a zombie in melee range
+  // (the only melee input on touch), otherwise it toggles crouch
+  const p=G.player;
+  const mz=G.zombies.filter(z=>!z.dead&&dist(p.x,p.y,z.x,z.y)<78+z.r)
+   .sort((a,b)=>dist(p.x,p.y,a.x,a.y)-dist(p.x,p.y,b.x,b.y))[0];
+  if(mz){p.angle=angTo(p.x,p.y,mz.x,mz.y);melee();return;}
+  G.player.crouch=!G.player.crouch;
+  toast(G.player.crouch?'Crouching — slower, quieter, harder to spot.':'Standing tall.');}
 }
 function updateInteract(dt){
  const list=interactCandidates();
@@ -1927,13 +2180,13 @@ function updateInteract(dt){
 function updateSurvivors(dt){
  const p=G.player;
  G.survivors=G.survivors.filter(s=>{
-  if(s.hp<=0){toast('☠️ <b>'+s.name+'</b> has died.','bad');burst(s.x,s.y,24,'#a3261e',200,.8,4);return false;}
+  if(s.hp<=0){toast('<b>'+escHtml(s.name)+'</b> has died.','bad');burst(s.x,s.y,24,'#a3261e',200,.8,4);return false;}
   s.cd-=dt;
   if(s.state==='waiting'){s.angle+=Math.sin(G.time*1.4+s.x)*dt*.6;return true;}
   if(s.state==='follow'){
    const d=dist(s.x,s.y,p.x,p.y);
    if(dist(s.x,s.y,BASE.x,BASE.y)<BASE.r-60){s.state='guard';
-    s.homeA=rand(0,TAU);toast('🛡️ <b>'+s.name+'</b> is guarding your base ('+s.trait[0]+': '+s.trait[1]+').');}
+    s.homeA=rand(0,TAU);toast('<b>'+escHtml(s.name)+'</b> is guarding your base ('+escHtml(s.trait[0])+': '+escHtml(s.trait[1])+').');}
    else if(d>56){const a=angTo(s.x,s.y,p.x,p.y);s.angle=a;
     s.x+=Math.cos(a)*215*dt;s.y+=Math.sin(a)*215*dt;s.walk+=dt*10;collideWorld(s,false);}
   }
@@ -1942,7 +2195,7 @@ function updateSurvivors(dt){
    const d=dist(s.x,s.y,hx,hy);
    if(d>16){const a=angTo(s.x,s.y,hx,hy);s.angle=a;s.x+=Math.cos(a)*150*dt;s.y+=Math.sin(a)*150*dt;s.walk+=dt*9;}
    // trait effects
-   if(s.trait[0]==='Medic'&&Math.random()<dt*.06&&p.hp<p.maxhp){p.hp=Math.min(p.maxhp,p.hp+4);floater(p.x,p.y-26,'+4 ❤️','#9fe870');}
+   if(s.trait[0]==='Medic'&&Math.random()<dt*.06&&p.hp<p.maxhp){p.hp=Math.min(p.maxhp,p.hp+4);floater(p.x,p.y-26,'+4','#9fe870');}
    if(s.trait[0]==='Engineer'&&Math.random()<dt*.5){
     const hurt=G.structures.filter(st=>st.hp<st.maxhp).sort((a,b)=>a.hp/a.maxhp-b.hp/b.maxhp)[0];
     if(hurt){hurt.hp=Math.min(hurt.maxhp,hurt.hp+14);burst(hurt.x,hurt.y,3,'#f3c969',80,.4,3);}}
@@ -2218,7 +2471,7 @@ function render(){
  for(const pk of G.pickups){
   const bob=Math.sin(G.time*4+pk.x)*3;
   ctx.font='17px sans-serif';ctx.textAlign='center';
-  ctx.fillText(pk.kind==='scrap'?'🔩':pk.kind==='ammo'?'🧨':pk.kind==='meds'?'💊':'🥫',pk.x,pk.y+bob);
+  drawGlyph(pk.kind==='scrap'?'scrap':pk.kind==='ammo'?'ammo':pk.kind==='meds'?'med':'can',pk.x,pk.y+bob-4,19,'#f0e8d8');
  }
  // structures (sorted by y with entities later; draw flat ones first)
  if(!G.interior){
@@ -2229,10 +2482,10 @@ function render(){
    ctx.fillStyle='rgba(0,0,0,.45)';ctx.beginPath();ctx.ellipse(bar.x+2,bar.y+11,16,6,0,0,TAU);ctx.fill();
    ctx.fillStyle='#8a3526';roundRect(ctx,bar.x-11,bar.y-15,22,27,5);ctx.fill();
    ctx.fillStyle='#c7502e';roundRect(ctx,bar.x-11,bar.y-15,22,8,5);ctx.fill();
-   ctx.font='13px sans-serif';ctx.textAlign='center';ctx.fillText('☠️',bar.x,bar.y+6);}
+   drawGlyph('warning',bar.x,bar.y,15,'#f0e8d8');}
   for(const n of G.loreNotes){if(n.found)continue;
    const bob=Math.sin(G.time*3+n.x)*3;
-   ctx.font='19px sans-serif';ctx.textAlign='center';ctx.fillText('📄',n.x,n.y+bob);
+   drawGlyph('doc',n.x,n.y+bob-6,20,'#f0e8d8');
    ctx.strokeStyle='rgba(159,216,168,.55)';ctx.lineWidth=1.8;
    ctx.beginPath();ctx.arc(n.x,n.y-5+bob,15,0,TAU);ctx.stroke();}
   if(!G.trader.recruited)drawTrader();
@@ -2309,7 +2562,8 @@ function drawTrader(){
  ctx.fillStyle='rgba(255,196,110,.95)';
  roundRect(ctx,t.x-48,t.y-6,26,24,3);ctx.fill();roundRect(ctx,t.x+22,t.y-6,26,24,3);ctx.fill();
  ctx.font='600 15px "Barlow Condensed",sans-serif';ctx.textAlign='center';ctx.fillStyle='#f0e8d8';
- ctx.fillText('🛒 MARA\'S CARAVAN',t.x,t.y+48);
+ drawGlyph('cart',t.x-ctx.measureText("MARA'S CARAVAN").width/2-14,t.y+42,18,'#f3c969');
+ ctx.fillText("MARA'S CARAVAN",t.x,t.y+48);
  ctx.fillStyle='#232a31';
  [[-44,34],[44,34]].forEach(([dx,dy])=>{ctx.beginPath();ctx.arc(t.x+dx,t.y+dy,13,0,TAU);ctx.fill();
   ctx.fillStyle='#9fb4c4';ctx.beginPath();ctx.arc(t.x+dx,t.y+dy,4,0,TAU);ctx.fill();ctx.fillStyle='#232a31';});
@@ -2354,7 +2608,7 @@ function drawBuilding(b){
  ctx.fillStyle='rgba(8,11,14,.82)';roundRect(ctx,x+w/2-118,y+h-34,236,27,5);ctx.fill();
  ctx.strokeStyle=b.accent;ctx.lineWidth=1.6;roundRect(ctx,x+w/2-118,y+h-34,236,27,5);ctx.stroke();
  ctx.font='600 16px "Barlow Condensed",sans-serif';ctx.textAlign='center';
- ctx.fillStyle='#f0e8d8';ctx.fillText(b.icon+'  '+b.name,x+w/2,y+h-16);
+ ctx.fillStyle='#f0e8d8';drawGlyph(b.icon,x+w/2-ctx.measureText(b.name).width/2-15,y+h-22,19,'#f3c969');ctx.fillText(b.name,x+w/2+6,y+h-16);
  // awning stripes
  for(let i=0;i<Math.floor(w/36);i++){ctx.fillStyle=i%2?b.accent:'rgba(232,226,212,.75)';
   ctx.globalAlpha=.5;ctx.fillRect(x+8+i*36,y+h-6,34,7);ctx.globalAlpha=1;}
@@ -2363,7 +2617,7 @@ function drawBuilding(b){
  ctx.fillStyle='#141a20';roundRect(ctx,x+w/2-19,y+h+2,38,24,4);ctx.fill();
  ctx.strokeStyle='rgba(159,232,112,'+pulse+')';ctx.lineWidth=2.4;
  roundRect(ctx,x+w/2-19,y+h+2,38,24,4);ctx.stroke();
- ctx.font='15px sans-serif';ctx.textAlign='center';ctx.fillText('🚪',x+w/2,y+h+20);
+ drawGlyph('door',x+w/2,y+h+14,17,'#f3c969');
 }
 function shade(hex,amt){
  const n=parseInt(hex.slice(1),16);
@@ -2406,7 +2660,9 @@ function drawStruct(s){
  if(s.flash>0)ctx.globalAlpha=.75;
  ctx.fillStyle='rgba(0,0,0,.42)';ctx.beginPath();ctx.ellipse(2,14,24,9,0,0,TAU);ctx.fill();
  if(s.type==='wall'||s.type==='gate'){
-  const horiz=Math.abs(y-BASE.y)>Math.abs(x-BASE.x)||true;
+  // ring segments on the east/west sides draw vertical
+  const dx=Math.abs(x-BASE.x),dy=Math.abs(y-BASE.y);
+  if(dx>dy&&dx>240&&dx<360)ctx.rotate(Math.PI/2);
   ctx.fillStyle=s.type==='gate'?'#4c5866':'#5e5344';
   roundRect(ctx,-21,-14,42,29,4);ctx.fill();
   ctx.fillStyle=s.type==='gate'?'#5e6e7e':'#6e604c';roundRect(ctx,-21,-14,42,12,4);ctx.fill();
@@ -2446,7 +2702,7 @@ function drawStruct(s){
   ctx.fillStyle='#2c3138';for(let i=0;i<4;i++)ctx.fillRect(-20+i*11,-2,7,15);
   const on=powerStats().ok;
   ctx.fillStyle=on?'#9fe870':'#ff7a6b';ctx.beginPath();ctx.arc(17,-11,4,0,TAU);ctx.fill();
-  ctx.font='15px sans-serif';ctx.textAlign='center';ctx.fillText('⚡',-13,-7);
+  drawGlyph('bolt',-13,-13,15,'#f3c969');
   if(Math.random()<.06)burst(x+rand(-16,16),y-20,1,'rgba(160,160,160,.7)',26,.9,4,-30);
  }else if(s.turret){
   // base platform
@@ -2469,12 +2725,12 @@ function drawStruct(s){
   ctx.restore();
   // level pips
   for(let i=0;i<s.lvl;i++){ctx.fillStyle='#f3c969';ctx.beginPath();ctx.arc(-8+i*8,20,2.8,0,TAU);ctx.fill();}
-  if(!powerStats().ok){ctx.font='15px sans-serif';ctx.textAlign='center';ctx.fillText('⚠️',0,-24);}
+  if(!powerStats().ok)drawGlyph('warning',0,-26,17,'#f3c969');
  }else if(s.type==='wire'){
   ctx.strokeStyle='rgba(190,200,210,.85)';ctx.lineWidth=2;
   for(let i=0;i<4;i++){ctx.beginPath();
    ctx.arc(-15+i*10,(i%2?5:-5),8,0,TAU);ctx.stroke();}
-  ctx.fillStyle='#c73e2e';ctx.font='11px sans-serif';ctx.textAlign='center';ctx.fillText('⚠️',0,-14);
+  drawGlyph('warning',0,-16,14,'#ff7a6b');
  }else if(s.type==='mine'){
   ctx.fillStyle='#39412e';ctx.beginPath();ctx.ellipse(0,4,17,11,0,0,TAU);ctx.fill();
   ctx.fillStyle=(Math.sin(G.time*6+x)>0)?'#ff5040':'#7a241c';
@@ -2488,11 +2744,11 @@ function drawStruct(s){
   ctx.strokeStyle='rgba(0,0,0,.45)';ctx.lineWidth=2;roundRect(ctx,-26,-20,52,40,7);ctx.stroke();
   if(s.type==='farm'){ctx.fillStyle='#3a2e22';roundRect(ctx,-22,-14,44,28,4);ctx.fill();
    ctx.font='15px sans-serif';ctx.textAlign='center';
-   ctx.fillText('🌱🌱🌱',0,2);ctx.fillText('🌿🌿🌿',0,16);}
+   drawGlyph('sprout',-13,0,17,'#9fe870');drawGlyph('sprout',3,-4,19,'#9fe870');drawGlyph('sprout',15,3,15,'#7fc46a');}
   else if(s.type==='collector'){ctx.fillStyle='#5a6a76';roundRect(ctx,-15,-24,30,42,6);ctx.fill();
    ctx.fillStyle='rgba(106,194,232,.75)';ctx.fillRect(-15,2,30,14);
-   ctx.font='16px sans-serif';ctx.textAlign='center';ctx.fillText('💧',0,-8);}
-  else{ctx.font='24px sans-serif';ctx.textAlign='center';ctx.fillText(BUILD[s.type].icon,0,8);}
+   drawGlyph('drop',0,-12,17,'#7fc4e8');}
+  else drawGlyph(BUILD[s.type].icon,0,0,26,'#f0e8d8');
   for(let i=0;i<s.lvl;i++){ctx.fillStyle='#f3c969';ctx.beginPath();ctx.arc(-8+i*8,25,2.8,0,TAU);ctx.fill();}
  }
  // damage cracks
@@ -2558,7 +2814,7 @@ function drawPlayer(){
 function drawSurvivor(s){
  drawPerson(s.x,s.y,s.angle,s.walk,s.coat,'#c9a07a',{gun:'pistol',hair:'#2c2118'});
  ctx.font='700 11.5px Barlow,sans-serif';ctx.textAlign='center';
- const label=s.state==='waiting'?'🟢 '+s.name+' · '+s.trait[0]:s.name;
+ const label=s.state==='waiting'?''+s.name+' · '+s.trait[0]:s.name;
  ctx.fillStyle='rgba(0,0,0,.55)';const wdt=ctx.measureText(label).width+12;
  roundRect(ctx,s.x-wdt/2,s.y-42,wdt,17,8);ctx.fill();
  ctx.fillStyle=s.state==='waiting'?'#9fe870':'#e8e2d4';ctx.fillText(label,s.x,s.y-30);
@@ -2604,8 +2860,7 @@ function drawZombie(z){
   hpBar(z.x,z.y-z.r-15,z.r*1.9,z.hp/z.maxhp,z.type==='hive'?'#e86ac7':'#c73e2e');
 }
 function drawGhost(){
- const cell=40;
- const gx=Math.round(mouse.wx/cell)*cell,gy=Math.round(mouse.wy/cell)*cell;
+ const gx=snapBuildX(mouse.wx),gy=snapBuildY(mouse.wy);
  const ok=G.tool==='build'?canPlace(G.buildSel,gx,gy):true;
  ctx.save();ctx.translate(gx,gy);
  ctx.globalAlpha=.75;
@@ -2615,12 +2870,12 @@ function drawGhost(){
    ctx.beginPath();ctx.arc(0,0,def.range,0,TAU);ctx.fill();ctx.stroke();}
   ctx.fillStyle=ok?'rgba(159,232,112,.35)':'rgba(255,90,70,.4)';
   roundRect(ctx,-20,-20,40,40,6);ctx.fill();
-  ctx.font='24px sans-serif';ctx.textAlign='center';ctx.fillText(BUILD[G.buildSel].icon,0,8);
+  drawGlyph(BUILD[G.buildSel].icon,0,0,26,'#f0e8d8');
  }else{
   ctx.strokeStyle=ok?'#f3c969':'#ff7a6b';ctx.lineWidth=2.4;
   ctx.beginPath();ctx.arc(0,0,27,0,TAU);ctx.stroke();
   ctx.font='20px sans-serif';ctx.textAlign='center';
-  ctx.fillText(G.tool==='repair'?'🔧':G.tool==='upgrade'?'⬆️':'🗑️',0,7);
+  ctx.fillText(G.tool==='repair'?'':G.tool==='upgrade'?'':'',0,7);
  }
  ctx.restore();
 }
@@ -2683,7 +2938,7 @@ function drawWeather(){
  ctx.strokeStyle=night?'rgba(170,200,230,.34)':'rgba(190,215,240,.26)';
  ctx.lineWidth=1.3;ctx.beginPath();
  const t=performance.now()/1000;
- const drops=QUALITY==='low'?0:IS_MOBILE?rainDrops.slice(0,80):rainDrops;
+ const drops=QUALITY==='low'?[]:IS_MOBILE?rainDrops.slice(0,80):rainDrops;
  for(const d of drops){
   const x=((d.x+t*.06*d.s)%1)*W,y=((d.y+t*.55*d.s)%1)*H;
   ctx.moveTo(x,y);ctx.lineTo(x-4*d.s,y+13*d.s);}
@@ -2722,18 +2977,17 @@ function drawMinimap(){
  [470,900,1330,1760].forEach(y=>mmx.fillRect(0,y*sy-2,w,4));
  G.buildings.forEach(b=>{
   mmx.fillStyle='#3c454f';mmx.fillRect(b.x*sx,b.y*sy,b.w*sx,b.h*sy);
-  mmx.font='10px sans-serif';mmx.textAlign='center';
-  mmx.fillText(b.icon,(b.x+b.w/2)*sx,(b.y+b.h/2)*sy+3);});
+  drawGlyph(b.icon,(b.x+b.w/2)*sx,(b.y+b.h/2)*sy,11,'#e8dcc0',mmx);});
  G.crates.forEach(c=>{if(!c.looted){mmx.fillStyle='#f3c969';mmx.beginPath();mmx.arc(c.x*sx,c.y*sy,2.2,0,TAU);mmx.fill();}});
  mmx.strokeStyle='rgba(243,201,105,.75)';mmx.lineWidth=1.6;
  mmx.beginPath();mmx.arc(BASE.x*sx,BASE.y*sy,BASE.r*sx,0,TAU);mmx.stroke();
- mmx.fillStyle='#7fc4e8';mmx.font='11px sans-serif';mmx.fillText('📻',BASE.x*sx,BASE.y*sy+4);
+ drawGlyph('radio',BASE.x*sx,BASE.y*sy,13,'#7fc4e8',mmx);
  if(G.phase==='night')G.zombies.forEach(z=>{mmx.fillStyle=z.type==='hive'?'#e86ac7':'#ff5040';
   mmx.beginPath();mmx.arc(z.x*sx,z.y*sy,z.r>20?3.4:1.9,0,TAU);mmx.fill();});
  G.survivors.forEach(s=>{mmx.fillStyle='#9fe870';mmx.beginPath();mmx.arc(s.x*sx,s.y*sy,3.2,0,TAU);mmx.fill();});
- if(!G.trader.recruited){mmx.font='10px sans-serif';mmx.fillText('🛒',G.trader.x*sx,G.trader.y*sy+3);}
+ if(!G.trader.recruited)drawGlyph('cart',G.trader.x*sx,G.trader.y*sy,12,'#f3c969',mmx);
  const qt=questTarget();
- if(qt){mmx.font='11px sans-serif';mmx.fillText('⭐',qt.x*sx,qt.y*sy-4);}
+ if(qt)drawGlyph('star',qt.x*sx,qt.y*sy-6,12,'#f3c969',mmx);
  const p=G.player;
  mmx.save();mmx.translate(p.x*sx,p.y*sy);mmx.rotate(p.angle);
  mmx.fillStyle='#fff';mmx.beginPath();mmx.moveTo(6,0);mmx.lineTo(-4,-4);mmx.lineTo(-4,4);mmx.closePath();mmx.fill();
@@ -2743,8 +2997,8 @@ function drawMinimap(){
 /* ---------- HUD ---------- */
 const $=id=>document.getElementById(id);
 let hudT=0;
-const RES_ICON={scrap:'🔩',wood:'🪵',metal:'⚙️',elec:'💻',fuel:'⛽',food:'🥫',water:'💧',meds:'💊',ammo:'🧨',parts:'⚙️',bandages:'🩹',lockpicks:'🔓',meals:'🍲',grenades:'💣'};
-function costText(cost){return Object.keys(cost).map(k=>cost[k]+RES_ICON[k]).join(' ');}
+const RES_ICON={scrap:'scrap',wood:'log',metal:'gear',elec:'chip',fuel:'fuel',food:'can',water:'drop',meds:'med',ammo:'ammo',parts:'gear',bandages:'bandage',lockpicks:'key',meals:'meal',grenades:'grenade'};
+function costText(cost){return Object.keys(cost).map(k=>cost[k]+icon(RES_ICON[k]||'box')).join(' ');}
 function canAfford(cost){return Object.keys(cost).every(k=>(G.res[k]||0)+(G.storage[k]||0)>=cost[k]);}
 function payCost(cost){Object.keys(cost).forEach(k=>{
  let need=cost[k];const fromPack=Math.min(G.res[k]||0,need);
@@ -2766,14 +3020,14 @@ function updateHUD(force){
  $('xpFill').style.width=clamp(G.xp/(80+G.level*60)*100,0,100)+'%';
  $('skillLabel').textContent=G.skillPts>0?G.skillPts+' skill pt':'';
  const status=[];
- if(p.bleed>0)status.push('🩸 BLEEDING');
- if(p.hunger<22)status.push('🍗 HUNGRY');
- if(p.thirst<22)status.push('💧 THIRSTY');
- if(p.inf>45)status.push('☣️ INFECTED');
- if(carryWeight()>carryCap())status.push('🎒 OVERLOADED');
- if(p.crouch)status.push('🤫 CROUCHED');
- if(G.genFuel<18)status.push('🔋 GEN FUEL LOW');
- $('statusLine').textContent=status.join(' · ');
+ if(p.bleed>0)status.push(icon('blood')+' BLEEDING');
+ if(p.hunger<22)status.push(icon('can')+' HUNGRY');
+ if(p.thirst<22)status.push(icon('drop')+' THIRSTY');
+ if(p.inf>45)status.push(icon('warning')+' INFECTED');
+ if(carryWeight()>carryCap())status.push(icon('backpack')+' OVERLOADED');
+ if(p.crouch)status.push(icon('eye')+' CROUCHED');
+ if(G.genFuel<18)status.push(icon('battery')+' GEN FUEL LOW');
+ $('statusLine').innerHTML=status.join(' · ');
  // compass strip with quest marker
  const dirs=['E','SE','S','SW','W','NW','N','NE'];
  const cw=(IS_MOBILE&&W<560)?24:28;
@@ -2785,18 +3039,18 @@ function updateHUD(force){
  if(qt){
   const rel=angDiff(angTo(p.x,p.y,qt.x,qt.y),p.angle);
   const off=clamp(rel/(Math.PI/4)*cw,-cw*3.4,cw*3.4);
-  compassHtml+='<span class="questMark" style="position:absolute;left:calc(50% + '+off+'px);top:0">⭐</span>';
+  compassHtml+='<span class="questMark" style="position:absolute;left:calc(50% + '+off+'px);top:0">'+icon('star')+'</span>';
  }
  $('compassInner').innerHTML=compassHtml;
  $('compassInner').style.transform='translateX(-50%)';
  $('dayLabel').textContent='DAY '+G.day+(G.endless?' ∞':' / 7');
- const phaseInfo={day:['☀ DAY — LOOT','#f3c969'],dusk:['◐ DUSK — BUILD','#e07b39'],night:['☾ NIGHT — DEFEND','#7fc4e8']}[G.phase];
- $('phaseLabel').textContent=phaseInfo[0];$('phaseLabel').style.color=phaseInfo[1];
+ const phaseInfo={day:[icon('sun')+' DAY — LOOT','#f3c969'],dusk:[icon('half')+' DUSK — BUILD','#e07b39'],night:[icon('moon')+' NIGHT — DEFEND','#7fc4e8']}[G.phase];
+ $('phaseLabel').innerHTML=phaseInfo[0];$('phaseLabel').style.color=phaseInfo[1];
  if(G.phase==='night'){
   const left=G.spawnQueue.length+G.zombies.length;
   $('clockFill').style.width=clamp(100-left/Math.max(1,G.nightTotal)*100,0,100)+'%';
   $('clockFill').style.background='linear-gradient(90deg,#7fc4e8,#e86ac7)';
-  $('clockText').textContent=IS_MOBILE?'☠️ '+left+' · 💀'+G.nightKilled:'☠️ '+left+' left · killed '+G.nightKilled;
+  $('clockText').innerHTML=icon('skull')+' '+left+(IS_MOBILE?' · ':' left · killed ')+G.nightKilled;
  }else{
   $('clockFill').style.width=clamp(G.phaseT/G.phaseLen*100,0,100)+'%';
   $('clockFill').style.background=G.phase==='day'?'linear-gradient(90deg,#f3c969,#e07b39)':'linear-gradient(90deg,#e07b39,#7a4a72)';
@@ -2807,30 +3061,27 @@ function updateHUD(force){
  const waiting=G.survivors.find(s=>s.state==='waiting');
  const ch=chapterFor(G.day);
  let obj='';
- if(G.interior)obj=IS_MOBILE?'🚪 <b>'+G.interior.b.name+'</b><br>search · exit ▼ south'
-  :'🚪 <b>'+G.interior.b.name+'</b> — search containers · exit south';
- else if(G.phase==='day')obj=IS_MOBILE?'⭐ '+ch.title.split('—')[1].trim()+(waiting?'<br>🟢 rescue <b>'+waiting.name+'</b>':'')
-  :'⭐ '+ch.title.split('—')[1].trim()+(waiting?' · 🟢 rescue <b>'+waiting.name+'</b>':'')+' · home before dark';
- else if(G.phase==='dusk')obj=IS_MOBILE?'🔨 Build &amp; repair · horde: <b>'+G.attackDir+'</b>'+(G.bloodMoon?' · 🩸 <b>BLOOD MOON</b>':'')
-  :'🔨 Build &amp; repair — horde from the <b>'+G.attackDir+'</b>'+(G.bloodMoon?' · 🩸 <b>BLOOD MOON tonight</b>':'');
- else obj=(G.bloodMoon?'🩸 <b>BLOOD MOON</b> — protect the 📻 core':'☾ Protect the 📻 core until dawn')+(G.day===7&&!G.endless?' · <b>kill the Hive Mother</b>':'');
+ if(G.interior)obj=icon('door')+' <b>'+G.interior.b.name+'</b>'+(IS_MOBILE?'<br>search · exit south':' — search containers · exit south');
+ else if(G.phase==='day')obj=icon('star')+' '+ch.title.split('—')[1].trim()+(waiting?(IS_MOBILE?'<br>':' · ')+'<span class="dotGreen"></span> rescue <b>'+escHtml(waiting.name)+'</b>':'')+(IS_MOBILE?'':' · home before dark');
+ else if(G.phase==='dusk')obj=icon('hammer')+' Build &amp; repair'+(IS_MOBILE?' · horde: <b>':' — horde from the <b>')+G.attackDir+'</b>'+(G.bloodMoon?' · '+icon('blood')+' <b>BLOOD MOON'+(IS_MOBILE?'':' tonight')+'</b>':'');
+ else obj=(G.bloodMoon?icon('blood')+' <b>BLOOD MOON</b> — protect the '+icon('radio')+' core':icon('moon')+' Protect the '+icon('radio')+' core until dawn')+(G.day===7&&!G.endless?' · <b>kill the Hive Mother</b>':'');
  $('objective').innerHTML=obj;
  // resources
  const power=powerStats();
- let html=RES_DEF.map(([k,label,color,icon])=>
-  '<div class="r'+(G.res[k]<=2?' low':'')+'" title="'+label+'"><span class="dot" style="background:'+color+'"></span>'+icon+'<b>'+Math.floor(G.res[k])+'</b></div>').join('');
- html+='<div class="r" title="Grenades (G)"><span class="dot" style="background:#8a9a6a"></span>💣<b>'+G.res.grenades+'</b></div>';
- html+='<div class="r" title="Bandages"><span class="dot" style="background:#e8b0a0"></span>🩹<b>'+G.res.bandages+'</b></div>';
- html+='<div class="r" title="Lockpicks"><span class="dot" style="background:#f3c969"></span>🔓<b>'+G.res.lockpicks+'</b></div>';
- html+='<div class="r" title="Survivors"><span class="dot" style="background:#9fe870"></span>🧑<b>'+G.survivors.filter(s=>s.state!=='waiting').length+'</b></div>';
- html+='<div id="powerRow" class="'+(power.ok?'':'over')+'">⚡ '+power.use+'/'+power.gen+' · 🔋'+Math.round(G.genFuel)+'%'+(power.ok?'':power.fueled?' OVERLOAD!':' NO FUEL!')+'</div>';
+ let html=RES_DEF.map(([k,label,color,ic])=>
+  '<div class="r'+(G.res[k]<=2?' low':'')+'" title="'+label+'"><span class="dot" style="background:'+color+'"></span>'+icon(ic)+'<b>'+Math.floor(G.res[k])+'</b></div>').join('');
+ html+='<div class="r" title="Grenades (G)"><span class="dot" style="background:#8a9a6a"></span>'+icon('grenade')+'<b>'+G.res.grenades+'</b></div>';
+ html+='<div class="r" title="Bandages"><span class="dot" style="background:#e8b0a0"></span>'+icon('bandage')+'<b>'+G.res.bandages+'</b></div>';
+ html+='<div class="r" title="Lockpicks"><span class="dot" style="background:#f3c969"></span>'+icon('key')+'<b>'+G.res.lockpicks+'</b></div>';
+ html+='<div class="r" title="Survivors"><span class="dot" style="background:#9fe870"></span>'+icon('person')+'<b>'+G.survivors.filter(s=>s.state!=='waiting').length+'</b></div>';
+ html+='<div id="powerRow" class="'+(power.ok?'':'over')+'">'+icon('bolt')+' '+power.use+'/'+power.gen+' · '+icon('battery')+Math.round(G.genFuel)+'%'+(power.ok?'':power.fueled?' OVERLOAD!':' NO FUEL!')+'</div>';
  $('resources').innerHTML=html;
  // weapon
  const w=curWeaponDef(),st=G.weapons[G.curWeapon];
- $('weaponName').textContent=w.icon+' '+w.name+(w.silent?' · SILENT':'');
- $('ammoText').textContent=G.reloadT>0?'RELOADING…':st.mag+' / '+G.res.ammo+(st.cond<45?' · 🔧'+Math.round(st.cond)+'%':'');
+ $('weaponName').innerHTML=icon(w.icon)+' '+w.name+(w.silent?' · SILENT':'');
+ $('ammoText').innerHTML=G.reloadT>0?'RELOADING…':st.mag+' / '+G.res.ammo+(st.cond<45?' · '+icon('wrench')+Math.round(st.cond)+'%':'');
  $('weaponSlots').innerHTML=['pistol','shotgun','rifle','crossbow'].map((id,i)=>
-  '<div class="wslot'+(G.curWeapon===id?' sel':'')+(G.weapons[id].owned?'':' locked')+'" title="'+WEAPONS[id].name+'">'+(i+1)+' '+WEAPONS[id].icon+'</div>').join('');
+  '<div class="wslot'+(G.curWeapon===id?' sel':'')+(G.weapons[id].owned?'':' locked')+'" title="'+WEAPONS[id].name+'">'+(i+1)+' '+icon(WEAPONS[id].icon)+'</div>').join('');
  $('skipBtn').style.display=G.phase==='night'?'none':'';
  if(G.buildMode)refreshBuildBar();
  drawMinimap();
@@ -2843,8 +3094,8 @@ function openBuild(on){
  $('buildBar').classList.toggle('on',G.buildMode);
  document.body.classList.toggle('building',G.buildMode);
  if(G.buildMode){buildBarInit();
-  toast(IS_MOBILE?'🔨 Tap inside the amber ring to build. Swipe items, scroll for crafting.'
-   :'🔨 Build mode — click inside the amber ring. Craft row below; workstations unlock recipes.');}
+  toast(IS_MOBILE?'Tap inside the amber ring to build. Swipe items, scroll for crafting.'
+   :'Build mode — click inside the amber ring. Craft row below; workstations unlock recipes.');}
 }
 function buildBarInit(){
  const box=$('buildItems');box.innerHTML='';
@@ -2852,17 +3103,17 @@ function buildBarInit(){
   const d=BUILD[id],b=document.createElement('button');
   b.className='bitem';b.dataset.id=id;
   b.title=d.name+' — '+d.desc;
-  b.innerHTML='<span class="bi">'+d.icon+'</span><span class="bn">'+d.name+'</span><span class="bc">'+costText(d.cost)+
-   (d.power>0?'<br><span class="bp">⚡'+d.power+'</span>':d.power<0?'<br><span class="bp">⚡+'+(-d.power)+'</span>':'')+'</span>';
+  b.innerHTML='<span class="bi">'+icon(d.icon)+'</span><span class="bn">'+d.name+'</span><span class="bc">'+costText(d.cost)+
+   (d.power>0?'<br><span class="bp">'+icon('bolt')+d.power+'</span>':d.power<0?'<br><span class="bp">'+icon('bolt')+'+'+(-d.power)+'</span>':'')+'</span>';
   b.onclick=()=>{G.buildSel=id;G.tool='build';refreshBuildBar();AudioSys.loot();};
   box.appendChild(b);});
  const tools=$('buildTools');tools.innerHTML='';
- [['build','🔨 Build'],['repair','🔧 Repair'],['upgrade','⬆️ Upgrade'],['demolish','🗑️ Demolish']].forEach(([id,label])=>{
-  const b=document.createElement('button');b.className='tbtn';b.dataset.tool=id;b.textContent=label;
+ [['build',icon('hammer')+' Build'],['repair',icon('wrench')+' Repair'],['upgrade',icon('arrowUp')+' Upgrade'],['demolish',icon('trash')+' Demolish']].forEach(([id,label])=>{
+  const b=document.createElement('button');b.className='tbtn';b.dataset.tool=id;b.innerHTML=label;
   b.onclick=()=>{G.tool=id;refreshBuildBar();};tools.appendChild(b);});
  RECIPES.forEach(r=>{
   const b=document.createElement('button');b.className='tbtn craft';
-  b.textContent=r.label+' · '+costText(recipeCost(r))+(r.need?' · needs '+BUILD[r.need].name:'');
+  b.innerHTML=icon(r.icon||'wrench')+' '+r.label+' · '+costText(recipeCost(r))+(r.need?' · needs '+BUILD[r.need].name:'');
   b.title=r.desc||'';b.setAttribute('aria-label',b.textContent);
   b.dataset.recipe=r.label;
   b.onclick=()=>{craftRecipe(r);refreshBuildBar();};
@@ -2877,8 +3128,8 @@ function refreshBuildBar(){
  document.querySelectorAll('#buildTools .tbtn').forEach(el=>{
   if(el.dataset.tool)el.classList.toggle('sel',G.tool===el.dataset.tool);
   if(el.dataset.recipe){const r=RECIPES.find(x=>x.label===el.dataset.recipe);
-   if(r)el.classList.toggle('cant',!canAfford(recipeCost(r))||(r.need&&!hasFacility(r.need)));}});
- $('buildHint').textContent=G.tool==='build'
+   if(r)el.classList.toggle('cant',!canAfford(recipeCost(r))||(r.need&&!hasFacility(r.need))||(r.when&&!r.when()));}});
+ $('buildHint').innerHTML=G.tool==='build'
   ?BUILD[G.buildSel].name+': '+BUILD[G.buildSel].desc+' · '+(IS_MOBILE?'tap to place':'click to place, drag for walls')+' · power '+powerStats().use+'/'+powerStats().gen
   :G.tool==='repair'?'Click a damaged structure to repair it (scrap by damage)'
   :G.tool==='upgrade'?'Click a structure to upgrade it (max tier 3 — turrets hit harder, walls get tougher)'
@@ -2892,8 +3143,12 @@ function canPlace(type,x,y){
  if(dist(x,y,G.player.x,G.player.y)<30)return false;
  return true;
 }
-function buildClick(wx,wy){
- const cell=40,gx=Math.round(wx/cell)*cell,gy=Math.round(wy/cell)*cell;
+/* 20px build grid: ring walls (40px spacing) and gate midpoints (300px out)
+   both land on it, so a destroyed gate/wall can be replaced exactly in slot */
+function snapBuildX(wx){return Math.round(wx/20)*20;}
+function snapBuildY(wy){return Math.round(wy/20)*20;}
+function buildClick(wx,wy,quiet){
+ const gx=snapBuildX(wx),gy=snapBuildY(wy);
  if(G.tool!=='build'){
   let best=null,bd=54;
   for(const s of G.structures){const d=dist(wx,wy,s.x,s.y);if(d<bd){bd=d;best=s;}}
@@ -2902,8 +3157,8 @@ function buildClick(wx,wy){
    const missing=best.maxhp-best.hp;
    if(missing<2){toast('Already at full health.');return;}
    const cost=Math.max(1,Math.round(missing/28));
-   if(G.res.scrap<cost){toast('Need '+cost+' scrap to repair.','bad');AudioSys.error();return;}
-   G.res.scrap-=cost;best.hp=best.maxhp;burst(best.x,best.y,14,'#9fe870',120,.6,3.6);
+   if(!canAfford({scrap:cost})){toast('Need '+cost+' scrap to repair.','bad');AudioSys.error();return;}
+   payCost({scrap:cost});best.hp=best.maxhp;burst(best.x,best.y,14,'#9fe870',120,.6,3.6);
    floater(best.x,best.y-28,'REPAIRED','#9fe870');AudioSys.build();
   }else if(G.tool==='upgrade'){
    if(best.lvl>=3){toast('Already tier 3 (max).');return;}
@@ -2922,12 +3177,12 @@ function buildClick(wx,wy){
   updateHUD(true);return;
  }
  const def=BUILD[G.buildSel];
- if(!canPlace(G.buildSel,gx,gy)){toast('🚫 Can\'t build there — inside the amber ring, clear of buildings &amp; structures.','bad');AudioSys.error();return;}
- if(!canAfford(def.cost)){toast('Need '+costText(def.cost),'bad');AudioSys.error();return;}
+ if(!canPlace(G.buildSel,gx,gy)){if(!quiet){toast('Can\'t build there — inside the amber ring, clear of buildings &amp; structures.','bad');AudioSys.error();}return;}
+ if(!canAfford(def.cost)){if(!quiet){toast('Need '+costText(def.cost),'bad');AudioSys.error();}return;}
  payCost(def.cost);addStruct(G.buildSel,gx,gy);G.built++;G.tutorial.build=true;gainXP(8);
  burst(gx,gy,14,'#c9a86a',140,.55,3.6);AudioSys.build();
  const power=powerStats();
- if(!power.ok)toast('⚡ <b>Power overload!</b> Build a generator or turrets stay offline.','bad');
+ if(!power.ok)toast('<b>Power overload!</b> Build a generator or turrets stay offline.','bad');
  updateHUD(true);
 }
 /* ---------- Input ---------- */
@@ -2944,7 +3199,7 @@ cvs.addEventListener('mousedown',e=>{
  if(e.button===2){if(G.buildMode)openBuild(false);return;}
  if(e.button!==0)return;
  const w=screenToWorld(e.clientX,e.clientY);mouse.wx=w.x;mouse.wy=w.y;
- if(G.buildMode){buildClick(w.x,w.y);buildDragCell=Math.round(w.x/40)+','+Math.round(w.y/40);}
+ if(G.buildMode){buildClick(w.x,w.y);buildDragCell=Math.round(w.x/20)+','+Math.round(w.y/20);}
  else mouse.down=true;
 });
 window.addEventListener('mouseup',()=>{mouse.down=false;buildDragCell='';});
@@ -2952,8 +3207,8 @@ cvs.addEventListener('mousemove',e=>{
  if(!G||!G.buildMode||G.tool!=='build'||!buildDragCell)return;
  if(!['wall','gate','sandbag','spikes'].includes(G.buildSel))return;
  const w=screenToWorld(e.clientX,e.clientY);
- const cell=Math.round(w.x/40)+','+Math.round(w.y/40);
- if(cell!==buildDragCell){buildDragCell=cell;buildClick(w.x,w.y);}
+ const cell=Math.round(w.x/20)+','+Math.round(w.y/20);
+ if(cell!==buildDragCell){buildDragCell=cell;buildClick(w.x,w.y,true);}
 });
 cvs.addEventListener('contextmenu',e=>e.preventDefault());
 window.addEventListener('keydown',e=>{
@@ -2961,6 +3216,7 @@ window.addEventListener('keydown',e=>{
  if([' ','arrowup','arrowdown'].includes(k))e.preventDefault();
  if(!G)return;
  if(k==='escape'||k==='p'){
+  if(!$('helpScreen').classList.contains('hidden')){$('helpScreen').classList.add('hidden');return;}
   if(!$('dialogueScreen').classList.contains('hidden')){closeDialogue();return;}
   if(G.uiOpen){closeSheets();return;}
   if(G.mode==='play'&&!G.over&&!G.perkPending)togglePause();return;}
@@ -3022,15 +3278,15 @@ cvs.addEventListener('touchstart',e=>{
  touch.active=true;$('touchUI').classList.add('on');AudioSys.init();AudioSys.resume();
  if(G&&G.buildMode&&!G.paused&&!G.uiOpen){const t=e.changedTouches[0];
   const w=screenToWorld(t.clientX,t.clientY);buildClick(w.x,w.y);
-  buildDragCell=Math.round(w.x/40)+','+Math.round(w.y/40);}
+  buildDragCell=Math.round(w.x/20)+','+Math.round(w.y/20);}
 },{passive:false});
 cvs.addEventListener('touchmove',e=>{
  e.preventDefault();
  if(G&&G.buildMode&&G.tool==='build'&&buildDragCell&&
     ['wall','gate','sandbag','spikes','wire'].includes(G.buildSel)){
   const t=e.changedTouches[0],w=screenToWorld(t.clientX,t.clientY);
-  const cell=Math.round(w.x/40)+','+Math.round(w.y/40);
-  if(cell!==buildDragCell){buildDragCell=cell;buildClick(w.x,w.y);}}
+  const cell=Math.round(w.x/20)+','+Math.round(w.y/20);
+  if(cell!==buildDragCell){buildDragCell=cell;buildClick(w.x,w.y,true);}}
 },{passive:false});
 cvs.addEventListener('touchend',e=>{e.preventDefault();buildDragCell='';},{passive:false});
 function bindHold(id,down,up){
@@ -3047,7 +3303,7 @@ bindHold('tWeapon',()=>{if(!G)return;const order=['pistol','shotgun','rifle','cr
 /* ---------- UI wiring ---------- */
 function toggleMute(){
  AudioSys.muted=!AudioSys.muted;
- $('muteBtn').textContent=AudioSys.muted?'🔇':'🔊';
+ $('muteBtn').innerHTML=icon(AudioSys.muted?'mute':'sound');
  $('setSound').textContent=AudioSys.muted?'OFF':'ON';
  $('setSound').classList.toggle('on',!AudioSys.muted);
 }
@@ -3065,7 +3321,8 @@ function startRun(){
  $('pauseScreen').classList.add('hidden');
  $('hud').classList.add('on');
  if(touch.active||IS_MOBILE)$('touchUI').classList.add('on');
- document.body.classList.remove('building');closeSheets();closeDialogue();
+ document.body.classList.remove('building');$('buildBar').classList.remove('on');
+ closeSheets();closeDialogue();
  newGame();updateHUD(true);
 }
 $('startBtn').onclick=startRun;
@@ -3077,11 +3334,11 @@ $('endEndless').onclick=()=>{
  startDay(8);updateHUD(true);};
 function toMenu(){
  G=null;$('hud').classList.remove('on');$('touchUI').classList.remove('on');
- document.body.classList.remove('building');
+ document.body.classList.remove('building');$('buildBar').classList.remove('on');
  ['journalScreen','invScreen','mapScreen','dialogueScreen'].forEach(id=>$(id).classList.add('hidden'));
  $('endScreen').classList.add('hidden');$('pauseScreen').classList.add('hidden');
  $('perkScreen').classList.add('hidden');$('menuScreen').classList.remove('hidden');
- if(best.score>0)$('bestLine').textContent='🏆 BEST THIS SESSION — DAY '+best.days+' · '+best.kills+' KILLS · '+best.score+' SCORE';
+ if(best.score>0)$('bestLine').textContent='BEST THIS SESSION — DAY '+best.days+' · '+best.kills+' KILLS · '+best.score+' SCORE';
 }
 $('endMenu').onclick=toMenu;$('quitBtn').onclick=toMenu;
 $('restartBtn').onclick=startRun;
@@ -3117,14 +3374,14 @@ $('setQuality').onclick=e=>{
  QUALITY=QUALITY==='auto'?'low':QUALITY==='low'?'high':'auto';
  e.target.textContent=QUALITY.toUpperCase();
  e.target.classList.toggle('on',QUALITY!=='auto');resize();
- toast('🎚️ Graphics quality: '+QUALITY.toUpperCase()+(QUALITY==='low'?' (best battery/FPS)':''));};
+ toast('Graphics quality: '+QUALITY.toUpperCase()+(QUALITY==='low'?' (best battery/FPS)':''));};
 $('exportSave').onclick=exportSave;
 $('importSave').onclick=importSave;
 $('copySave').onclick=()=>{
  const ta=$('saveCode');if(!ta.value)exportSave();
  ta.select();
  if(navigator.clipboard)navigator.clipboard.writeText(ta.value)
-  .then(()=>toast('💾 Save code copied.')).catch(()=>toast('Select the code and copy it manually.'));
+  .then(()=>toast('Save code copied.')).catch(()=>toast('Select the code and copy it manually.'));
  else toast('Select the code and copy it manually.');};
 /* ---------- Main loop ---------- */
 let lastT=performance.now();
@@ -3138,7 +3395,7 @@ function loop(now){
  }
 }
 requestAnimationFrame(loop);
-window.DF={get G(){return G;},startRun,toDusk,toNight,dawn,buildClick,openBuild,spawnZombie,damageZombie,enterBuilding,exitInterior,traderDialogue,openSheet,closeSheets,doInteract,craftRecipe,RECIPES,exportSave,importSave,searchContainer,updateHUD};
+window.DF={get G(){return G;},startRun,toDusk,toNight,dawn,buildClick,openBuild,spawnZombie,damageZombie,enterBuilding,exitInterior,traderDialogue,openSheet,closeSheets,doInteract,craftRecipe,RECIPES,exportSave,importSave,searchContainer,updateHUD,ensureBaseGates};
 </script>
 </body>
 </html>

@@ -36,3 +36,5 @@
 - [ ] Companion AI and survivor relationship events
 - [ ] Daily outbreak seed and leaderboards
 - [ ] Mod-friendly data tables for items, quests, zombies, recipes
+- [x] Babylon.js 3D first build, autonomous excellence loop continues after gate fix: sophisticated city looting, interiors, NPCs, base building, turrets, horde night, mobile performance check
+- [ ] Autonomous excellence loop: build, self-playtest from spawn, fix blockers, polish visuals and systems, repeat until excellent

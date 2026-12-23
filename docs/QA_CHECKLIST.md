@@ -10,6 +10,10 @@ Manual verification required before calling a build ready.
 ## Core flow
 - [ ] Menu loads, start begins a run
 - [ ] Move, aim, shoot, melee, dash
+- [ ] Fresh spawn: walk out through all four starting gates on foot, no teleport or state shortcut
+- [ ] Return through a gate, confirm zombies cannot pass gates and attack them instead
+- [ ] Import an old save code and confirm the starting ring is not sealed
+- [ ] Play as a player end to end: objective, loot, POI entry/search/exit, NPC dialogue, craft, build, night defense, dawn
 - [ ] First story objective advances
 - [ ] NPC dialogue or interaction works
 - [ ] Enter or loot a POI container
@@ -28,3 +32,4 @@ Manual verification required before calling a build ready.
 - [ ] Text readable on mobile
 - [ ] Performance acceptable during horde night
 - [ ] Screenshots captured for menu, day, build mode, and night
+- [ ] No emojis anywhere in HUD, menus, buttons, items, resources, map markers, quest text, alerts, or build cards; icons are custom, clean, refined, consistent

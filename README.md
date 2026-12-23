@@ -31,3 +31,5 @@ Start with [docs/PROJECT_BIBLE.md](docs/PROJECT_BIBLE.md). Full references:
 ## Status
 
 Playable build complete. Open `index.html` in a browser, or serve the repo folder with any static file server.
+
+Babylon.js 3D build source: `babylon/index.html`. Canvas 2D reference build: `index.html`.
