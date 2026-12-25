@@ -312,7 +312,7 @@ function bindContextWatch(){
   if(box)box.classList.add("on","df113-top");
   if(label)label.textContent="Graphics context lost, recovering";
   if(det)det.textContent=
-   "The GPU reset. Restoring the city view · BUILD R117";
+   "The GPU reset. Restoring the city view · BUILD R118";
  },{passive:false});
  canvas.addEventListener("webglcontextrestored",function(){
   setTimeout(function(){recover("context restored");},60);
@@ -379,7 +379,11 @@ function readoutText(){
    " · soundFetch "+o.audioFetched+"/35"+
    " · fastTimers "+o.fastTimers+"/"+o.fastPeak+
    " · queueStart "+o.queueAtStart+
-   " · maxDist "+o.maxDist+"m";})(DF117.state()):"");
+   " · maxDist "+o.maxDist+"m";})(DF117.state()):"")+
+  (window.DF118?(function(o){return " · r118 aniso"+o.aniso+
+   "/cap"+o.anisoCapped+" lightsOn"+o.lightsOn+
+   " animSkip"+o.animSkip+" err118 "+o.errors;}
+   )(DF118.state()):"");
 }
 var readoutLast=0;
 function readoutTick(){
@@ -447,7 +451,7 @@ function init(){
 window.DF109={
  state:function(){
   var M=window.DF109M||{};
-  return {ready:S.ready,build:"R117",
+  return {ready:S.ready,build:"R118",
    menuMs:M.menuReadyAt?Math.round(M.menuReadyAt-M.t0):null,
    startToPlayMs:(M.startClickAt&&M.presentedAt)?
     Math.round(M.presentedAt-M.startClickAt):null,

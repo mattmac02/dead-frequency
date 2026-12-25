@@ -337,8 +337,8 @@ function lightTick(){
   var p;
   try{p=l.getAbsolutePosition();}catch(e){return;}
   var d=Math.hypot(p.x-f.x,p.z-f.z);
-  if(d>48&&l.isEnabled())l.setEnabled(false);
-  else if(d<40&&!l.isEnabled())l.setEnabled(true);
+  if(d>38&&l.isEnabled())l.setEnabled(false); /* R118 tighter light budget */
+  else if(d<32&&!l.isEnabled())l.setEnabled(true);
   if(!l.isEnabled())off++;
  });
  S.lightsOff=off;
@@ -419,7 +419,7 @@ function init(){
 }
 window.DF114={
  state:function(){
-  return {ready:S.ready,build:"R117",phase:S.phase,
+  return {ready:S.ready,build:"R118",phase:S.phase,
    passes:S.passes,culled:S.culled,frozen:S.frozen,
    candidates:S.candidates,mergedGroups:S.mergedGroups,
    mergedSources:S.mergedSources,mergeFailed:S.mergeFailed,

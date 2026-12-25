@@ -37,11 +37,11 @@ var AUDIO=["rain-heavy","rain-light","rain-roof","wind",
 function playing(){return !!(window.G&&G.playing);}
 /* Fetch recorded-sound bytes during the menu so decode
    (first gesture) never waits on the network mid-game.
-   Three at a time, low priority where supported. */
+   Six at a time (R118), low priority where supported. */
 function fetchAudio(){
  var qi=0,active=0;
  function next(){
-  while(active<3&&qi<AUDIO.length){
+  while(active<6&&qi<AUDIO.length) /* R118 wider sound fetch */{
    active++;
    (function(n){
     var opts={};
@@ -154,6 +154,7 @@ function compute(){
   var d=Math.hypot(PL.x,PL.z-7);
   if(d>S.maxDist)S.maxDist=Math.round(d);
  }
+ if(window.DF117)DF117.completeFlag=S.complete;
  S.modelsDone=modelsDone;S.groupsLeft=groupsLeft;
  S.mergedSources=mergedSources;S.prewarmed=prewarmed;
  S.decoded=decoded;
@@ -183,7 +184,7 @@ function init(){
 window.DF117={
  state:function(){
   var M=window.DF109M||{};
-  return{ready:S.ready,build:"R117",pct:S.pct,
+  return{ready:S.ready,build:"R118",pct:S.pct,
    stage:S.stage,complete:S.complete,
    preloadMs:S.complete?S.preloadMs:null,
    elapsedMs:Math.round(performance.now()-(M.t0||0)),

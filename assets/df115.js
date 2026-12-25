@@ -187,7 +187,7 @@ function init(){
 }
 window.DF115={
  state:function(){
-  return {ready:S.ready,build:"R117",
+  return {ready:S.ready,build:"R118",
    culledChar:S.culledChar,culledDyn:S.culledDyn,
    culledAlpha:S.culledAlpha,culledOther:S.culledOther,
    pickOff:S.pickOff,shared:S.shared,sweeps:S.sweeps,
