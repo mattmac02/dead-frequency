@@ -829,7 +829,7 @@ function loadAll(){
     instead of 35 parallel decodes on the START click. */
  var qi=0,active=0;
  function next(){
-  while(active<3&&qi<FILES.length){
+  while(active<2&&qi<FILES.length){
    active++;
    (function(n){
     fetch("assets/audio/"+n+".ogg").then(function(r){
