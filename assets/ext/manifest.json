@@ -23,8 +23,8 @@
    "license": "CC0 1.0 (Poly Haven: all assets CC0, https://polyhaven.com/license)",
    "path": "assets/ext/vintage_radio_transceiver.gltf",
    "polycount": 42350,
-   "bytes": 2114486,
-   "modifications": "1K glTF; diffuse texture downscaled to max 1024px JPG q80; normal/ARM/occlusion maps dropped, roughness 0.85 metallic 0.08; scale/pivot normalized at load; instanced clones share geometry"
+   "bytes": 2114512,
+   "modifications": "1K glTF; diffuse texture downscaled to max 1024px JPG q80; normal/ARM/occlusion maps dropped, roughness 0.85 metallic 0.08; scale/pivot normalized at load; instanced clones share geometry; bin split into two glTF buffers (vintage_radio_transceiver.bin 866908 B + vintage_radio_transceiver_2.bin 873116 B) for GitHub web-upload limits, concatenation byte-identical to Poly Haven original (md5 81b1c00a7fe0254f6d507bb80111368f)"
   },
   {
    "id": "wooden_crate_01",
