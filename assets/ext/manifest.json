@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-24",
- "note": "All Poly Haven assets CC0; no attribution required, credited anyway. Procedural fallback remains if any pack fails to load.",
+ "generated": "2026-12-25",
+ "note": "All Poly Haven assets CC0; no attribution required, credited anyway. Procedural fallback remains if any pack fails to load. Round 28 added painted wooden chair + small wooden table for lived-in interiors.",
  "assets": [
   {
    "id": "portable_generator",
@@ -283,6 +283,66 @@
    "path": "assets/babylon.js",
    "bytes": 9118107,
    "modifications": "None; vendored unmodified so the site has no CDN dependency for the engine."
+  },
+  {
+   "id": "stone_fire_pit",
+   "name": "Stone Fire Pit",
+   "pack": "core",
+   "creator": "Sebastian Platen",
+   "source": "https://polyhaven.com/a/stone_fire_pit",
+   "license": "CC0 1.0 (Poly Haven: all assets CC0, https://polyhaven.com/license)",
+   "path": "assets/ext/stone_fire_pit.gltf",
+   "polycount": 3887,
+   "bytes": 146783,
+   "modifications": "1K glTF; diffuse texture downscaled to max 512px JPG q80; normal/ARM/occlusion maps dropped, roughness 0.85 metallic 0.08; scale/pivot normalized at load; instanced clones share geometry"
+  },
+  {
+   "id": "compost_bag_02",
+   "name": "Compost Bag 02",
+   "pack": "core",
+   "creator": "Satyaki Mandal",
+   "source": "https://polyhaven.com/a/compost_bag_02",
+   "license": "CC0 1.0 (Poly Haven: all assets CC0, https://polyhaven.com/license)",
+   "path": "assets/ext/compost_bag_02.gltf",
+   "polycount": 12096,
+   "bytes": 339256,
+   "modifications": "1K glTF; diffuse texture downscaled to max 512px JPG q80; normal/ARM/occlusion maps dropped, roughness 0.85 metallic 0.08; scale/pivot normalized at load; instanced clones share geometry"
+  },
+  {
+   "id": "old_military_crate",
+   "name": "Old Military Crate",
+   "pack": "core",
+   "creator": "Jack Mavar",
+   "source": "https://polyhaven.com/a/old_military_crate",
+   "license": "CC0 1.0 (Poly Haven: all assets CC0, https://polyhaven.com/license)",
+   "path": "assets/ext/old_military_crate.gltf",
+   "polycount": 10476,
+   "bytes": 376065,
+   "modifications": "1K glTF; diffuse texture downscaled to max 512px JPG q80; normal/ARM/occlusion maps dropped, roughness 0.85 metallic 0.08; scale/pivot normalized at load; instanced clones share geometry"
+  },
+  {
+   "id": "painted_wooden_chair_01",
+   "name": "Painted Wooden Chair 01",
+   "pack": "core",
+   "creator": "Kuutti Siitonen",
+   "source": "https://polyhaven.com/a/painted_wooden_chair_01",
+   "license": "CC0 1.0 (Poly Haven: all assets CC0, https://polyhaven.com/license)",
+   "path": "assets/ext/painted_wooden_chair_01.gltf",
+   "polycount": 724,
+   "bytes": 83784,
+   "modifications": "Round 28: 1K glTF; diffuse texture downscaled to 512px JPG q80; normal/ARM maps dropped, roughness 0.85 metallic 0.08; scale/pivot normalized at load; instanced clones share geometry"
+  },
+  {
+   "id": "small_wooden_table_01",
+   "name": "Small Wooden Table 01",
+   "pack": "core",
+   "creator": "Ulan Cabanilla",
+   "source": "https://polyhaven.com/a/small_wooden_table_01",
+   "license": "CC0 1.0 (Poly Haven: all assets CC0, https://polyhaven.com/license)",
+   "path": "assets/ext/small_wooden_table_01.gltf",
+   "polycount": 3410,
+   "bytes": 119103,
+   "modifications": "Round 28: 1K glTF; diffuse texture downscaled to 512px JPG q80; normal/ARM maps dropped, roughness 0.85 metallic 0.08; scale/pivot normalized at load; instanced clones share geometry"
   }
  ]
 }
