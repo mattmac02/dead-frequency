@@ -74,6 +74,7 @@ function setParked(root,info,park){
 }
 var streamCursor=0;
 function streamTick(){
+ S.streamTicks=(S.streamTicks||0)+1;
  if(!window.scene||!window.G||!G.ready)return;
  var f=focus(),list=scene.rootNodes;
  if(!list.length)return;
@@ -83,15 +84,24 @@ function streamTick(){
  for(var k=0;k<Math.min(n,700);k++){
   if((k&63)===0&&performance.now()-t0>4)break;
   var root=list[(streamCursor+k)%n];
-  var info=cache.get(root);
-  if(!info)info=classify(root);
-  if(info.never)continue;
-  seen++;
-  var d=Math.hypot(f.x-info.cx,f.z-info.cz)-info.span/2;
-  if(!info.parked&&d>PARK_EDGE&&parkOps<24){
-   setParked(root,info,true);parkOps++;
-  }else if(info.parked&&d<UNPARK_EDGE&&parkOps<24){
-   setParked(root,info,false);parkOps++;
+  /* R116: one bad root must not kill parking forever;
+     the cursor only advances after the loop, so an
+     uncaught classify throw wedged every later tick. */
+  try{
+   var info=cache.get(root);
+   if(!info)info=classify(root);
+   if(info.never)continue;
+   seen++;
+   var d=Math.hypot(f.x-info.cx,f.z-info.cz)-info.span/2;
+   if(!info.parked&&d>PARK_EDGE&&parkOps<24){
+    setParked(root,info,true);parkOps++;
+   }else if(info.parked&&d<UNPARK_EDGE&&parkOps<24){
+    setParked(root,info,false);parkOps++;
+   }
+  }catch(e){
+   S.streamErr=(S.streamErr||0)+1;
+   try{cache.set(root,{meshes:0,never:true,parked:false,
+    cx:0,cz:0,span:0,leaf:false});}catch(_){}
   }
  }
  streamCursor=(streamCursor+Math.min(n,700))%n;
@@ -217,7 +227,7 @@ function bindContextWatch(){
   if(box)box.classList.add("on","df113-top");
   if(label)label.textContent="Graphics context lost, recovering";
   if(det)det.textContent=
-   "The GPU reset. Restoring the city view · BUILD R114";
+   "The GPU reset. Restoring the city view · BUILD R116";
  },{passive:false});
  canvas.addEventListener("webglcontextrestored",function(){
   setTimeout(function(){recover("context restored");},60);
@@ -236,6 +246,13 @@ function readoutText(){
   " · start→play "+(start?Math.round(start)+"ms":"-")+
   " · meshes "+S.lastMeshes+" (active "+S.lastActive+")"+
   " · parked "+S.parked+"/"+S.roots+
+  " · scanned "+S.scanned+" · presented "+S.presented+
+  " · streamTicks "+(S.streamTicks||0)+
+  " · rootsN "+(window.scene&&scene.rootNodes?scene.rootNodes.length:-1)+
+  " · ready "+(window.G&&G.ready?1:0)+
+  " · streamErr "+(S.streamErr||0)+
+  " · renders "+(window.__dfRenderCount||0)+
+  "/" +(window.__dfRenderMs||0)+"ms"+
   " · queue "+(M.queueDepth?M.queueDepth():0)+
   " · longest "+Math.round(M.longestTask||0)+"ms"+
   (M.topCallbacks&&M.topCallbacks[0]?
@@ -250,10 +267,38 @@ function readoutText(){
    "/off"+o.lightsOff+
    " · rej e"+o.rej.excl+" d"+o.rej.dyn+" a"+o.rej.alpha+
    " n"+o.rej.anim+" s"+o.rej.span+
-   " · scale "+o.scaling;})(DF114.state()):"");
+   " · mergeLeft "+o.groupsLeft+
+   " · mergeMs "+(o.mergeCompleteMs==null?"-":o.mergeCompleteMs)+
+   " · scale "+o.scaling;})(DF114.state()):"")+
+  (window.DF115?(function(o){return " · tris "+o.tris+
+   " · frame p50 "+o.frameP50+" p95 "+o.frameP95+
+   " p99 "+o.frameP99+" max "+o.frameMax+
+   " spikes>50 "+o.spikes50+"/"+o.spikes33+
+   " · cull115 c"+o.culledChar+" d"+o.culledDyn+
+   " a"+o.culledAlpha+" · shared "+o.shared+
+   " · lightsOn "+o.lightsOn+" · casters "+o.casters;}
+   )(DF115.state()):"")+
+  (window.DF116?(function(o){return " · matsRef "+
+   o.matsRef+"/"+o.matsTotal+" · matGC "+o.disposed+
+   " · frozen116 "+o.frozen+" · js/s int "+o.jsInterval+
+   " raf "+o.jsRaf+" · farThr "+o.farThrottled+
+   " · distKnown "+o.distKnown+
+   " · topOwner "+o.topOwner+" · stageMax "+o.stageMax+
+   " · gcPass "+o.gcPasses+" · err116 "+o.errors+
+   " · ticks116 "+o.ticks+" · prewarm "+o.prewarmed;}
+   )(DF116.state()):"");
 }
+var readoutLast=0;
 function readoutTick(){
  try{
+  /* R116: readout string/state work only when visible
+     (menu/sheet) or once a second in play. */
+  var menuEl=document.getElementById("menu");
+  var sheetEl=document.getElementById("sheetWrap");
+  var visible=(menuEl&&!menuEl.classList.contains("hidden"))||
+   (sheetEl&&!sheetEl.classList.contains("hidden"));
+  if(!visible&&performance.now()-readoutLast<1000)return;
+  readoutLast=performance.now();
   if(window.scene)S.lastMeshes=scene.meshes.length;
   var el=document.getElementById("df109perf");
   if(!el){
@@ -309,7 +354,7 @@ function init(){
 window.DF109={
  state:function(){
   var M=window.DF109M||{};
-  return {ready:S.ready,build:"R114",
+  return {ready:S.ready,build:"R116",
    menuMs:M.menuReadyAt?Math.round(M.menuReadyAt-M.t0):null,
    startToPlayMs:(M.startClickAt&&M.presentedAt)?
     Math.round(M.presentedAt-M.startClickAt):null,
@@ -324,9 +369,15 @@ window.DF109={
    loadersLoaded:!!M.loadersLoaded,
    meshes:S.lastMeshes,activeMeshes:S.lastActive,
    parkedRoots:S.parked,streamRoots:S.roots,
+   scanned:S.scanned,presentedFrames2:S.presented,
    dedupedMeshes:S.deduped,dedupePasses:S.dedupePasses,
    shadowCasters:S.shadowCasters,
    recoveries:S.recoveries,contextLost:S.contextLost,
+   topOwners:M.topOwners?M.topOwners():[],
+   jsPerSec:M.jsPerSec?M.jsPerSec():null,
+   farThrottled:M.farThrottled||0,
+   distKnown:M.distKnown||0,heavyRun:M.heavyRun||0,
+   stages:window.__dfStages||[],
    errors:S.errors};
  },
  streamTick:streamTick,dedupeTick:dedupeTick,recover:recover

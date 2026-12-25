@@ -58,13 +58,20 @@ function cullChunk(budgetMs){
   if(!m.alwaysSelectAsActiveMesh)continue;
   if(m.name&&KEEP.test(m.name))continue;
   if(ancestorName(m,KEEP))continue;
-  /* Hero stays always-active: one character, always on
-     screen, and its parts animate every frame. */
+  /* R116 revert: characters and movers stay always-active
+     exactly as R114. R115 culled them and cleared
+     doNotSyncBoundingInfo, so Babylon frustum-tested and
+     bounds-synced ~1.5k animated parts every frame; that
+     JS cost beat the draw saving on a laptop (active
+     count is not fps). Static/dyn/alpha flips keep
+     build-time bounds: refresh once, then doNotSync so
+     per-frame evaluation is a sphere test only. */
   if(m.name==="hero"||ancestorName(m,/^hero$/))continue;
+  if(ancestorName(m,CHAR))continue;
+  if(ancestorName(m,/door|gate|ring|blob|cshadow|truck|vehicle|player|core|turret/i))continue;
   m.alwaysSelectAsActiveMesh=false;
-  /* Animated/dynamic parts need bounds that follow them,
-     or culling would use build-time positions. */
-  if(m.doNotSyncBoundingInfo)m.doNotSyncBoundingInfo=false;
+  try{m.refreshBoundingInfo();
+   m.doNotSyncBoundingInfo=true;}catch(e){}
   if(ancestorName(m,CHAR))S.culledChar++;
   else if(m.material&&m.material.alpha<0.999)S.culledAlpha++;
   else if(ancestorName(m,DYN))S.culledDyn++;
@@ -127,7 +134,11 @@ function frameStats(){
   .sort(function(a,b){return a-b;});
  S.frameP50=+arr[Math.floor(arr.length*.5)].toFixed(1);
  S.frameP95=+arr[Math.floor(arr.length*.95)].toFixed(1);
+ S.frameP99=+arr[Math.min(arr.length-1,
+  Math.floor(arr.length*.99))].toFixed(1);
  S.frameMax=+arr[arr.length-1].toFixed(1);
+ S.spikes50=arr.filter(function(v){return v>50;}).length;
+ S.spikes33=arr.filter(function(v){return v>33;}).length;
  var sum=0;arr.forEach(function(v){sum+=v;});
  S.fps=Math.round(1000/(sum/arr.length));
 }
@@ -159,7 +170,7 @@ function tick(){
   if(!window.scene||!window.G||!G.ready||blackout())return;
   var t0=performance.now();
   tickN++;
-  cullChunk(playing()?2:10);
+  cullChunk(playing()?1.5:8);
   if(tickN%4===0)shareChunk(playing()?1:8);
   if(tickN%6===0){sampleScene();frameStats();}
   S.tickMs=+(performance.now()-t0).toFixed(2);
@@ -175,13 +186,15 @@ function init(){
 }
 window.DF115={
  state:function(){
-  return {ready:S.ready,build:"R115",
+  return {ready:S.ready,build:"R116",
    culledChar:S.culledChar,culledDyn:S.culledDyn,
    culledAlpha:S.culledAlpha,culledOther:S.culledOther,
    pickOff:S.pickOff,shared:S.shared,sweeps:S.sweeps,
    tris:S.tris,active:S.active,draws:S.draws,mats:S.mats,
    lightsOn:S.lightsOn,casters:S.casters,
    frameP50:S.frameP50,frameP95:S.frameP95,
+   frameP99:S.frameP99||0,spikes50:S.spikes50||0,
+   spikes33:S.spikes33||0,
    frameMax:S.frameMax,fps:S.fps,tickMs:S.tickMs,
    errors:S.errors};
  },
