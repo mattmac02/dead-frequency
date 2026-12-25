@@ -316,12 +316,12 @@ function mergeChunk(budgetMs){
   if(done>0&&performance.now()-t0>budgetMs)break;
   mergeGroup(groupList[groupCursor++]);
   done++;
-  if(done>=(playing()?16:64))break; /* R116: menu merge brisk, play merge small */
+  if(done>=(playing()?8:96))break; /* R117: menu merge finishes in preload, play merge tiny */
  }
  if(groupCursor>=groupList.length){
   if(!S.firstCompleteAt)S.firstCompleteAt=performance.now();
   S.phase="rest";
-  S.restUntil=performance.now()+(playing()?30000:15000);
+  S.restUntil=performance.now()+(playing()?45000:4000); /* R117 rescan soon at menu for late model meshes */
   groups=null;groupList=null;
  }
 }
@@ -352,9 +352,15 @@ function fastLane(){
  if(playing()||S.phase==="idle"||S.phase==="rest"){
   fastSlices=0;return;
  }
- if(++fastSlices>50){
+ var M=window.DF109M;
+ if(M&&M.frameEMA>60){
   fastSlices=0;
-  setTimeout(fastLane,250);
+  setTimeout(fastLane,400);
+  return;
+ }
+ if(++fastSlices>80){
+  fastSlices=0;
+  setTimeout(fastLane,150);
   return;
  }
  tick();
@@ -369,15 +375,15 @@ function tick(){
   var queue=M?M.queueDepth():0;
   /* R116: merge scan/merge in play is frame JS; only when
      queue shallow and frames healthy. Menu does the bulk. */
-  if(playing()&&(queue>20||(M&&M.frameEMA>24)))return;
-  var budget=playing()?1.5:20;
+  if(playing()&&(queue>8||(M&&M.frameEMA>20)))return; /* R117 strict in-play remainder */
+  var budget=playing()?1.2:26;
   if(S.phase==="idle")beginScan();
   else if(S.phase==="scan")scanChunk(budget);
   else if(S.phase==="merge")mergeChunk(budget);
   else if(S.phase==="rest"){
    var grew=scene.meshes.length-S.lastMeshCount>600;
    if(performance.now()>S.restUntil&&
-      (grew||S.passes<3))beginScan();
+      (grew||S.passes<6))beginScan();
   }
  }catch(e){S.errors++;}
 }
@@ -413,7 +419,7 @@ function init(){
 }
 window.DF114={
  state:function(){
-  return {ready:S.ready,build:"R116",phase:S.phase,
+  return {ready:S.ready,build:"R117",phase:S.phase,
    passes:S.passes,culled:S.culled,frozen:S.frozen,
    candidates:S.candidates,mergedGroups:S.mergedGroups,
    mergedSources:S.mergedSources,mergeFailed:S.mergeFailed,

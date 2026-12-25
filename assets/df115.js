@@ -169,9 +169,10 @@ function tick(){
  try{
   if(!window.scene||!window.G||!G.ready||blackout())return;
   var t0=performance.now();
+  var M=window.DF109M;
   tickN++;
-  cullChunk(playing()?1.5:8);
-  if(tickN%4===0)shareChunk(playing()?1:8);
+  cullChunk(playing()?1:10);
+  if(tickN%4===0&&(!playing()||!M||M.frameEMA<20))shareChunk(playing()?0.7:10);
   if(tickN%6===0){sampleScene();frameStats();}
   S.tickMs=+(performance.now()-t0).toFixed(2);
  }catch(e){S.errors++;}
@@ -186,7 +187,7 @@ function init(){
 }
 window.DF115={
  state:function(){
-  return {ready:S.ready,build:"R116",
+  return {ready:S.ready,build:"R117",
    culledChar:S.culledChar,culledDyn:S.culledDyn,
    culledAlpha:S.culledAlpha,culledOther:S.culledOther,
    pickOff:S.pickOff,shared:S.shared,sweeps:S.sweeps,

@@ -114,24 +114,47 @@ function freezeChunk(budgetMs){
    materials chunked before START so first sight in play
    does not pay shader compile as a spike. One async
    compile per tick, menu only. */
-var prewarmCursor=0,prewarmSeen=new Set(),prewarmPending=false;
+var prewarmCursor=0,prewarmSeen=new Set(),
+ prewarmPending=0,prewarmDone=false,prewarmMeshes=0;
 function prewarmChunk(){
- if(playing()||prewarmPending)return;
- var meshes=scene.meshes;
- for(var i=0;i<400&&prewarmCursor<meshes.length;i++){
+ /* R117: up to 4 concurrent async compiles at the menu
+    (was 1 per 500ms tick, so most materials still compiled
+    on first sight far from base). In play only as idle
+    remainder: one at a time, healthy frames, after the
+    presented frame has settled. */
+ var M=window.DF109M;
+ var cap;
+ if(!playing())cap=(M&&M.frameEMA>50)?1:4;
+ else if(M&&M.presentedAt&&
+   performance.now()-M.presentedAt>5000&&M.frameEMA<20)
+  cap=1;
+ else return;
+ if(prewarmDone&&scene.meshes.length-prewarmMeshes<300)
+  return;
+ if(prewarmDone){prewarmDone=false;prewarmCursor=0;}
+ var meshes=scene.meshes,scanned=0;
+ while(prewarmPending<cap&&scanned<1500&&
+       prewarmCursor<meshes.length){
+  scanned++;
   var m=meshes[prewarmCursor++],mat=m&&m.material;
-  if(!mat||mat.subMaterials||prewarmSeen.has(mat))continue;
+  if(!mat||mat.subMaterials||prewarmSeen.has(mat))
+   continue;
   prewarmSeen.add(mat);
   if(!mat.forceCompilationAsync)continue;
-  prewarmPending=true;
-  try{
-   var pr=mat.forceCompilationAsync(m);
-   if(pr&&pr.then)pr.then(function(){
-    prewarmPending=false;S.prewarmed=(S.prewarmed||0)+1;
-   },function(){prewarmPending=false;});
-   else{prewarmPending=false;S.prewarmed=(S.prewarmed||0)+1;}
-  }catch(e){prewarmPending=false;S.errors++;}
-  return;
+  prewarmPending++;
+  (function(mat,m){
+   try{
+    var pr=mat.forceCompilationAsync(m);
+    if(pr&&pr.then)pr.then(function(){
+     prewarmPending--;S.prewarmed=(S.prewarmed||0)+1;
+    },function(){prewarmPending--;});
+    else{prewarmPending--;
+     S.prewarmed=(S.prewarmed||0)+1;}
+   }catch(e){prewarmPending--;S.errors++;}
+  })(mat,m);
+ }
+ if(prewarmCursor>=meshes.length&&prewarmPending===0){
+  prewarmDone=true;prewarmMeshes=meshes.length;
  }
 }
 function tick(){
@@ -139,8 +162,8 @@ function tick(){
  try{
   if(!window.scene||!window.G||!G.ready||blackout())return;
   var t0=performance.now();
-  if(S.freezeSweeps<3)freezeChunk(playing()?0.8:6);
-  gcChunk(playing()?1:6);
+  if(S.freezeSweeps<3)freezeChunk(playing()?0.5:6);
+  gcChunk(playing()?0.7:6);
   prewarmChunk();
   S.tickMs=+(performance.now()-t0).toFixed(2);
  }catch(e){S.errors++;}
@@ -149,7 +172,7 @@ function init(){
  if(S.ready)return;
  S.ready=true;
  var raw=(window.DF109M&&DF109M.rawSetInterval)||setInterval;
- raw(tick,500);
+ raw(tick,350);
 }
 window.DF116={
  state:function(){
@@ -160,12 +183,13 @@ window.DF116={
   stages.forEach(function(st){
    if(stageMax==="-"||st.ms>stageMax.ms)stageMax=st;
   });
-  return {ready:S.ready,build:"R116",
+  return {ready:S.ready,build:"R117",
    matsRef:S.matsRef,
    matsTotal:window.scene?scene.materials.length:S.matsTotal,
    disposed:S.disposed,gcPasses:S.gcPasses,
    frozen:S.frozen,tickMs:S.tickMs,ticks:S.ticks||0,
-   prewarmed:S.prewarmed||0,
+   prewarmed:S.prewarmed||0,prewarmSeen:prewarmSeen.size,
+   prewarmDone:prewarmDone,
    jsInterval:js.interval,jsRaf:js.raf,
    farThrottled:M.farThrottled||0,
    distKnown:M.distKnown||0,
