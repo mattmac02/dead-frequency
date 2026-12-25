@@ -12,7 +12,7 @@
 var S={ready:false,parked:0,roots:0,scanned:0,deduped:0,
  dedupePasses:0,errors:0,lastActive:0,lastMeshes:0,
  recoveries:0,contextLost:0,shadowCasters:0,presented:0};
-var PARK_EDGE=56,UNPARK_EDGE=46;
+var PARK_EDGE=50,UNPARK_EDGE=42;
 var cache=new WeakMap();
 var EXCLUDE=/char|hero|door|gate|ground|ring|blob|cshadow|rain|sky|sun|moon|truck|vehicle|npc|zombie|core|player|ghost|stick|hud|casing|tracer|bullet|projectile|particle|muzzle|flash|loot|pickup|beacon|flag/i;
 function focus(){
@@ -120,7 +120,7 @@ function dedupeTick(){
  if(!window.scene||!window.G||!G.ready)return;
  var M=window.DF109M;
  if(M&&M.startClickAt&&!M.presentedAt)return;
- if(M&&M.queueDepth()>24)return;
+ if(M&&M.startClickAt&&!M.presentedAt)return; /* R114: dedupe is budgeted; the old queue gate meant it never ran */
  if(performance.now()<dedupeRestUntil)return;
  var meshes=scene.meshes,changed=0;
  var end=Math.min(meshes.length,dedupeCursor+2500);
@@ -155,8 +155,8 @@ function shadowTick(){
    var c=m.getBoundingInfo().boundingBox.centerWorld;
    var d=Math.hypot(c.x-f.x,c.z-f.z);
    var has=rl.indexOf(m)>=0;
-   if(d<62&&!has)ae.addShadowCaster(m);
-   else if(d>78&&has)ae.removeShadowCaster(m);
+   if(d<48&&!has)ae.addShadowCaster(m);
+   else if(d>60&&has)ae.removeShadowCaster(m);
   }
   shadowCursor=end>=meshes.length?0:end;
  }catch(e){S.errors++;}
@@ -217,7 +217,7 @@ function bindContextWatch(){
   if(box)box.classList.add("on","df113-top");
   if(label)label.textContent="Graphics context lost, recovering";
   if(det)det.textContent=
-   "The GPU reset. Restoring the city view · BUILD R113";
+   "The GPU reset. Restoring the city view · BUILD R114";
  },{passive:false});
  canvas.addEventListener("webglcontextrestored",function(){
   setTimeout(function(){recover("context restored");},60);
@@ -238,7 +238,19 @@ function readoutText(){
   " · parked "+S.parked+"/"+S.roots+
   " · queue "+(M.queueDepth?M.queueDepth():0)+
   " · longest "+Math.round(M.longestTask||0)+"ms"+
-  " · fps "+fps;
+  (M.topCallbacks&&M.topCallbacks[0]?
+   " (heavy "+M.topCallbacks[0].delay+"ms:"+
+   M.topCallbacks[0].ms+"ms)":"")+
+  " · fps "+fps+
+  (window.DF114?(function(o){return " · draws~"+o.drawsEst+
+   " · merged "+o.mergedSources+"/"+o.mergedGroups+
+   " · culled "+o.culled+" · cand "+o.candidates+
+   " · opt "+o.phase+" · err "+o.errors+
+   " · mats "+o.materials+" · lights "+o.lightsNow+
+   "/off"+o.lightsOff+
+   " · rej e"+o.rej.excl+" d"+o.rej.dyn+" a"+o.rej.alpha+
+   " n"+o.rej.anim+" s"+o.rej.span+
+   " · scale "+o.scaling;})(DF114.state()):"");
 }
 function readoutTick(){
  try{
@@ -297,7 +309,7 @@ function init(){
 window.DF109={
  state:function(){
   var M=window.DF109M||{};
-  return {ready:S.ready,build:"R113",
+  return {ready:S.ready,build:"R114",
    menuMs:M.menuReadyAt?Math.round(M.menuReadyAt-M.t0):null,
    startToPlayMs:(M.startClickAt&&M.presentedAt)?
     Math.round(M.presentedAt-M.startClickAt):null,
