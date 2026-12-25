@@ -217,7 +217,7 @@ function bindContextWatch(){
   if(box)box.classList.add("on","df113-top");
   if(label)label.textContent="Graphics context lost, recovering";
   if(det)det.textContent=
-   "The GPU reset. Restoring the city view · BUILD R114";
+   "The GPU reset. Restoring the city view · BUILD R115";
  },{passive:false});
  canvas.addEventListener("webglcontextrestored",function(){
   setTimeout(function(){recover("context restored");},60);
@@ -250,7 +250,15 @@ function readoutText(){
    "/off"+o.lightsOff+
    " · rej e"+o.rej.excl+" d"+o.rej.dyn+" a"+o.rej.alpha+
    " n"+o.rej.anim+" s"+o.rej.span+
-   " · scale "+o.scaling;})(DF114.state()):"");
+   " · mergeLeft "+o.groupsLeft+
+   " · mergeMs "+(o.mergeCompleteMs==null?"-":o.mergeCompleteMs)+
+   " · scale "+o.scaling;})(DF114.state()):"")+
+  (window.DF115?(function(o){return " · tris "+o.tris+
+   " · frame p50 "+o.frameP50+" p95 "+o.frameP95+
+   " · cull115 c"+o.culledChar+" d"+o.culledDyn+
+   " a"+o.culledAlpha+" · shared "+o.shared+
+   " · lightsOn "+o.lightsOn+" · casters "+o.casters;}
+   )(DF115.state()):"");
 }
 function readoutTick(){
  try{
@@ -309,7 +317,7 @@ function init(){
 window.DF109={
  state:function(){
   var M=window.DF109M||{};
-  return {ready:S.ready,build:"R114",
+  return {ready:S.ready,build:"R115",
    menuMs:M.menuReadyAt?Math.round(M.menuReadyAt-M.t0):null,
    startToPlayMs:(M.startClickAt&&M.presentedAt)?
     Math.round(M.presentedAt-M.startClickAt):null,

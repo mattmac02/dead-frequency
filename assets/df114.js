@@ -24,7 +24,7 @@ var S={ready:false,culled:0,frozen:0,mergedGroups:0,
  mergedSources:0,mergeFailed:0,lightsOff:0,lightsTotal:0,
  errors:0,passes:0,phase:"idle",activeNow:0,activePeak:0,
  drawsEst:0,scaling:0,scanTotal:0,candidates:0,restUntil:0,
- lastMeshCount:0};
+ lastMeshCount:0,firstCompleteAt:0,scanStartAt:0};
 var CELL=22,MIN_GROUP=4,MAX_SPAN=34;
 var DYN=/char|hero|door|gate|ground|ring|blob|cshadow|rain|sky|sun|moon|truck|vehicle|npc|zombie|core|player|ghost|stick|hud|casing|tracer|bullet|projectile|particle|muzzle|flash|loot|pickup|beacon|flag|sign|gauge|lamp|glow|fire|flame|water|glass|pulse|blink|warn|alert|turret|flood|generator|spike|wire|mine|df114m/i;
 var ALPHA_DYN=/ring|blob|cshadow|glow|sign|glass|water|beacon|flag|lamp|fire|flame|pulse|blink|warn|alert|gauge|hud|ghost/i;
@@ -182,7 +182,7 @@ function beginScan(){
  rebuildExcluded();
  groups=new Map();scanCursor=0;S.candidates=0;
  rej={excl:0,dyn:0,alpha:0,anim:0,span:0,other:0};
- S.phase="scan";S.passes++;
+ S.phase="scan";S.passes++;if(!S.scanStartAt)S.scanStartAt=performance.now();
  S.lastMeshCount=window.scene?scene.meshes.length:0;
 }
 function scanChunk(budgetMs){
@@ -316,9 +316,10 @@ function mergeChunk(budgetMs){
   if(done>0&&performance.now()-t0>budgetMs)break;
   mergeGroup(groupList[groupCursor++]);
   done++;
-  if(done>=32)break;
+  if(done>=(playing()?32:96))break; /* R115: menu merges finish during loading */
  }
  if(groupCursor>=groupList.length){
+  if(!S.firstCompleteAt)S.firstCompleteAt=performance.now();
   S.phase="rest";
   S.restUntil=performance.now()+15000;
   groups=null;groupList=null;
@@ -351,9 +352,9 @@ function fastLane(){
  if(playing()||S.phase==="idle"||S.phase==="rest"){
   fastSlices=0;return;
  }
- if(++fastSlices>40){
+ if(++fastSlices>50){
   fastSlices=0;
-  setTimeout(fastLane,400);
+  setTimeout(fastLane,160); /* R115: shorter menu pause */
   return;
  }
  tick();
@@ -389,7 +390,7 @@ function init(){
   if(window.G&&G.ready&&!playing()&&
      (S.phase==="scan"||S.phase==="merge")&&!fastSlices)
    fastLane();
- },900);
+ },300); /* R115: fast-lane check sooner */
  var hook=raw(function(){
   if(window.scene&&scene.onAfterRenderObservable){
    clearInterval(hook);
@@ -412,13 +413,15 @@ function init(){
 }
 window.DF114={
  state:function(){
-  return {ready:S.ready,build:"R114",phase:S.phase,
+  return {ready:S.ready,build:"R115",phase:S.phase,
    passes:S.passes,culled:S.culled,frozen:S.frozen,
    candidates:S.candidates,mergedGroups:S.mergedGroups,
    mergedSources:S.mergedSources,mergeFailed:S.mergeFailed,
    lightsTotal:S.lightsTotal,lightsOff:S.lightsOff,
    rej:rej,materials:window.scene?scene.materials.length:0,
    lightsNow:window.scene?scene.lights.length:0,
+   groupsLeft:groupList?groupList.length-groupCursor:0,
+   mergeCompleteMs:S.firstCompleteAt&&S.scanStartAt?Math.round(S.firstCompleteAt-S.scanStartAt):null,
    activeNow:S.activeNow,activePeak:S.activePeak,
    drawsEst:S.drawsEst,scaling:S.scaling,errors:S.errors};
  },
