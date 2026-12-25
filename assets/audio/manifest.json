@@ -1,0 +1,182 @@
+{
+ "generated": "2026-12-25",
+ "note": "Real recorded sounds, CC0/public domain except gunshot-sounds (CC-BY 3.0, credited). Processed with ffmpeg: trimmed, loop crossfaded, sliced to one-shots, re-encoded OGG Vorbis. Round 24: levels normalized (one-shots peak -1.5 to -3 dB, beds RMS-matched; footsteps/UI were 8-32 dB under the rain and inaudible), wind/fire/waves loops extended to 16/11/18 s by overlap-add crossfading the same recording so the loop point disappears, per-file gain compensation in code for RMS outliers (shotgun2, pistol3). Procedural WebAudio remains as fallback if a sample fails to load. Round 27: 16 more CC0 recordings cover every remaining synthetic SFX (explosion, siren, radio static, door/creak, paper, eating, breaking/hit/glass, heartbeat); peak-normalized to -2 dB, mono OGG. Round 31: real recorded Volkswagen Beetle engine (CC-BY, credited) for the drivable truck: idle excerpt 44.8-52.8s loop-crossfaded to 7s, rev excerpt 8.6-12.2s as start, mono OGG, loudness-normalized; playback rate follows throttle/speed in code.",
+ "assets": [
+  {
+   "id": "rain-heavy/rain-light",
+   "title": "Rain (loopable)",
+   "creator": "Ylmir",
+   "source": "https://opengameart.org/content/rain-loopable",
+   "license": "CC0",
+   "modifications": "loop crossfade 3s, re-encoded"
+  },
+  {
+   "id": "rain-roof",
+   "title": "Rain in the Gutter Loop",
+   "creator": "Ogrebane",
+   "source": "https://opengameart.org/content/rain-gutter-loop",
+   "license": "CC0",
+   "modifications": "trimmed 4-32s, loop crossfade 3s"
+  },
+  {
+   "id": "wind",
+   "title": "Wind Whoosh Loop",
+   "creator": "SketchMan3",
+   "source": "https://opengameart.org/content/wind-whoosh-loop",
+   "license": "CC0",
+   "modifications": "loop crossfade 1.5s"
+  },
+  {
+   "id": "waves",
+   "title": "Beach Ocean Waves",
+   "creator": "jasinski (via qubodup)",
+   "source": "https://opengameart.org/content/beach-ocean-waves",
+   "license": "CC0",
+   "modifications": "two wave recordings crossfaded, looped, lowpassed 900Hz"
+  },
+  {
+   "id": "fire",
+   "title": "Fire Crackling",
+   "creator": "AntumDeluge",
+   "source": "https://opengameart.org/content/fire-crackling",
+   "license": "CC0",
+   "modifications": "loop crossfade 0.8s"
+  },
+  {
+   "id": "pistol1-3/rifle1-2/shotgun1",
+   "title": "Gunshots",
+   "creator": "kurt",
+   "source": "https://opengameart.org/content/gunshots",
+   "license": "CC0",
+   "modifications": "single shots sliced from multi-shot recordings"
+  },
+  {
+   "id": "shotgun2",
+   "title": "Gunshot Sounds",
+   "creator": "Tabasco / Vincent Sevedge",
+   "source": "https://opengameart.org/content/gunshot-sounds",
+   "license": "CC-BY 3.0 (per license file in archive; page lists CC0, credited either way)",
+   "modifications": "trimmed"
+  },
+  {
+   "id": "groan1-5",
+   "title": "Hungry Ghoul",
+   "creator": "Darsycho",
+   "source": "https://opengameart.org/content/hungry-ghoul",
+   "license": "CC0",
+   "modifications": "individual groans sliced"
+  },
+  {
+   "id": "step-*",
+   "title": "Different Steps on Wood, Stone, Leaves, Gravel and Mud",
+   "creator": "TinyWorlds",
+   "source": "https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud",
+   "license": "CC0",
+   "modifications": "mono re-encode"
+  },
+  {
+   "id": "ui-*",
+   "title": "51 UI Sound Effects (buttons, switches and clicks)",
+   "creator": "Kenney",
+   "source": "https://opengameart.org/content/51-ui-sound-effects-buttons-switches-and-clicks",
+   "license": "CC0",
+   "modifications": "selected clicks/switches, mono re-encode"
+  },
+  {
+   "id": "clipload*/singlebullet1/clink*",
+   "title": "Gun Reload Sound Effects + Metal Impact Sounds",
+   "creator": "BMacZero (Brian MacIntosh)",
+   "source": "https://opengameart.org/content/gun-reload-sound-effects",
+   "license": "CC0",
+   "modifications": "mono re-encode"
+  },
+  {
+   "id": "thunder",
+   "title": "Rain and thunder",
+   "creator": "Caesar",
+   "source": "https://commons.wikimedia.org/wiki/File:Rain_and_thunder.ogg",
+   "license": "Public domain",
+   "modifications": "thunder peal trimmed 2.2-10.7s, faded"
+  },
+  {
+   "id": "explode",
+   "title": "Chunky Explosion",
+   "creator": "Joth",
+   "source": "https://opengameart.org/content/chunky-explosion",
+   "license": "CC0",
+   "modifications": "trimmed 3.4s, fade, normalized"
+  },
+  {
+   "id": "heart",
+   "title": "Heartbeat sounds",
+   "creator": "bart",
+   "source": "https://opengameart.org/content/heartbeat-sounds",
+   "license": "CC0",
+   "modifications": "trimmed, normalized"
+  },
+  {
+   "id": "siren",
+   "title": "Sirens and Alarm Noise",
+   "creator": "aquinn",
+   "source": "https://opengameart.org/content/sirens-and-alarm-noise",
+   "license": "CC0",
+   "modifications": "7s excerpt, fade, normalized"
+  },
+  {
+   "id": "static",
+   "title": "Frequency Static Sound Effects",
+   "creator": "bretbernhoft",
+   "source": "https://opengameart.org/content/frequency-static-sound-effects",
+   "license": "CC0",
+   "modifications": "3s excerpt, fade, normalized"
+  },
+  {
+   "id": "creak",
+   "title": "Creaky Door Hinge (spooky)",
+   "creator": "w.forster.1@gmail.com",
+   "source": "https://opengameart.org/content/creaky-door-hinge-spooky",
+   "license": "CC0",
+   "modifications": "trimmed 2s, normalized"
+  },
+  {
+   "id": "door1/door2",
+   "title": "4 Door Closes",
+   "creator": "StarNinjas",
+   "source": "https://opengameart.org/content/4-door-closes",
+   "license": "CC0",
+   "modifications": "selected, normalized"
+  },
+  {
+   "id": "paper1/paper2",
+   "title": "10 Book Page Flips",
+   "creator": "StarNinjas",
+   "source": "https://opengameart.org/content/10-book-page-flips",
+   "license": "CC0",
+   "modifications": "selected, normalized"
+  },
+  {
+   "id": "eat1/eat2",
+   "title": "7 Eating Crunches",
+   "creator": "StarNinjas",
+   "source": "https://opengameart.org/content/7-eating-crunches",
+   "license": "CC0",
+   "modifications": "selected, normalized"
+  },
+  {
+   "id": "break1/break2/hitwood/hitmetal/glass1",
+   "title": "75 CC0 breaking / falling / hit sfx",
+   "creator": "rubberduck",
+   "source": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx",
+   "license": "CC0",
+   "modifications": "selected, normalized"
+  },
+  {
+   "id": "engine-idle/engine-start",
+   "title": "Volkswagen Beetle engine (WWS VolkswagenBeetle8211engine)",
+   "creator": "Work With Sounds / Technical Museum of Slovenia, recordist Dusan Oblak",
+   "source": "https://commons.wikimedia.org/wiki/File:WWS_VolkswagenBeetle8211engine.ogg",
+   "license": "CC-BY (attribution, as stated on the Commons file page)",
+   "modifications": "idle excerpt loop-crossfaded, rev excerpt trimmed/faded, mono OGG, loudness-normalized"
+  }
+ ]
+}
