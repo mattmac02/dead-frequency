@@ -126,14 +126,14 @@ function mergedTick(){
   mergedScanAt=now;collectMerged();
  }
  var q=quality();
- S.budget=q==="low"?1500:q==="med"?2200:3200;
- var base=q==="low"?84:q==="med"?96:112;
+ S.budget=q==="low"?450:q==="med"?1400:3200;
+ var base=(q==="low"?54:q==="med"?84:112)*(window.__df120RadiusMul||1);
  /* Adaptive radius: sampled active count over budget
     tightens the ring, well under relaxes toward base. */
  try{S.activeSeen=scene.getActiveMeshes().length;}
  catch(e){}
  if(playing()&&S.activeSeen>S.budget)
-  S.radius=Math.max(56,S.radius-6);
+  S.radius=Math.max(q==="low"?38:56,S.radius-6);
  else if(S.radius<base)S.radius=Math.min(base,S.radius+3);
  else if(S.radius>base)S.radius=base;
  var f=focus(),onR=S.radius,offR=S.radius+16;
@@ -210,6 +210,9 @@ function lightCapTick(){
 /* ---- 4. far model packs idle-only ---- */
 var extStage=0,extKickedAt=0;
 function extTick(){
+ /* R120 Safe Performance: far model packs never load;
+    core pack only. Balanced/Quality stream as before. */
+ if(quality()==="low")return;
  if(extStage>=2||!window.DF||!DF.extLoadPack)return;
  var M=window.DF109M;
  var menuWait=M&&performance.now()-M.t0>45000;
@@ -251,7 +254,7 @@ function init(){
 }
 window.DF119={
  state:function(){
-  return{ready:S.ready,build:"R119",
+  return{ready:S.ready,build:"R120",
    compacted:S.compacted,compactPasses:S.compactPasses,
    mergedKnown:S.mergedKnown,mergedOff:S.mergedOff,
    radius:S.radius,budget:S.budget,

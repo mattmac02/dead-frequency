@@ -336,8 +336,8 @@ function lightTick(){
     count and uniform binding stay bounded at spawn and
     in far districts alike. */
  var q=(window.G&&G.quality)||"low";
- var cap=q==="low"?3:q==="med"?5:8;
- var radius=q==="low"?30:q==="med"?36:44;
+ var cap=q==="low"?1:q==="med"?4:8; /* R120: hemi+sun base, 1 nearest point, flash */
+ var radius=q==="low"?26:q==="med"?34:44;
  var cands=[];
  scene.lights.forEach(function(l){
   var n=l.name||"";
@@ -381,15 +381,16 @@ function fastLane(){
 }
 function tick(){
  try{
-  if(!window.scene||!window.G||!G.ready||blackout())return;
+  if(!window.scene||!window.G||blackout())return;
   tickN++;
-  if(tickN%8===0)lightTick();
+  if(!G.ready){lightTick();return;}
+  lightTick(); /* R120: lights list is tiny; cap every tick so new layer lights cannot sit on */
   var M=window.DF109M;
   var queue=M?M.queueDepth():0;
   /* R116: merge scan/merge in play is frame JS; only when
      queue shallow and frames healthy. Menu does the bulk. */
   if(playing()&&(queue>8||(M&&M.frameEMA>20)))return; /* R117 strict in-play remainder */
-  var budget=playing()?1.2:26;
+  var budget=playing()?1.2:24; /* R120: cull/merge scan is highest-value menu work */
   if(S.phase==="idle")beginScan();
   else if(S.phase==="scan")scanChunk(budget);
   else if(S.phase==="merge")mergeChunk(budget);
@@ -432,7 +433,7 @@ function init(){
 }
 window.DF114={
  state:function(){
-  return {ready:S.ready,build:"R119",phase:S.phase,
+  return {ready:S.ready,build:"R120",phase:S.phase,
    passes:S.passes,culled:S.culled,frozen:S.frozen,
    candidates:S.candidates,mergedGroups:S.mergedGroups,
    mergedSources:S.mergedSources,mergeFailed:S.mergeFailed,

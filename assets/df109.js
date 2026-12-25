@@ -21,8 +21,9 @@ var S={ready:false,parked:0,roots:0,scanned:0,deduped:0,
    unpark still runs ahead of travel. */
 function parkEdges(){
  var q=(window.G&&G.quality)||"low";
- return q==="low"?{park:56,unpark:44}:
-  q==="med"?{park:68,unpark:52}:{park:76,unpark:58};
+ var mul=window.__df120RadiusMul||1;
+ return q==="low"?{park:44*mul,unpark:34*mul}:
+  q==="med"?{park:60*mul,unpark:46*mul}:{park:76,unpark:58};
 }
 var cache=new WeakMap();
 var EXCLUDE=/char|hero|door|gate|ground|ring|blob|cshadow|rain|sky|sun|moon|truck|vehicle|npc|zombie|core|player|ghost|stick|hud|casing|tracer|bullet|projectile|particle|muzzle|flash|loot|pickup|beacon|flag/i;
@@ -124,7 +125,7 @@ function streamTick(){
  if(!list.length)return;
  var t0=performance.now(),now=t0;
  var n=list.length;
- var slice=menu?1400:500,budgetMs=menu?4:1.5;
+ var slice=menu?1400:500,budgetMs=menu?8:1.5;
  var candidates=[];
  for(var k=0;k<Math.min(n,slice);k++){
   if(k>0&&(k&63)===0&&performance.now()-t0>budgetMs)
@@ -170,11 +171,16 @@ function streamTick(){
    bufferQueue.push(c);
   }
  });
- bufferQueue.sort(function(a,b){return a.pd-b.pd;});
+ if(candidates.length)bufferQueue.sort(function(a,b){return a.pd-b.pd;}); /* R120: was sorting ~1.7k entries every tick */
  var healthy=!BM||BM.frameEMA<20;
- var capRoots=menu?256:(healthy?24:8);
- var capMeshes=menu?30000:(healthy?1500:700);
- var regStart=performance.now(),regBudget=menu?9:2.5;
+ /* R120: parking (disable far roots) is cheap and is
+    what shrinks the active set, so it drains fast;
+    unparking (enable+freeze restore) stays staggered.
+    R119 capped both at 24 roots/tick and 1,759 roots
+    sat pending in play while far roots stayed enabled. */
+ var capRoots=menu?512:(healthy?64:24);
+ var capMeshes=menu?60000:(healthy?4000:1500);
+ var regStart=performance.now(),regBudget=menu?9:(healthy?4:2);
  var doneRoots=0,doneMeshes=0;
  while(bufferQueue.length&&doneRoots<capRoots){
   if(doneRoots>0&&performance.now()-regStart>regBudget)
@@ -322,7 +328,7 @@ function bindContextWatch(){
   if(box)box.classList.add("on","df113-top");
   if(label)label.textContent="Graphics context lost, recovering";
   if(det)det.textContent=
-   "The GPU reset. Restoring the city view · BUILD R119";
+   "The GPU reset. Restoring the city view · BUILD R120";
  },{passive:false});
  canvas.addEventListener("webglcontextrestored",function(){
   setTimeout(function(){recover("context restored");},60);
@@ -398,7 +404,23 @@ function readoutText(){
    o.compacted+" mergedOff "+o.mergedOff+"/"+o.mergedKnown+
    " radius "+o.radius+" budget "+o.budget+
    " lightCap "+o.lightCap+" ext "+(o.extKicked||"-")+
-   " err119 "+o.errors;})(DF119.state()):"");
+   " err119 "+o.errors;})(DF119.state()):"")+
+  (window.DF120?(function(o){return " · r120 frame upd "+
+   o.frameUpdate+" render "+o.frameRender+
+   " obs "+o.obsMsPerSec+"ms/s/"+o.obsCount+
+   " cb/s int "+o.cbInterval+" raf "+o.cbRaf+
+   " jsms/s int "+o.jsInterval+" raf "+o.jsRaf+
+   " queue "+o.queue+" rafQ "+o.rafQueue+
+   " timers "+o.timers+" active "+o.active+
+   " (char "+o.actChar+" merged "+o.actMerged+
+   " other "+o.actOther+")"+
+   " draws~"+o.draws+" tris "+o.tris+
+   " meshes "+o.meshes+" nodes "+o.nodes+
+   " mats "+o.mats+" tex "+o.textures+
+   " lightsOn "+o.lightsOn+"/"+o.lights+
+   " particles "+o.particles+
+   " tighten "+o.tighten+" top "+o.topOwner+
+   " err120 "+o.errors;})(DF120.state()):"");
 }
 var readoutLast=0;
 function readoutTick(){
@@ -466,7 +488,7 @@ function init(){
 window.DF109={
  state:function(){
   var M=window.DF109M||{};
-  return {ready:S.ready,build:"R119",
+  return {ready:S.ready,build:"R120",
    menuMs:M.menuReadyAt?Math.round(M.menuReadyAt-M.t0):null,
    startToPlayMs:(M.startClickAt&&M.presentedAt)?
     Math.round(M.presentedAt-M.startClickAt):null,

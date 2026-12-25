@@ -66,7 +66,7 @@ function init(){
 }
 window.DF118={
  state:function(){
-  return{ready:S.ready,build:"R119",
+  return{ready:S.ready,build:"R120",
    aniso:S.aniso,anisoCapped:S.anisoCapped,
    lightsOn:S.lightsOn,
    animSkip:(window.G&&G._skip118)||0,
