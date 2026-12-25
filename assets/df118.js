@@ -36,7 +36,7 @@ function tick(){
  try{
   if(!window.scene||!window.G)return;
   var q=G.quality||"med";
-  var cap=q==="low"?2:q==="med"?4:8;
+  var cap=q==="low"?1:q==="med"?4:8;
   S.aniso=cap;
   var capped=0,tex=scene.textures||[];
   for(var i=0;i<tex.length;i++){
@@ -66,7 +66,7 @@ function init(){
 }
 window.DF118={
  state:function(){
-  return{ready:S.ready,build:"R118",
+  return{ready:S.ready,build:"R119",
    aniso:S.aniso,anisoCapped:S.anisoCapped,
    lightsOn:S.lightsOn,
    animSkip:(window.G&&G._skip118)||0,

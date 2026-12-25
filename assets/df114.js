@@ -330,16 +330,29 @@ function lightTick(){
  if(!window.scene)return;
  var f=focus(),off=0;
  S.lightsTotal=scene.lights.length;
+ /* R119 hard dynamic-light budget: nearest N point lights
+    only (Performance 3, Balanced 5, Quality 8) inside a
+    quality radius; the rest stay off, so shader light
+    count and uniform binding stay bounded at spawn and
+    in far districts alike. */
+ var q=(window.G&&G.quality)||"low";
+ var cap=q==="low"?3:q==="med"?5:8;
+ var radius=q==="low"?30:q==="med"?36:44;
+ var cands=[];
  scene.lights.forEach(function(l){
   var n=l.name||"";
   if(/hemi|sun|flash|icon/i.test(n))return;
   if(!l.getAbsolutePosition)return;
   var p;
   try{p=l.getAbsolutePosition();}catch(e){return;}
-  var d=Math.hypot(p.x-f.x,p.z-f.z);
-  if(d>38&&l.isEnabled())l.setEnabled(false); /* R118 tighter light budget */
-  else if(d<32&&!l.isEnabled())l.setEnabled(true);
-  if(!l.isEnabled())off++;
+  cands.push({l:l,d:Math.hypot(p.x-f.x,p.z-f.z)});
+ });
+ cands.sort(function(a,b){return a.d-b.d;});
+ cands.forEach(function(c,i){
+  var want=i<cap&&c.d<radius;
+  if(want&&!c.l.isEnabled())c.l.setEnabled(true);
+  else if(!want&&c.l.isEnabled())c.l.setEnabled(false);
+  if(!c.l.isEnabled())off++;
  });
  S.lightsOff=off;
 }
@@ -419,7 +432,7 @@ function init(){
 }
 window.DF114={
  state:function(){
-  return {ready:S.ready,build:"R118",phase:S.phase,
+  return {ready:S.ready,build:"R119",phase:S.phase,
    passes:S.passes,culled:S.culled,frozen:S.frozen,
    candidates:S.candidates,mergedGroups:S.mergedGroups,
    mergedSources:S.mergedSources,mergeFailed:S.mergeFailed,

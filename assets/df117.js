@@ -166,11 +166,8 @@ function tick(){
      same; pack promises are idempotent). Starting early
      does not cancel this: packs keep loading under the
      in-play pacing in extLoadPack. */
-  if(window.G&&G.ready&&!playing()&&window.DF&&
-     DF.extLoadAll&&!S.extKicked){
-   S.extKicked=true;
-   DF.extLoadAll();
-  }
+  /* R119: far packs no longer preload in the menu;
+     df119 streams street/poi idle-only after START. */
  }catch(e){S.errors++;}
 }
 function init(){
@@ -184,7 +181,7 @@ function init(){
 window.DF117={
  state:function(){
   var M=window.DF109M||{};
-  return{ready:S.ready,build:"R118",pct:S.pct,
+  return{ready:S.ready,build:"R119",pct:S.pct,
    stage:S.stage,complete:S.complete,
    preloadMs:S.complete?S.preloadMs:null,
    elapsedMs:Math.round(performance.now()-(M.t0||0)),

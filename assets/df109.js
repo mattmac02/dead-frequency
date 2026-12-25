@@ -16,7 +16,14 @@ var S={ready:false,parked:0,roots:0,scanned:0,deduped:0,
    predicted position (velocity lookahead) at 52m edge,
    park only behind actual position at 68m, so entering a
    district is enable-only and roots do not flap. */
-var PARK_EDGE=68,UNPARK_EDGE=52;
+/* R119: smaller active radius on Performance; fog and
+   the top-down view extent hide the cut, predicted-focus
+   unpark still runs ahead of travel. */
+function parkEdges(){
+ var q=(window.G&&G.quality)||"low";
+ return q==="low"?{park:56,unpark:44}:
+  q==="med"?{park:68,unpark:52}:{park:76,unpark:58};
+}
 var cache=new WeakMap();
 var EXCLUDE=/char|hero|door|gate|ground|ring|blob|cshadow|rain|sky|sun|moon|truck|vehicle|npc|zombie|core|player|ghost|stick|hud|casing|tracer|bullet|projectile|particle|muzzle|flash|loot|pickup|beacon|flag/i;
 function focus(){
@@ -112,6 +119,7 @@ function streamTick(){
  var BM=window.DF109M;
  if(BM&&BM.startClickAt&&!BM.presentedAt)return;
  var f=focus(),pf=predictedFocus(),list=scene.rootNodes;
+ var edges=parkEdges();
  var menu=!(window.G&&G.playing);
  if(!list.length)return;
  var t0=performance.now(),now=t0;
@@ -130,7 +138,7 @@ function streamTick(){
    var pd=Math.hypot(pf.x-info.cx,pf.z-info.cz)-
     info.span/2;
    if(info.parked){
-    if(pd<UNPARK_EDGE){
+    if(pd<edges.unpark){
      if(!info.nearSince)info.nearSince=now;
      if(menu||pd<38||now-info.nearSince>=600)
       candidates.push({root:root,info:info,pd:pd,
@@ -138,7 +146,7 @@ function streamTick(){
     }else info.nearSince=0;
    }else{
     info.nearSince=0;
-    if(d>PARK_EDGE){
+    if(d>edges.park){
      if(!info.farSince)info.farSince=now;
      if(menu||d>92||now-info.farSince>=2000)
       candidates.push({root:root,info:info,pd:pd,
@@ -249,8 +257,10 @@ function shadowTick(){
    var c=m.getBoundingInfo().boundingBox.centerWorld;
    var d=Math.hypot(c.x-pf.x,c.z-pf.z);
    var has=rlSet.has(m);
-   if(d<56&&!has){ae.addShadowCaster(m);rlSet.add(m);}
-   else if(d>74&&has){ae.removeShadowCaster(m);
+   var q119=(window.G&&G.quality)||"low";
+   var addR=q119==="low"?44:52,dropR=q119==="low"?56:66;
+   if(d<addR&&!has){ae.addShadowCaster(m);rlSet.add(m);}
+   else if(d>dropR&&has){ae.removeShadowCaster(m);
     rlSet.delete(m);}
   }
   shadowCursor=end>=meshes.length?0:end;
@@ -312,7 +322,7 @@ function bindContextWatch(){
   if(box)box.classList.add("on","df113-top");
   if(label)label.textContent="Graphics context lost, recovering";
   if(det)det.textContent=
-   "The GPU reset. Restoring the city view · BUILD R118";
+   "The GPU reset. Restoring the city view · BUILD R119";
  },{passive:false});
  canvas.addEventListener("webglcontextrestored",function(){
   setTimeout(function(){recover("context restored");},60);
@@ -383,7 +393,12 @@ function readoutText(){
   (window.DF118?(function(o){return " · r118 aniso"+o.aniso+
    "/cap"+o.anisoCapped+" lightsOn"+o.lightsOn+
    " animSkip"+o.animSkip+" err118 "+o.errors;}
-   )(DF118.state()):"");
+   )(DF118.state()):"")+
+  (window.DF119?(function(o){return " · r119 compact"+
+   o.compacted+" mergedOff "+o.mergedOff+"/"+o.mergedKnown+
+   " radius "+o.radius+" budget "+o.budget+
+   " lightCap "+o.lightCap+" ext "+(o.extKicked||"-")+
+   " err119 "+o.errors;})(DF119.state()):"");
 }
 var readoutLast=0;
 function readoutTick(){
@@ -451,7 +466,7 @@ function init(){
 window.DF109={
  state:function(){
   var M=window.DF109M||{};
-  return {ready:S.ready,build:"R118",
+  return {ready:S.ready,build:"R119",
    menuMs:M.menuReadyAt?Math.round(M.menuReadyAt-M.t0):null,
    startToPlayMs:(M.startClickAt&&M.presentedAt)?
     Math.round(M.presentedAt-M.startClickAt):null,

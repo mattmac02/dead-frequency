@@ -123,6 +123,13 @@ function prewarmChunk(){
     remainder: one at a time, healthy frames, after the
     presented frame has settled. */
  var M=window.DF109M;
+ /* R119: software renderer shader compiles take seconds
+    each; prewarm there saturates the menu and proves
+    nothing about a laptop. Real GPUs keep prewarm. */
+ try{
+  if(window.engine&&/swift|software|llvmpipe/i.test(
+   engine.getGlInfo().renderer))return;
+ }catch(e){}
  var cap;
  if(!playing())cap=(M&&M.frameEMA>50)?1:4;
  else if(M&&M.presentedAt&&
@@ -162,8 +169,9 @@ function tick(){
  try{
   if(!window.scene||!window.G||!G.ready||blackout())return;
   var t0=performance.now();
-  if(S.freezeSweeps<3)freezeChunk(playing()?0.5:6);
-  gcChunk(playing()?0.7:6);
+  if(S.freezeSweeps<3)freezeChunk(playing()?0.4:6);
+  if(!playing()||!window.DF109M||DF109M.frameEMA<20)
+   gcChunk(playing()?0.5:6);
   prewarmChunk();
   S.tickMs=+(performance.now()-t0).toFixed(2);
  }catch(e){S.errors++;}
@@ -183,7 +191,7 @@ window.DF116={
   stages.forEach(function(st){
    if(stageMax==="-"||st.ms>stageMax.ms)stageMax=st;
   });
-  return {ready:S.ready,build:"R118",
+  return {ready:S.ready,build:"R119",
    matsRef:S.matsRef,
    matsTotal:window.scene?scene.materials.length:S.matsTotal,
    disposed:S.disposed,gcPasses:S.gcPasses,

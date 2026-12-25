@@ -727,15 +727,53 @@ var S={ready:false,sig:"",kit:null,gunKit:null,limbKits:[],
    thread rendering this city every rAF; cap render rate, coarsen
    scaling, drop full-screen post. Real GPUs untouched. */
 function liteMaterials(){
- if(!window.scene)return;
- try{
-  scene.materials.forEach(function(m){
-   if(!m._r33lite){m._r33lite=true;
-    if("maxSimultaneousLights" in m)m.maxSimultaneousLights=2;}});
-  scene.lights.forEach(function(l){
-   if(l.getClassName&&l.getClassName()==="PointLight")
-    l.setEnabled(false);});
- }catch(e){}
+ if(!window.scene||S._liteStarted)return;
+ S._liteStarted=true;
+ /* R119: chunked software lite pass. The synchronous
+    version was the 2.3-9.1s menu task (per-material
+    dirty marking rescans every mesh; post toggles do
+    the same). Caps and dirty marking now run in small
+    raw-timeout slices; the poll callback only wraps
+    render. aN owns scaling/post on quality apply. */
+ var mats=scene.materials.slice(),mi=0,changed=new Set();
+ var raw=(window.DF109M&&DF109M.rawSetInterval)||setInterval;
+ function matSlice(){
+  try{
+   scene.blockMaterialDirtyMechanism=true;
+   var end=Math.min(mats.length,mi+140);
+   for(;mi<end;mi++){
+    var m=mats[mi];
+    if(m&&!m._r33lite){m._r33lite=true;
+     if("maxSimultaneousLights" in m&&
+        m.maxSimultaneousLights!==2){
+      m.maxSimultaneousLights=2;changed.add(m);}}
+   }
+   scene.blockMaterialDirtyMechanism=false;
+  }catch(e){
+   try{scene.blockMaterialDirtyMechanism=false;}catch(_){}
+  }
+  if(mi<mats.length){setTimeout(matSlice,24);return;}
+  var meshes=scene.meshes.slice(),ki=0;
+  function meshSlice(){
+   var end2=Math.min(meshes.length,ki+1600);
+   for(;ki<end2;ki++){
+    var mesh=meshes[ki];
+    if(!changed.has(mesh.material))continue;
+    (mesh.subMeshes||[]).forEach(function(sm){
+     (sm._drawWrappers||[]).forEach(function(dw){
+      if(dw&&dw.defines&&dw.defines.markAsLightDirty)
+       dw.defines.markAsLightDirty(false);});});
+   }
+   if(ki<meshes.length)setTimeout(meshSlice,24);
+  }
+  meshSlice();
+  try{
+   scene.lights.forEach(function(l){
+    if(l.getClassName&&l.getClassName()==="PointLight")
+     l.setEnabled(false);});
+  }catch(e){}
+ }
+ setTimeout(matSlice,24);
 }
 (function(){
  var tries=0;
@@ -747,9 +785,9 @@ function liteMaterials(){
     S.software=/swift|software|llvmpipe/i.test(
      engine.getGlInfo().renderer);
     if(S.software){
-     engine.setHardwareScalingLevel(3);
-     var ipc=scene.imageProcessingConfiguration;
-     ipc.vignetteEnabled=false;ipc.colorCurvesEnabled=false;
+     /* R119: no synchronous scaling/post/material work
+        in this callback; aN batches post, liteMaterials
+        chunks. This callback only wraps render. */
      liteMaterials();
     }
     var origRender=scene.render.bind(scene),lastRender=0;
